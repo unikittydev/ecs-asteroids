@@ -1,3 +1,4 @@
+using Asteroids.Utils;
 using Leopotam.EcsProto;
 
 namespace Asteroids
@@ -9,6 +10,7 @@ namespace Asteroids
         void IProtoInitSystem.Init(IProtoSystems systems)
         {
             string name = $"{GetType().Name}/Init()";
+            _profiler = systems.GetService<IProfilerService>();
             _profiler.BeginSample(name);
             Init(systems);
             _profiler.EndSample(name);
