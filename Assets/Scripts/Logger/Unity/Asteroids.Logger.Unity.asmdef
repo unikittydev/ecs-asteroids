@@ -1,0 +1,14 @@
+{
+    "name": "Asteroids.Logger.Unity",
+    "rootNamespace": "Asteroids.Logger.Unity",
+    "references": ["GUID:a7692f689e111fb479f135ac297bdb89"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Asteroids.Input.Unity",
+    "rootNamespace": "Asteroids.Input.Unity",
+    "references": [
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:b56eb268581c4cd4b8a85ef3a4eaac3d"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

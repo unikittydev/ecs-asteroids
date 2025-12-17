@@ -1,0 +1,485 @@
+﻿using Leopotam.EcsProto;
+
+namespace Asteroids.Utils
+{
+    public static class ProtoWorldExtensions
+    {
+        public static IProtoSystems AddServiceAs<T1>(this IProtoSystems systems, object service)
+        {
+            return systems.AddService(service, typeof(T1));
+        }
+
+        public static T GetService<T>(this IProtoSystems systems)
+        {
+            return (T)systems.Services()[typeof(T)];
+        }
+
+        public static ProtoPool<T> Pool<T>(this ProtoWorld world) where T : struct
+        {
+            return (ProtoPool<T>)world.Pool(typeof(T));
+        }
+
+        public static T Aspect<T>(this ProtoWorld world) where T : IProtoAspect
+        {
+            return (T)world.Aspect(typeof(T));
+        }
+
+        public static ProtoPool<T> CreateAndAddPool<T>(this ProtoWorld world) where T : struct
+        {
+            ProtoPool<T> pool = new();
+            world.AddPool(pool);
+            return pool;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1>(
+            ProtoPool<T1> pool1)
+            where T1 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            return entity;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1, T2>(
+            ProtoPool<T1> pool1, ProtoPool<T2> pool2)
+            where T1 : struct
+            where T2 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            pool2.Add(entity);
+            return entity;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1, T2, T3>(
+            ProtoPool<T1> pool1, ProtoPool<T2> pool2, ProtoPool<T3> pool3)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            pool2.Add(entity);
+            pool3.Add(entity);
+            return entity;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1, T2, T3, T4>(
+            ProtoPool<T1> pool1, ProtoPool<T2> pool2, ProtoPool<T3> pool3, ProtoPool<T4> pool4)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            pool2.Add(entity);
+            pool3.Add(entity);
+            pool4.Add(entity);
+            return entity;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1, T2, T3, T4, T5>(
+            ProtoPool<T1> pool1, ProtoPool<T2> pool2, ProtoPool<T3> pool3, ProtoPool<T4> pool4,
+            ProtoPool<T5> pool5)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            pool2.Add(entity);
+            pool3.Add(entity);
+            pool4.Add(entity);
+            pool5.Add(entity);
+            return entity;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1, T2, T3, T4, T5, T6>(
+            ProtoPool<T1> pool1, ProtoPool<T2> pool2, ProtoPool<T3> pool3, ProtoPool<T4> pool4,
+            ProtoPool<T5> pool5, ProtoPool<T6> pool6)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            pool2.Add(entity);
+            pool3.Add(entity);
+            pool4.Add(entity);
+            pool5.Add(entity);
+            pool6.Add(entity);
+            return entity;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1, T2, T3, T4, T5, T6, T7>(
+            ProtoPool<T1> pool1, ProtoPool<T2> pool2, ProtoPool<T3> pool3, ProtoPool<T4> pool4,
+            ProtoPool<T5> pool5, ProtoPool<T6> pool6, ProtoPool<T7> pool7)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+            where T7 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            pool2.Add(entity);
+            pool3.Add(entity);
+            pool4.Add(entity);
+            pool5.Add(entity);
+            pool6.Add(entity);
+            pool7.Add(entity);
+            return entity;
+        }
+
+        public static ProtoEntity NewEntityWithComponents<T1, T2, T3, T4, T5, T6, T7, T8>(
+            ProtoPool<T1> pool1, ProtoPool<T2> pool2, ProtoPool<T3> pool3, ProtoPool<T4> pool4,
+            ProtoPool<T5> pool5, ProtoPool<T6> pool6, ProtoPool<T7> pool7, ProtoPool<T8> pool8)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+            where T7 : struct
+            where T8 : struct
+        {
+            pool1.NewEntity(out ProtoEntity entity);
+            pool2.Add(entity);
+            pool3.Add(entity);
+            pool4.Add(entity);
+            pool5.Add(entity);
+            pool6.Add(entity);
+            pool7.Add(entity);
+            pool8.Add(entity);
+            return entity;
+        }
+
+        public static void NewEntityWithComponents<T1>(this ProtoWorld world, in EntityAccessDelegate<T1> onEntityCreate = null)
+            where T1 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            onEntityCreate?.Invoke(e, ref component1);
+        }
+
+        public static void NewEntityWithComponents<T1, T2>(this ProtoWorld world, in EntityAccessDelegate<T1, T2> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            ref T2 component2 = ref pool2.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2);
+        }
+
+        public static void NewEntityWithComponents<T1, T2, T3>(this ProtoWorld world, in EntityAccessDelegate<T1, T2, T3> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3);
+        }
+
+        public static void NewEntityWithComponents<T1, T2, T3, T4>(this ProtoWorld world, in EntityAccessDelegate<T1, T2, T3, T4> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4);
+        }
+
+        public static void NewEntityWithComponents<T1, T2, T3, T4, T5>(this ProtoWorld world, in EntityAccessDelegate<T1, T2, T3, T4, T5> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5);
+        }
+
+        public static void NewEntityWithComponents<T1, T2, T3, T4, T5, T6>(this ProtoWorld world, in EntityAccessDelegate<T1, T2, T3, T4, T5, T6> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+            ProtoPool<T6> pool6 = world.Pool<T6>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+            ref T6 component6 = ref pool6.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5, ref component6);
+        }
+
+        public static void NewEntityWithComponents<T1, T2, T3, T4, T5, T6, T7>(this ProtoWorld world, in EntityAccessDelegate<T1, T2, T3, T4, T5, T6, T7> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+            where T7 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+            ProtoPool<T6> pool6 = world.Pool<T6>();
+            ProtoPool<T7> pool7 = world.Pool<T7>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+            ref T6 component6 = ref pool6.Add(e);
+            ref T7 component7 = ref pool7.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5, ref component6, ref component7);
+        }
+
+        public static void NewEntityWithComponents<T1, T2, T3, T4, T5, T6, T7, T8>(this ProtoWorld world, in EntityAccessDelegate<T1, T2, T3, T4, T5, T6, T7, T8> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+            where T7 : struct
+            where T8 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+            ProtoPool<T6> pool6 = world.Pool<T6>();
+            ProtoPool<T7> pool7 = world.Pool<T7>();
+            ProtoPool<T8> pool8 = world.Pool<T8>();
+
+            ref T1 component1 = ref pool1.NewEntity(out ProtoEntity e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+            ref T6 component6 = ref pool6.Add(e);
+            ref T7 component7 = ref pool7.Add(e);
+            ref T8 component8 = ref pool8.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5, ref component6, ref component7, ref component8);
+        }
+
+        public static void AddComponents<T1>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1> onEntityCreate = null)
+            where T1 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+
+            ref T1 component1 = ref pool1.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1);
+        }
+
+        public static void AddComponents<T1, T2>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1, T2> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+
+            ref T1 component1 = ref pool1.Add(e);
+            ref T2 component2 = ref pool2.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2);
+        }
+
+        public static void AddComponents<T1, T2, T3>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1, T2, T3> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+
+            ref T1 component1 = ref pool1.Add(e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3);
+        }
+
+        public static void AddComponents<T1, T2, T3, T4>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1, T2, T3, T4> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+
+            ref T1 component1 = ref pool1.Add(e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4);
+        }
+
+        public static void AddComponents<T1, T2, T3, T4, T5>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1, T2, T3, T4, T5> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+
+            ref T1 component1 = ref pool1.Add(e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5);
+        }
+
+        public static void AddComponents<T1, T2, T3, T4, T5, T6>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1, T2, T3, T4, T5, T6> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+            ProtoPool<T6> pool6 = world.Pool<T6>();
+
+            ref T1 component1 = ref pool1.Add(e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+            ref T6 component6 = ref pool6.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5, ref component6);
+        }
+
+        public static void AddComponents<T1, T2, T3, T4, T5, T6, T7>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1, T2, T3, T4, T5, T6, T7> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+            where T7 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+            ProtoPool<T6> pool6 = world.Pool<T6>();
+            ProtoPool<T7> pool7 = world.Pool<T7>();
+
+            ref T1 component1 = ref pool1.Add(e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+            ref T6 component6 = ref pool6.Add(e);
+            ref T7 component7 = ref pool7.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5, ref component6, ref component7);
+        }
+
+        public static void AddComponents<T1, T2, T3, T4, T5, T6, T7, T8>(this ProtoWorld world, in ProtoEntity e, in EntityAccessDelegate<T1, T2, T3, T4, T5, T6, T7, T8> onEntityCreate = null)
+            where T1 : struct
+            where T2 : struct
+            where T3 : struct
+            where T4 : struct
+            where T5 : struct
+            where T6 : struct
+            where T7 : struct
+            where T8 : struct
+        {
+            ProtoPool<T1> pool1 = world.Pool<T1>();
+            ProtoPool<T2> pool2 = world.Pool<T2>();
+            ProtoPool<T3> pool3 = world.Pool<T3>();
+            ProtoPool<T4> pool4 = world.Pool<T4>();
+            ProtoPool<T5> pool5 = world.Pool<T5>();
+            ProtoPool<T6> pool6 = world.Pool<T6>();
+            ProtoPool<T7> pool7 = world.Pool<T7>();
+            ProtoPool<T8> pool8 = world.Pool<T8>();
+
+            ref T1 component1 = ref pool1.Add(e);
+            ref T2 component2 = ref pool2.Add(e);
+            ref T3 component3 = ref pool3.Add(e);
+            ref T4 component4 = ref pool4.Add(e);
+            ref T5 component5 = ref pool5.Add(e);
+            ref T6 component6 = ref pool6.Add(e);
+            ref T7 component7 = ref pool7.Add(e);
+            ref T8 component8 = ref pool8.Add(e);
+
+            onEntityCreate?.Invoke(e, ref component1, ref component2, ref component3, ref component4, ref component5, ref component6, ref component7, ref component8);
+        }
+    }
+}
