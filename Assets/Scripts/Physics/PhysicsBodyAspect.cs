@@ -1,7 +1,7 @@
 ﻿using Asteroids.Utils;
 using Leopotam.EcsProto;
 
-namespace Asteroids.Player
+namespace Asteroids.Physics
 {
     public class PhysicsBodyAspect : IProtoAspect
     {

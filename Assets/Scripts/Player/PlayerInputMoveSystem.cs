@@ -39,7 +39,7 @@ namespace Asteroids.Player
             {
                 if (_playerAspect.PlayersInput.Has(e))
                 {
-                    if (MathF.Abs(rotate) < EPSILON || MathF.Abs(move) < EPSILON)
+                    if (MathF.Abs(rotate) < EPSILON && MathF.Abs(move) < EPSILON)
                     {
                         _playerAspect.PlayersInput.Del(e);
                         continue;
@@ -51,8 +51,8 @@ namespace Asteroids.Player
                 }
 
                 ref PlayerInput input = ref _playerAspect.PlayersInput.Get(e);
-                input.Rotate = rotate;
-                input.Movement = move;
+                input.Rotation = -rotate;
+                input.Forward = move;
             }
         }
     }

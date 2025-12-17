@@ -4,7 +4,7 @@ using Asteroids.Transform;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
-namespace Asteroids.Player
+namespace Asteroids.Physics
 {
     public class PhysicsCollisionSystem : IProtoInitSystem, IProtoRunSystem
     {
@@ -99,8 +99,8 @@ namespace Asteroids.Player
             // In 2D: v_contact_x = v_center_x - ω * r_y
             //        v_contact_y = v_center_y + ω * r_x
 
-            float omega1 = torque1.Value; // Angular velocity in radians per second
-            float omega2 = torque2.Value;
+            float omega1 = torque1.RadiansPerSecond; // Angular velocity in radians per second
+            float omega2 = torque2.RadiansPerSecond;
 
             // Velocity at contact point for body1
             float contactVelX1 = vel1.X - omega1 * contactY1;
@@ -163,8 +163,8 @@ namespace Asteroids.Player
             float torqueImpulse1 = contactX1 * impulseY - contactY1 * impulseX;
             float torqueImpulse2 = contactX2 * impulseY - contactY2 * impulseX;
 
-            torque1.Value += torqueImpulse1 / inertia1;
-            torque2.Value += torqueImpulse2 / inertia2;
+            torque1.RadiansPerSecond += torqueImpulse1 / inertia1;
+            torque2.RadiansPerSecond += torqueImpulse2 / inertia2;
 
             // Positional correction to prevent sinking
             const float percent = 0.8f;

@@ -24,7 +24,7 @@ namespace Asteroids.Utils
             return (T)world.Aspect(typeof(T));
         }
 
-        public static ProtoPool<T> CreateAndAddPool<T>(this ProtoWorld world) where T : struct
+        public static ProtoPool<T> CreateAndAddPool<T>(this ProtoWorld world, int capacity = 0) where T : struct
         {
             ProtoPool<T> pool = new();
             world.AddPool(pool);

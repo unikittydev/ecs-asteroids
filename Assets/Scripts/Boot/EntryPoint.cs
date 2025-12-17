@@ -2,7 +2,9 @@ using Asteroids.Conversion.Unity;
 using Asteroids.Input;
 using Asteroids.Input.Unity;
 using Asteroids.Logger.Unity;
+using Asteroids.Physics;
 using Asteroids.Player;
+using Asteroids.Portal;
 using Asteroids.Time;
 using Asteroids.Time.Unity;
 using Asteroids.Transform.Unity;
@@ -88,7 +90,7 @@ namespace Asteroids.Boot
         {
             _updateLoopSystems = new ProtoSystems(_world);
             _updateLoopSystems
-                .AddSystem(new PlayerMovementSystem())
+                .AddSystem(new PortalSystem())
                 .AddSystem(new TransformSystem())
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
@@ -108,6 +110,7 @@ namespace Asteroids.Boot
         {
             _fixedUpdateLoopSystems = new ProtoSystems(_world);
             _fixedUpdateLoopSystems
+                .AddSystem(new PlayerMovementSystem())
                 .AddSystem(new PhysicsMovementSystem())
                 .AddSystem(new PhysicsCollisionSystem())
                 .AddServiceAs<ITimeService>(_time)

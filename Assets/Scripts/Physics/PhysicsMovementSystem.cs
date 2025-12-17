@@ -3,7 +3,7 @@ using Asteroids.Transform;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
-namespace Asteroids.Player
+namespace Asteroids.Physics
 {
     public class PhysicsMovementSystem : IProtoInitSystem, IProtoRunSystem
     {
@@ -41,7 +41,7 @@ namespace Asteroids.Player
                 position.X += velocity.X * dt;
                 position.Y += velocity.Y * dt;
 
-                rotation.Angle += torque.Value * dt;
+                rotation.Radians += torque.RadiansPerSecond * dt;
             }
         }
     }

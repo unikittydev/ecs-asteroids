@@ -19,7 +19,7 @@ namespace Asteroids.Transform.Unity
                 position.X = trPosition.x;
                 position.Y = trPosition.y;
 
-                rotation.Angle = tr.eulerAngles.z;
+                rotation.Radians = Mathf.Deg2Rad * tr.eulerAngles.z;
             });
         }
     }

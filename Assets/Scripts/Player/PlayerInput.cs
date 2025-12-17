@@ -2,7 +2,7 @@
 {
     public struct PlayerInput
     {
-        public float Rotate;
-        public float Movement;
+        public float Forward;
+        public float Rotation;
     }
 }

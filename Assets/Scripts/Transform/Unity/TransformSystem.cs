@@ -26,7 +26,7 @@ namespace Asteroids.Transform.Unity
                 ref Rotation rotation = ref _aspect.Rotations.Get(e);
                 ref TransformReference tr = ref _aspect.Transforms.Get(e);
 
-                tr.Transform.SetPositionAndRotation(new Vector3(position.X, position.Y, DEFAULT_DEPTH), Quaternion.AngleAxis(rotation.Angle, Vector3.forward));
+                tr.Transform.SetPositionAndRotation(new Vector3(position.X, position.Y, DEFAULT_DEPTH), Quaternion.AngleAxis(rotation.Radians * Mathf.Rad2Deg, Vector3.forward));
             }
         }
     }

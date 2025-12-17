@@ -1,4 +1,4 @@
-﻿namespace Asteroids.Player
+﻿namespace Asteroids.Physics
 {
     public struct Velocity
     {

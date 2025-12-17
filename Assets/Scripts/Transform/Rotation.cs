@@ -2,6 +2,6 @@
 {
     public struct Rotation
     {
-        public float Angle;
+        public float Radians;
     }
 }

@@ -8,6 +8,7 @@ namespace Asteroids.Player
         private ProtoWorld _world;
 
         public ProtoPool<PlayerInput> PlayersInput;
+        public ProtoPool<PlayerMovementSpeed> PlayersSpeed;
 
         public void Init(ProtoWorld world)
         {
@@ -15,6 +16,7 @@ namespace Asteroids.Player
             _world.AddAspect(this);
 
             PlayersInput = _world.CreateAndAddPool<PlayerInput>();
+            PlayersSpeed = _world.CreateAndAddPool<PlayerMovementSpeed>();
             _world.CreateAndAddPool<PlayerTag>();
         }
 

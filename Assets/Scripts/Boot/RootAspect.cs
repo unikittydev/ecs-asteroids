@@ -1,4 +1,6 @@
-﻿using Asteroids.Player;
+﻿using Asteroids.Physics;
+using Asteroids.Player;
+using Asteroids.Portal;
 using Asteroids.Transform.Unity;
 using Leopotam.EcsProto;
 
@@ -10,6 +12,7 @@ namespace Asteroids.Boot
         private TransformWithReferenceAspect _transformAspect;
         private PlayerAspect _playerAspect;
         private PhysicsBodyAspect _physicsBodyAspect;
+        private PortalAspect _portalAspect;
 
         public void Init(ProtoWorld world)
         {
@@ -24,6 +27,9 @@ namespace Asteroids.Boot
 
             _physicsBodyAspect = new PhysicsBodyAspect();
             _physicsBodyAspect.Init(_world);
+
+            _portalAspect = new PortalAspect();
+            _portalAspect.Init(_world);
         }
 
         public void PostInit()
@@ -31,6 +37,7 @@ namespace Asteroids.Boot
             _transformAspect.PostInit();
             _playerAspect.PostInit();
             _physicsBodyAspect.PostInit();
+            _portalAspect.PostInit();
         }
 
         public ProtoWorld World()

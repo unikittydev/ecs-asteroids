@@ -3,12 +3,12 @@ using Asteroids.Utils;
 using Leopotam.EcsProto;
 using UnityEngine;
 
-namespace Asteroids.Player.Unity
+namespace Asteroids.Physics.Unity
 {
     public class PhysicsBodyConverter : Converter
     {
         [SerializeField] private Vector2 _initialVelocity;
-        [SerializeField] private float _initialTorque;
+        [SerializeField] private float _initialTorqueDegrees;
 
         [Space]
         [SerializeField, Min(0f)] private float _initialRadius;
@@ -22,7 +22,7 @@ namespace Asteroids.Player.Unity
                 velocity.X = _initialVelocity.x;
                 velocity.Y = _initialVelocity.y;
 
-                torque.Value = _initialTorque;
+                torque.RadiansPerSecond = Mathf.Deg2Rad * _initialTorqueDegrees;
 
                 physicsBody.Radius = _initialRadius;
                 physicsBody.Mass = _initialMass;
