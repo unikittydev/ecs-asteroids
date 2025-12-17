@@ -1,0 +1,14 @@
+{
+    "name": "Asteroids.Profiler.Unity",
+    "rootNamespace": "Asteroids.Profiler.Unity",
+    "references": ["GUID:da9599df2d785b941b1e1442928ae0ab"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

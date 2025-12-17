@@ -5,31 +5,38 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player
 {
-    public class PlayerInputMoveSystem : IProtoInitSystem, IProtoDestroySystem
+    public class PlayerInputMoveSystem : SystemBase
     {
         private const float EPSILON = 0.001f;
 
         private PlayerAspect _playerAspect;
 
+
         private ProtoIt _it;
 
         private IInputService _input;
 
-        public void Init(IProtoSystems systems)
+        protected override void Init(IProtoSystems systems)
         {
-            _playerAspect = systems.World().Aspect<PlayerAspect>();
+            ProtoWorld world = systems.World();
+
+            _playerAspect = world.Aspect<PlayerAspect>();
 
             _it = new ProtoIt(new[] { typeof(PlayerTag) });
-            _it.Init(systems.World());
+            _it.Init(world);
 
             _input = systems.GetService<IInputService>();
             _input.Enable();
             _input.Move += OnMove;
+            _input.FireStart += OnFireStart;
+            _input.FireComplete += OnFireComplete;
         }
 
-        public void Destroy()
+        protected override void Destroy()
         {
             _input.Move -= OnMove;
+            _input.FireStart -= OnFireStart;
+            _input.FireComplete -= OnFireComplete;
             _input.Disable();
         }
 
@@ -54,6 +61,16 @@ namespace Asteroids.Player
                 input.Rotation = -rotate;
                 input.Forward = move;
             }
+        }
+
+        private void OnFireStart()
+        {
+
+        }
+
+        private void OnFireComplete()
+        {
+
         }
     }
 }

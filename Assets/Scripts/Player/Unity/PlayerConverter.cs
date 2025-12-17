@@ -8,10 +8,18 @@ namespace Asteroids.Player.Unity
 {
     public class PlayerConverter : Converter
     {
+        [Header("Movement")]
         [SerializeField] private float _forwardSpeed;
         [SerializeField] private float _rotationSpeedInDegrees;
         [SerializeField] private float _maxForwardSpeed;
         [SerializeField] private float _maxRotationSpeedInDegrees;
+
+        [Header("Primary Weapon")]
+        [SerializeField] private GameObject _bulletPrefab;
+        [SerializeField] private float _bulletReloadTime;
+        [Header("Secondary Weapon")]
+        [SerializeField] private GameObject _laserPrefab;
+        [SerializeField] private float _laserReloadTime;
 
         protected override void Convert(in ProtoWorld world, in ProtoEntity e)
         {

@@ -4,7 +4,7 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Portal
 {
-    public class PortalSystem : IProtoInitSystem, IProtoRunSystem
+    public class PortalSystem : SystemBase
     {
         private PortalAspect _portalAspect;
         private TransformAspect _transformAspect;
@@ -12,7 +12,7 @@ namespace Asteroids.Portal
         private ProtoIt _portalIt;
         private ProtoIt _transformsIt;
 
-        public void Init(IProtoSystems systems)
+        protected override void Init(IProtoSystems systems)
         {
             ProtoWorld world = systems.World();
 
@@ -26,7 +26,7 @@ namespace Asteroids.Portal
             _transformsIt.Init(world);
         }
 
-        public void Run()
+        protected override void Run()
         {
             foreach (ProtoEntity ePortal in _portalIt)
             {

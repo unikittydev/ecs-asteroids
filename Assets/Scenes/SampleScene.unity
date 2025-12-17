@@ -460,8 +460,8 @@ GameObject:
   - component: {fileID: 946013593}
   - component: {fileID: 946013596}
   - component: {fileID: 946013592}
-  - component: {fileID: 946013597}
   - component: {fileID: 946013598}
+  - component: {fileID: 946013597}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -578,9 +578,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Player.Unity::Asteroids.Player.Unity.PlayerConverter
   _forwardSpeed: 12
-  _rotationSpeedInDegrees: 120
-  _maxForwardSpeed: 12
-  _maxRotationSpeedInDegrees: 120
+  _rotationSpeedInDegrees: 360
+  _maxForwardSpeed: 6
+  _maxRotationSpeedInDegrees: 180
+  _bulletPrefab: {fileID: 0}
+  _bulletReloadTime: 0
+  _laserPrefab: {fileID: 0}
+  _laserReloadTime: 0
 --- !u!114 &946013598
 MonoBehaviour:
   m_ObjectHideFlags: 0

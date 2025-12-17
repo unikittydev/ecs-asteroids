@@ -19,7 +19,7 @@ namespace Asteroids.Transform.Unity
             _world = world;
             world.AddAspect(this);
 
-            _aspect = new();
+            _aspect = new TransformAspect();
             _aspect.Init(world);
 
             _transforms = world.CreateAndAddPool<TransformReference>();

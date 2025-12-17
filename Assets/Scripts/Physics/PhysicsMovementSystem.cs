@@ -5,7 +5,7 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Physics
 {
-    public class PhysicsMovementSystem : IProtoInitSystem, IProtoRunSystem
+    public class PhysicsMovementSystem : SystemBase
     {
         private TransformAspect _transforms;
         private PhysicsBodyAspect _physicsBodies;
@@ -14,7 +14,7 @@ namespace Asteroids.Physics
 
         private ITimeService _time;
 
-        public void Init(IProtoSystems systems)
+        protected override void Init(IProtoSystems systems)
         {
             ProtoWorld world = systems.World();
 
@@ -27,7 +27,7 @@ namespace Asteroids.Physics
             _time = systems.GetService<ITimeService>();
         }
 
-        public void Run()
+        protected override void Run()
         {
             float dt = _time.FixedDeltaTime;
 

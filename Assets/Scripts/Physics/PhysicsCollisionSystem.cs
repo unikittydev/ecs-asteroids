@@ -6,7 +6,7 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Physics
 {
-    public class PhysicsCollisionSystem : IProtoInitSystem, IProtoRunSystem
+    public class PhysicsCollisionSystem : SystemBase
     {
         private readonly HashSet<(ProtoEntity, ProtoEntity)> processedPairs = new();
 
@@ -16,7 +16,7 @@ namespace Asteroids.Physics
         private ProtoIt _it1;
         private ProtoIt _it2;
 
-        public void Init(IProtoSystems systems)
+        protected override void Init(IProtoSystems systems)
         {
             ProtoWorld world = systems.World();
 
@@ -29,7 +29,7 @@ namespace Asteroids.Physics
             _it2.Init(world);
         }
 
-        public void Run()
+        protected override void Run()
         {
             processedPairs.Clear();
 

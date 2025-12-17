@@ -4,21 +4,23 @@ using UnityEngine;
 
 namespace Asteroids.Transform.Unity
 {
-    public class TransformSystem : IProtoInitSystem, IProtoRunSystem
+    public class TransformSystem : SystemBase
     {
         private const float DEFAULT_DEPTH = 0f;
 
         private TransformWithReferenceAspect _aspect;
+
         private ProtoIt _it;
 
-        public void Init(IProtoSystems systems)
+        protected override void Init(IProtoSystems systems)
         {
             _aspect = systems.World().Aspect<TransformWithReferenceAspect>();
+
             _it = new ProtoIt(new[] { typeof(Position), typeof(Rotation), typeof(TransformReference) });
             _it.Init(systems.World());
         }
 
-        public void Run()
+        protected override void Run()
         {
             foreach (ProtoEntity e in _it)
             {

@@ -5,6 +5,7 @@ using Asteroids.Logger.Unity;
 using Asteroids.Physics;
 using Asteroids.Player;
 using Asteroids.Portal;
+using Asteroids.Profiler.Unity;
 using Asteroids.Time;
 using Asteroids.Time.Unity;
 using Asteroids.Transform.Unity;
@@ -25,6 +26,7 @@ namespace Asteroids.Boot
         private ITimeService _time;
         private IInputService _input;
         private ILoggerService _logger;
+        private IProfilerService _profiler;
 
         private void Awake()
         {
@@ -73,6 +75,7 @@ namespace Asteroids.Boot
             _time = new TimeService();
             _input = new InputService();
             _logger = new UnityLoggerService();
+            _profiler = new UnityProfiler();
         }
 
         private void InitializeInitializationGroup()
@@ -81,6 +84,7 @@ namespace Asteroids.Boot
             _initializationSystems
                 .AddSystem(new PlayerInputMoveSystem())
                 .AddSystem(new ConversionSystem())
+                .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<IInputService>(_input)
                 .AddServiceAs<ILoggerService>(_logger)
                 .Init();
@@ -92,6 +96,7 @@ namespace Asteroids.Boot
             _updateLoopSystems
                 .AddSystem(new PortalSystem())
                 .AddSystem(new TransformSystem())
+                .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
                 .Init();
@@ -101,6 +106,8 @@ namespace Asteroids.Boot
         {
             _lateUpdateLoopSystems = new ProtoSystems(_world);
             _lateUpdateLoopSystems
+                .AddSystem(new CloneUnityObjectSystem())
+                .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
                 .Init();
@@ -113,6 +120,7 @@ namespace Asteroids.Boot
                 .AddSystem(new PlayerMovementSystem())
                 .AddSystem(new PhysicsMovementSystem())
                 .AddSystem(new PhysicsCollisionSystem())
+                .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
                 .Init();

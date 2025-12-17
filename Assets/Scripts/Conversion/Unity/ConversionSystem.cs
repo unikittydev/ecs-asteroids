@@ -6,9 +6,9 @@ using UnityEngine.SceneManagement;
 
 namespace Asteroids.Conversion.Unity
 {
-    public class ConversionSystem : IProtoInitSystem
+    public class ConversionSystem : SystemBase
     {
-        public void Init(IProtoSystems systems)
+        protected override void Init(IProtoSystems systems)
         {
             GameObject[] rootGameObjects = SceneManager.GetActiveScene().GetRootGameObjects();
 
@@ -30,7 +30,7 @@ namespace Asteroids.Conversion.Unity
                     converter.ConvertInternal(world, e);
                 }
 
-                goConverter.Cleanup();
+                goConverter.ConvertInternal(world, e);
             }
         }
     }

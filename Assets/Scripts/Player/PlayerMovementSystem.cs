@@ -6,7 +6,7 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player
 {
-    public class PlayerMovementSystem : IProtoInitSystem, IProtoRunSystem
+    public class PlayerMovementSystem : SystemBase
     {
         private PlayerAspect _playerAspect;
         private TransformAspect _transformAspect;
@@ -16,7 +16,7 @@ namespace Asteroids.Player
 
         private ITimeService _time;
 
-        public void Init(IProtoSystems systems)
+        protected override void Init(IProtoSystems systems)
         {
             ProtoWorld world = systems.World();
 
@@ -30,7 +30,7 @@ namespace Asteroids.Player
             _time = systems.GetService<ITimeService>();
         }
 
-        public void Run()
+        protected override void Run()
         {
             foreach (ProtoEntity e in _it)
             {
