@@ -2,6 +2,11 @@
 
 namespace Asteroids.Utils
 {
+    public struct TestBullet
+    {
+        public ProtoEntity BulletPrefab;
+    }
+
     public static class ProtoWorldExtensions
     {
         public static IProtoSystems AddServiceAs<T1>(this IProtoSystems systems, object service)

@@ -9,7 +9,7 @@ namespace Asteroids.Portal.Unity
     {
         [SerializeField] private Camera _camera;
 
-        protected override void Convert(in ProtoWorld world, in ProtoEntity e)
+        protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
             world.AddComponents(e, (ProtoEntity e, ref PortalBoundsAABB bounds) =>
             {

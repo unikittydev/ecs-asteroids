@@ -1,6 +1,4 @@
-﻿using Asteroids.Transform;
-using Asteroids.Utils;
-using Leopotam.EcsProto;
+﻿using Leopotam.EcsProto;
 using UnityEngine;
 
 namespace Asteroids.Conversion.Unity
@@ -9,8 +7,7 @@ namespace Asteroids.Conversion.Unity
     {
         internal void ConvertInternal(in ProtoWorld world, in ProtoEntity e)
         {
-            world.AddComponents<HasReferenceToUnityObjectTag>(e);
-            Destroy(this);
+
         }
     }
 }

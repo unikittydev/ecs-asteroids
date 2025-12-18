@@ -5,6 +5,7 @@ using Asteroids.Logger.Unity;
 using Asteroids.Physics;
 using Asteroids.Player;
 using Asteroids.Portal;
+using Asteroids.Prefabs.Unity;
 using Asteroids.Profiler.Unity;
 using Asteroids.Time;
 using Asteroids.Time.Unity;
@@ -27,6 +28,7 @@ namespace Asteroids.Boot
         private IInputService _input;
         private ILoggerService _logger;
         private IProfilerService _profiler;
+        private ConversionService _conversion;
 
         private void Awake()
         {
@@ -74,8 +76,9 @@ namespace Asteroids.Boot
         {
             _time = new TimeService();
             _input = new InputService();
-            _logger = new UnityLoggerService();
+            _logger = new UnityLogger();
             _profiler = new UnityProfiler();
+            _conversion = new ConversionService();
         }
 
         private void InitializeInitializationGroup()
@@ -87,6 +90,7 @@ namespace Asteroids.Boot
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<IInputService>(_input)
                 .AddServiceAs<ILoggerService>(_logger)
+                .AddServiceAs<ConversionService>(_conversion)
                 .Init();
         }
 
@@ -106,10 +110,11 @@ namespace Asteroids.Boot
         {
             _lateUpdateLoopSystems = new ProtoSystems(_world);
             _lateUpdateLoopSystems
-                .AddSystem(new CloneUnityObjectSystem())
+                .AddSystem(new PrefabInstantiationSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
+                .AddServiceAs<ConversionService>(_conversion)
                 .Init();
         }
 

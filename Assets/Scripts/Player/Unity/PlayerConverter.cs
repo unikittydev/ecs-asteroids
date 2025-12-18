@@ -21,7 +21,7 @@ namespace Asteroids.Player.Unity
         [SerializeField] private GameObject _laserPrefab;
         [SerializeField] private float _laserReloadTime;
 
-        protected override void Convert(in ProtoWorld world, in ProtoEntity e)
+        protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
             world.AddComponents(e, (ProtoEntity e, ref PlayerTag _, ref TeleportableTag _, ref PlayerMovementSpeed speed) =>
             {
@@ -29,6 +29,14 @@ namespace Asteroids.Player.Unity
                 speed.RotationSpeed = _rotationSpeedInDegrees * Mathf.Deg2Rad;
                 speed.MaxForwardSpeed = _maxForwardSpeed;
                 speed.MaxRotationSpeed = _maxRotationSpeedInDegrees * Mathf.Deg2Rad;
+            });
+
+            AddPrefab(_bulletPrefab, ePrefab =>
+            {
+                world.AddComponents(e, (ProtoEntity _, ref TestBullet bullet) =>
+                {
+                    bullet.BulletPrefab = ePrefab;
+                });
             });
         }
     }

@@ -7,7 +7,7 @@ namespace Asteroids.Transform.Unity
 {
     public class TransformConverter : Converter
     {
-        protected override void Convert(in ProtoWorld world, in ProtoEntity e)
+        protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
             world.AddComponents(e, (ProtoEntity e, ref TransformReference transformReference, ref Position position, ref Rotation rotation) =>
             {

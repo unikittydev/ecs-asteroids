@@ -3,7 +3,7 @@ using Debug = UnityEngine.Debug;
 
 namespace Asteroids.Logger.Unity
 {
-    public class UnityLoggerService : ILoggerService
+    public class UnityLogger : ILoggerService
     {
         [HideInCallstack]
         public void Log(object value)

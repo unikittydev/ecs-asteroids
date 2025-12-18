@@ -15,7 +15,7 @@ namespace Asteroids.Physics.Unity
         [SerializeField, Min(0f)] private float _initialMass;
         [SerializeField, Range(0f, 1f)] private float _initialBounciness;
 
-        protected override void Convert(in ProtoWorld world, in ProtoEntity e)
+        protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
             world.AddComponents(e, (ProtoEntity e, ref Velocity velocity, ref Torque torque, ref PhysicsBody physicsBody) =>
             {
