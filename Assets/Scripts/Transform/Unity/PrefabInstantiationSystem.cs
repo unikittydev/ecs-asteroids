@@ -1,5 +1,4 @@
-﻿using Asteroids.Conversion.Unity;
-using Asteroids.Transform;
+﻿using Asteroids.Transform;
 using Asteroids.Transform.Unity;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
@@ -45,7 +44,7 @@ namespace Asteroids.Prefabs.Unity
                     UnityEngine.Transform prefabTr = m_prefabReferenceAspect.Prefabs.Get(prefab).Prefab.transform;
                     UnityEngine.Transform instanceTr = Instantiate(prefabTr);
 
-                    _conversion.ConvertGameObjectToEntity(instanceTr.gameObject, _world);
+                    _conversion.ConvertGameObjectToEntity(_world, instanceTr.gameObject);
                 }
                 else
                 {

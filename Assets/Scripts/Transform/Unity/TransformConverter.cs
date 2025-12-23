@@ -9,7 +9,7 @@ namespace Asteroids.Transform.Unity
     {
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ProtoEntity e, ref TransformReference transformReference, ref Position position, ref Rotation rotation) =>
+            world.AddComponents(e, (ref TransformReference transformReference, ref Position position, ref Rotation rotation) =>
             {
                 UnityEngine.Transform tr = transform;
 

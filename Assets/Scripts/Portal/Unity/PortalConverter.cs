@@ -11,7 +11,7 @@ namespace Asteroids.Portal.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ProtoEntity e, ref PortalBoundsAABB bounds) =>
+            world.AddComponents(e, (ref PortalBoundsAABB bounds) =>
             {
                 bounds.CenterX = transform.position.x;
                 bounds.CenterY = transform.position.y;

@@ -15,7 +15,7 @@ namespace Asteroids.Conversion.Unity
             GameObject[] gameObjectsToConvert = SceneManager.GetActiveScene().GetRootGameObjects();
 
             ConversionService conversion = systems.GetService<ConversionService>();
-            conversion.ConvertGameObjectsToEntities(gameObjectsToConvert, world);
+            conversion.ConvertGameObjectsToEntities(world, gameObjectsToConvert);
         }
     }
 }

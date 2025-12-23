@@ -9,7 +9,8 @@ namespace Asteroids.Player
 
         public ProtoPool<PlayerInput> PlayersInput;
         public ProtoPool<PlayerMovementSpeed> PlayersSpeed;
-        public ProtoPool<TestBullet> Bullets;
+        public ProtoPool<PlayerWeapons> PlayerWeapons;
+        public ProtoPool<WeaponSettings> Weapons;
 
         public void Init(ProtoWorld world)
         {
@@ -18,7 +19,8 @@ namespace Asteroids.Player
 
             PlayersInput = _world.CreateAndAddPool<PlayerInput>();
             PlayersSpeed = _world.CreateAndAddPool<PlayerMovementSpeed>();
-            Bullets = _world.CreateAndAddPool<TestBullet>();
+            PlayerWeapons = _world.CreateAndAddPool<PlayerWeapons>();
+            Weapons = _world.CreateAndAddPool<WeaponSettings>();
             _world.CreateAndAddPool<PlayerTag>();
         }
 

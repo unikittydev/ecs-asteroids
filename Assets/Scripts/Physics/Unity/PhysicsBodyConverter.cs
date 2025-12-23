@@ -17,7 +17,7 @@ namespace Asteroids.Physics.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ProtoEntity e, ref Velocity velocity, ref Torque torque, ref PhysicsBody physicsBody) =>
+            world.AddComponents(e, (ref Velocity velocity, ref Torque torque, ref PhysicsBody physicsBody) =>
             {
                 velocity.X = _initialVelocity.x;
                 velocity.Y = _initialVelocity.y;

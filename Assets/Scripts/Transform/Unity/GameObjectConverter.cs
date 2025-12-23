@@ -1,13 +1,10 @@
-﻿using Leopotam.EcsProto;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Asteroids.Conversion.Unity
 {
+    [DisallowMultipleComponent]
     public sealed class GameObjectConverter : MonoBehaviour
     {
-        internal void ConvertInternal(in ProtoWorld world, in ProtoEntity e)
-        {
 
-        }
     }
 }

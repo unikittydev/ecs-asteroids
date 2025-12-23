@@ -1,6 +1,5 @@
 using System;
 using Asteroids.Input;
-using Asteroids.Prefabs;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
@@ -11,21 +10,16 @@ namespace Asteroids.Player
         private const float EPSILON = 0.001f;
 
         private PlayerAspect _playerAspect;
-        private PrefabAspect _prefabAspect;
 
         private ProtoIt _it;
 
         private IInputService _input;
 
-        private ProtoWorld _world;
-
         protected override void Init(IProtoSystems systems)
         {
             ProtoWorld world = systems.World();
-            _world = world;
 
             _playerAspect = world.Aspect<PlayerAspect>();
-            _prefabAspect = world.Aspect<PrefabAspect>();
 
             _it = new ProtoIt(new[] { typeof(PlayerTag) });
             _it.Init(world);
@@ -72,8 +66,7 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                ref TestBullet testBullet = ref _playerAspect.Bullets.Get(e);
-                _prefabAspect.Requests.Add(e).Prefab = testBullet.BulletPrefab;
+
             }
         }
 

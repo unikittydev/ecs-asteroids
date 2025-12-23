@@ -1646,9 +1646,9 @@ MonoBehaviour:
   _maxForwardSpeed: 6
   _maxRotationSpeedInDegrees: 180
   _bulletPrefab: {fileID: 1310993974}
-  _bulletReloadTime: 0
-  _laserPrefab: {fileID: 0}
-  _laserReloadTime: 0
+  _bulletReloadTime: 0.25
+  _laserPrefab: {fileID: 1310993974}
+  _laserReloadTime: 1
 --- !u!114 &946013598
 MonoBehaviour:
   m_ObjectHideFlags: 0

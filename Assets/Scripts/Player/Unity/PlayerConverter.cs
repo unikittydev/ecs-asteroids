@@ -23,21 +23,27 @@ namespace Asteroids.Player.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ProtoEntity e, ref PlayerTag _, ref TeleportableTag _, ref PlayerMovementSpeed speed) =>
+            world.AddComponents(e, (ref PlayerTag _, ref TeleportableTag _, ref PlayerMovementSpeed speed, ref PlayerWeapons weapons) =>
             {
                 speed.ForwardSpeed = _forwardSpeed;
                 speed.RotationSpeed = _rotationSpeedInDegrees * Mathf.Deg2Rad;
                 speed.MaxForwardSpeed = _maxForwardSpeed;
                 speed.MaxRotationSpeed = _maxRotationSpeedInDegrees * Mathf.Deg2Rad;
-            });
 
-            AddPrefab(_bulletPrefab, ePrefab =>
-            {
-                world.AddComponents(e, (ProtoEntity _, ref TestBullet bullet) =>
-                {
-                    bullet.BulletPrefab = ePrefab;
-                });
+                weapons.BulletWeapon = CreateWeapon(world, _bulletPrefab, _bulletReloadTime);
+                weapons.LaserWeapon = CreateWeapon(world, _laserPrefab, _laserReloadTime);
             });
+        }
+
+        private ProtoEntity CreateWeapon(ProtoWorld world, GameObject prefab, float reloadTime)
+        {
+            ProtoEntity ePrefab = CreatePrefab(prefab);
+            ProtoEntity weaponEntity = world.NewEntityWithComponents((ref WeaponSettings weaponSettings) =>
+            {
+                weaponSettings.Prefab = ePrefab;
+                weaponSettings.ReloadTime = reloadTime;
+            });
+            return weaponEntity;
         }
     }
 }
