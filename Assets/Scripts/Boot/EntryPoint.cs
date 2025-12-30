@@ -3,6 +3,7 @@ using Asteroids.Conversion.Unity;
 using Asteroids.Input;
 using Asteroids.Input.Unity;
 using Asteroids.Logger.Unity;
+using Asteroids.Objects;
 using Asteroids.Physics;
 using Asteroids.Player;
 using Asteroids.Portal;
@@ -132,6 +133,8 @@ namespace Asteroids.Boot
             _updateLoopSystems
                 .AddSystem(new PortalSystem())
                 .AddSystem(new PlayerFiringSystem())
+                .AddSystem(new DamageSystem())
+                .AddSystem(new AsteroidDestructionSystem())
                 .AddSystem(new TransformSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)

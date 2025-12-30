@@ -1,4 +1,5 @@
-﻿using Asteroids.Physics;
+﻿using Asteroids.Objects;
+using Asteroids.Physics;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
@@ -6,29 +7,25 @@ namespace Asteroids.Weapons
 {
     public class BulletCollisionSystem : SystemBase
     {
+        private ProtoWorld _world;
+
         private EntityAspect _entityAspect;
         private CollisionAspect _collisionAspect;
         private WeaponAspect _weaponAspect;
 
         private IProtoIt _it;
-        private IProtoIt _collisionIt;
 
         protected override void Init(IProtoSystems systems)
         {
-            ProtoWorld world = systems.World();
+            _world = systems.World();
 
-            _entityAspect = world.Aspect<EntityAspect>();
-            _collisionAspect = world.Aspect<CollisionAspect>();
-            _weaponAspect = world.Aspect<WeaponAspect>();
+            _entityAspect = _world.Aspect<EntityAspect>();
+            _collisionAspect = _world.Aspect<CollisionAspect>();
+            _weaponAspect = _world.Aspect<WeaponAspect>();
 
-            _it = world
+            _it = _world
                 .Iterator()
                 .Include<Bullet>()
-                .Create();
-
-            _collisionIt = world
-                .Iterator()
-                .Include<CollisionBeginEvent>()
                 .Create();
         }
 
@@ -38,7 +35,7 @@ namespace Asteroids.Weapons
             {
                 Bullet bullet = _weaponAspect.Bullets.Get(e);
 
-                if (HasBeginCollisionEvent(e))
+                if (_collisionAspect.HasBeginCollisionEvent(e, out ProtoEntity other))
                 {
                     DestroyEntityRequest request = new()
                     {
@@ -46,23 +43,15 @@ namespace Asteroids.Weapons
                     };
                     _entityAspect.DestroyRequests.Add(e) = request;
 
-                    // deal damage
+                    _world.NewEntityWithComponents((ProtoEntity e, ref DealDamageRequest req) =>
+                    {
+                        // TODO: Source - игрок, а не пуля
+                        req.Source = e;
+                        req.Target = other;
+                        req.Damage = bullet.Damage;
+                    });
                 }
             }
-        }
-
-        private bool HasBeginCollisionEvent(in ProtoEntity e)
-        {
-            foreach (ProtoEntity eventEntity in _collisionIt)
-            {
-                CollisionBeginEvent evt = _collisionAspect.CollisionBeginEvent.Get(eventEntity);
-                if (e == evt.First || e == evt.Second)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Asteroids.Physics;
+﻿using Asteroids.Objects;
+using Asteroids.Physics;
 using Asteroids.Player;
 using Asteroids.Portal;
 using Asteroids.Prefabs;
@@ -17,12 +18,14 @@ namespace Asteroids.Boot
         private EntityAspect _entityAspect;
         private TransformWithReferenceAspect _transformAspect;
         private PrefabAspect _prefabAspect;
-        private PrefabReferenceAspect m_prefabReferenceAspect;
+        private PrefabReferenceAspect _prefabReferenceAspect;
         private PlayerAspect _playerAspect;
         private PhysicsBodyAspect _physicsBodyAspect;
         private CollisionAspect _collisionAspect;
         private PortalAspect _portalAspect;
         private WeaponAspect _weaponAspect;
+        private HealthAspect _healthAspect;
+        private AsteroidAspect _asteroidAspect;
 
         public void Init(ProtoWorld world)
         {
@@ -38,8 +41,8 @@ namespace Asteroids.Boot
             _prefabAspect = new PrefabAspect();
             _prefabAspect.Init(_world);
 
-            m_prefabReferenceAspect = new PrefabReferenceAspect();
-            m_prefabReferenceAspect.Init(_world);
+            _prefabReferenceAspect = new PrefabReferenceAspect();
+            _prefabReferenceAspect.Init(_world);
 
             _playerAspect = new PlayerAspect();
             _playerAspect.Init(_world);
@@ -55,16 +58,27 @@ namespace Asteroids.Boot
 
             _weaponAspect = new WeaponAspect();
             _weaponAspect.Init(_world);
+
+            _healthAspect = new HealthAspect();
+            _healthAspect.Init(_world);
+
+            _asteroidAspect = new AsteroidAspect();
+            _asteroidAspect.Init(_world);
         }
 
         public void PostInit()
         {
+            _entityAspect.PostInit();
             _transformAspect.PostInit();
             _prefabAspect.PostInit();
-            m_prefabReferenceAspect.PostInit();
+            _prefabReferenceAspect.PostInit();
             _playerAspect.PostInit();
+            _collisionAspect.PostInit();
             _physicsBodyAspect.PostInit();
             _portalAspect.PostInit();
+            _weaponAspect.PostInit();
+            _healthAspect.PostInit();
+            _asteroidAspect.PostInit();
         }
 
         public ProtoWorld World()
