@@ -14,7 +14,7 @@ namespace Asteroids.Player
         [GetAspect] private WeaponAspect _weaponAspect;
 
         private IProtoIt _it = ProtoIterator
-            .Include<PlayerTag, IsFiringTag, PlayerWeapons, Position, Rotation>()
+            .Include<PlayerTag, PlayerWeapons, Position, Rotation>()
             .Create();
 
         protected override void Run()
@@ -23,7 +23,7 @@ namespace Asteroids.Player
 
             foreach (ProtoEntity e in _it)
             {
-                ref PlayerWeapons playerWeapons = ref _playerAspect.PlayerWeapons.Get(e);
+                PlayerWeapons playerWeapons = _playerAspect.PlayerWeapons.Get(e);
                 ref Weapon bulletWeapon = ref _weaponAspect.Weapons.Get(playerWeapons.BulletWeapon);
 
                 bulletWeapon.Counter += dt;
@@ -33,7 +33,11 @@ namespace Asteroids.Player
                     continue;
                 }
                 bulletWeapon.Counter -= bulletWeapon.ReloadTime;
-                FireBullet(e, bulletWeapon.Prefab, bulletWeapon.SpawnDistance);
+
+                if (_playerAspect.IsFiring.Has(e))
+                {
+                    FireBullet(e, bulletWeapon.Prefab, bulletWeapon.SpawnDistance);
+                }
             }
         }
 
