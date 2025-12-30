@@ -1,3 +1,4 @@
+using Asteroids.Time;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
@@ -6,12 +7,20 @@ namespace Asteroids
     public class SystemBase : IProtoInitSystem, IProtoRunSystem, IProtoDestroySystem
     {
         private IProfilerService _profiler;
+        private ITimeService _time;
+        private ILoggerService _logger;
+
+        protected IProfilerService Profiler => _profiler;
+        protected ITimeService Time => _time;
+        protected ILoggerService Logger => _logger;
 
         void IProtoInitSystem.Init(IProtoSystems systems)
         {
             #if ENABLE_PROFILER
             string name = $"{GetType().Name}.Init()";
             _profiler = systems.GetService<IProfilerService>();
+            _time = systems.GetService<ITimeService>();
+            _logger = systems.GetService<ILoggerService>();
             _profiler.BeginSample(name);
             #endif
             Init(systems);

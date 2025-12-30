@@ -1,5 +1,4 @@
-﻿using Asteroids.Time;
-using Asteroids.Transform;
+﻿using Asteroids.Transform;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
@@ -10,9 +9,7 @@ namespace Asteroids.Physics
         private TransformAspect _transforms;
         private PhysicsBodyAspect _physicsBodies;
 
-        private ProtoIt _it;
-
-        private ITimeService _time;
+        private IProtoIt _it;
 
         protected override void Init(IProtoSystems systems)
         {
@@ -21,15 +18,15 @@ namespace Asteroids.Physics
             _transforms = world.Aspect<TransformAspect>();
             _physicsBodies = world.Aspect<PhysicsBodyAspect>();
 
-            _it = new ProtoIt(new[] { typeof(Position), typeof(Rotation), typeof(Velocity), typeof(Torque) });
-            _it.Init(world);
-
-            _time = systems.GetService<ITimeService>();
+            _it = world
+                .Iterator()
+                .Include<Position, Rotation, Velocity, Torque>()
+                .Create();
         }
 
         protected override void Run()
         {
-            float dt = _time.FixedDeltaTime;
+            float dt = Time.FixedDeltaTime;
 
             foreach (ProtoEntity e in _it)
             {
@@ -38,9 +35,7 @@ namespace Asteroids.Physics
                 ref Velocity velocity = ref _physicsBodies.Velocities.Get(e);
                 ref Torque torque = ref _physicsBodies.Torques.Get(e);
 
-                position.X += velocity.X * dt;
-                position.Y += velocity.Y * dt;
-
+                position.Value += velocity.Value * dt;
                 rotation.Radians += torque.RadiansPerSecond * dt;
             }
         }

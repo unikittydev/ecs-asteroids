@@ -1,8 +1,9 @@
-﻿namespace Asteroids.Physics
+﻿using Asteroids.Utils;
+
+namespace Asteroids.Physics
 {
     public struct Velocity
     {
-        public float X;
-        public float Y;
+        public Vector2 Value;
     }
 }

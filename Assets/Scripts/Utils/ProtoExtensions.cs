@@ -1,4 +1,5 @@
-﻿using Leopotam.EcsProto;
+﻿using System;
+using Leopotam.EcsProto;
 
 namespace Asteroids.Utils
 {
@@ -535,6 +536,70 @@ namespace Asteroids.Utils
             ref T8 component8 = ref pool8.Add(e);
 
             onAddComponents?.Invoke(ref component1, ref component2, ref component3, ref component4, ref component5, ref component6, ref component7, ref component8);
+        }
+
+        public static bool TryAdd<T>(this ProtoPool<T> pool, in ProtoEntity e, ref T component)
+            where T : struct
+        {
+            if (pool.Has(e))
+            {
+                return false;
+            }
+
+            component = ref pool.Add(e);
+            return true;
+        }
+
+        public static bool TryAdd<T>(this ProtoPool<T> pool, in ProtoEntity e)
+            where T : struct
+        {
+            if (pool.Has(e))
+            {
+                return false;
+            }
+
+            pool.Add(e);
+            return true;
+        }
+
+        public static bool TryGet<T>(this ProtoPool<T> pool, in ProtoEntity e, ref T component)
+            where T : struct
+        {
+            if (!pool.Has(e))
+            {
+                return false;
+            }
+
+            component = ref pool.Get(e);
+            return true;
+        }
+
+        public static bool TryDel<T>(this ProtoPool<T> pool, in ProtoEntity e)
+            where T : struct
+        {
+            if (!pool.Has(e))
+            {
+                return false;
+            }
+
+            pool.Del(e);
+            return true;
+        }
+
+        public static ref T GetOrAdd<T>(this ProtoPool<T> pool, in ProtoEntity e)
+            where T : struct
+        {
+            if (pool.Has(e))
+            {
+                return ref pool.Get(e);
+            }
+
+            return ref pool.Add(e);
+        }
+
+        public static IteratorBuilder Iterator(this ProtoWorld world)
+        {
+            return new IteratorBuilder(world);
         }
     }
 }

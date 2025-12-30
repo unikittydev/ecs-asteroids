@@ -1,10 +1,11 @@
 ﻿using Leopotam.EcsProto;
 
-namespace Asteroids.Player
+namespace Asteroids.Weapons
 {
-    public struct WeaponSettings
+    public struct Weapon
     {
         public ProtoEntity Prefab;
+        public float SpawnDistance;
         public float Counter;
         public float ReloadTime;
     }

@@ -2,6 +2,7 @@
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 using UnityEngine;
+using Vector2 = UnityEngine.Vector2;
 
 namespace Asteroids.Physics.Unity
 {
@@ -19,9 +20,7 @@ namespace Asteroids.Physics.Unity
         {
             world.AddComponents(e, (ref Velocity velocity, ref Torque torque, ref PhysicsBody physicsBody) =>
             {
-                velocity.X = _initialVelocity.x;
-                velocity.Y = _initialVelocity.y;
-
+                velocity.Value = new Utils.Vector2(_initialVelocity.x, _initialVelocity.y);
                 torque.RadiansPerSecond = Mathf.Deg2Rad * _initialTorqueDegrees;
 
                 physicsBody.Radius = _initialRadius;

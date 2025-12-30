@@ -11,6 +11,7 @@ namespace Asteroids.Transform.Unity
     public class ConversionService
     {
         private readonly Dictionary<GameObject, ProtoEntity> _convertedObjects = new();
+        private readonly Dictionary<GameObject, ProtoEntity> _prefabs = new();
         private readonly List<GameObjectConverter> _goConverters = new();
         private readonly List<Converter> _converters = new();
 
@@ -50,6 +51,7 @@ namespace Asteroids.Transform.Unity
                 }
 
                 _converters.Clear();
+                Object.Destroy(goConverter);
             }
 
             _goConverters.Clear();
@@ -60,22 +62,18 @@ namespace Asteroids.Transform.Unity
 
         private ProtoEntity GetOrCreatePrefab(ProtoWorld world, GameObject go)
         {
-            if (_convertedObjects.TryGetValue(go, out ProtoEntity e))
+            if (_prefabs.TryGetValue(go, out ProtoEntity e))
             {
                 return e;
             }
 
-            e = ConvertGameObjectToEntity(world, go);
-            AddPrefabLink(world, e, go);
-            return e;
-        }
-
-        private void AddPrefabLink(in ProtoWorld world, in ProtoEntity e, GameObject prefab)
-        {
-            world.AddComponents(e, (ref PrefabReference link) =>
+            e = world.NewEntityWithComponents((ref PrefabReference link) =>
             {
-                link.Prefab = prefab;
+                link.Prefab = go;
             });
+            _prefabs.Add(go, e);
+
+            return e;
         }
     }
 }

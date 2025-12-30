@@ -1,0 +1,64 @@
+﻿using System.Runtime.CompilerServices;
+
+namespace Asteroids.Utils
+{
+    public struct Vector2
+    {
+        public float X;
+        public float Y;
+
+        public Vector2(in float x, in float y)
+        {
+            X = x;
+            Y = y;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 operator +(in Vector2 left, in Vector2 right)
+        {
+            return new Vector2(left.X + right.X, left.Y + right.Y);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 operator -(in Vector2 left, in Vector2 right)
+        {
+            return new Vector2(left.X - right.X, left.Y - right.Y);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 operator -(in Vector2 left)
+        {
+            return new Vector2(-left.X, -left.Y);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 operator *(in Vector2 left, in float right)
+        {
+            return new Vector2(left.X * right, left.Y * right);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 operator *(in float left, in Vector2 right)
+        {
+            return new Vector2(left * right.X, left * right.Y);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 operator *(in Vector2 left, in Vector2 right)
+        {
+            return new Vector2(left.X * right.X, left.Y * right.Y);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 operator /(in Vector2 left, in float right)
+        {
+            return new Vector2(left.X / right, left.Y / right);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static implicit operator Vector2(in float left)
+        {
+            return new Vector2(left, left);
+        }
+    }
+}

@@ -1,6 +1,7 @@
 ﻿using Asteroids.Conversion.Unity;
 using Asteroids.Portal;
 using Asteroids.Utils;
+using Asteroids.Weapons;
 using Leopotam.EcsProto;
 using UnityEngine;
 
@@ -17,9 +18,11 @@ namespace Asteroids.Player.Unity
         [Header("Primary Weapon")]
         [SerializeField] private GameObject _bulletPrefab;
         [SerializeField] private float _bulletReloadTime;
+        [SerializeField] private float _bulletSpawnDistance;
         [Header("Secondary Weapon")]
         [SerializeField] private GameObject _laserPrefab;
         [SerializeField] private float _laserReloadTime;
+        [SerializeField] private float _laserSpawnDistance;
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
@@ -30,18 +33,19 @@ namespace Asteroids.Player.Unity
                 speed.MaxForwardSpeed = _maxForwardSpeed;
                 speed.MaxRotationSpeed = _maxRotationSpeedInDegrees * Mathf.Deg2Rad;
 
-                weapons.BulletWeapon = CreateWeapon(world, _bulletPrefab, _bulletReloadTime);
-                weapons.LaserWeapon = CreateWeapon(world, _laserPrefab, _laserReloadTime);
+                weapons.BulletWeapon = CreateWeapon(world, _bulletPrefab, _bulletReloadTime, _bulletSpawnDistance);
+                weapons.LaserWeapon = CreateWeapon(world, _laserPrefab, _laserReloadTime, _laserSpawnDistance);
             });
         }
 
-        private ProtoEntity CreateWeapon(ProtoWorld world, GameObject prefab, float reloadTime)
+        private ProtoEntity CreateWeapon(ProtoWorld world, GameObject prefab, float reloadTime, float spawnDistance)
         {
             ProtoEntity ePrefab = CreatePrefab(prefab);
-            ProtoEntity weaponEntity = world.NewEntityWithComponents((ref WeaponSettings weaponSettings) =>
+            ProtoEntity weaponEntity = world.NewEntityWithComponents((ref Weapon weapon) =>
             {
-                weaponSettings.Prefab = ePrefab;
-                weaponSettings.ReloadTime = reloadTime;
+                weapon.Prefab = ePrefab;
+                weapon.ReloadTime = reloadTime;
+                weapon.SpawnDistance = spawnDistance;
             });
             return weaponEntity;
         }

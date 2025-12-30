@@ -15,10 +15,7 @@ namespace Asteroids.Transform.Unity
 
                 transformReference.Transform = tr;
 
-                Vector3 trPosition = tr.position;
-                position.X = trPosition.x;
-                position.Y = trPosition.y;
-
+                position.Value = TransformUtils.Vector3ToPosition(tr.position);
                 rotation.Radians = Mathf.Deg2Rad * tr.eulerAngles.z;
             });
         }

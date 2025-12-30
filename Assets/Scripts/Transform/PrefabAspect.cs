@@ -7,14 +7,16 @@ namespace Asteroids.Prefabs
     {
         private ProtoWorld _world;
 
-        public ProtoPool<InstantiatePrefabRequest> Requests;
+        public ProtoPool<InstantiatePrefabRequest> InstantiateRequests;
+        public ProtoPool<SetTransformRequest> SetTransformRequests;
 
         public void Init(ProtoWorld world)
         {
             _world = world;
             _world.AddAspect(this);
 
-            Requests = _world.CreateAndAddPool<InstantiatePrefabRequest>();
+            InstantiateRequests = _world.CreateAndAddPool<InstantiatePrefabRequest>();
+            SetTransformRequests = _world.CreateAndAddPool<SetTransformRequest>();
         }
 
         public void PostInit()

@@ -11,7 +11,7 @@ namespace Asteroids.Player
 
         private PlayerAspect _playerAspect;
 
-        private ProtoIt _it;
+        private IProtoIt _it;
 
         private IInputService _input;
 
@@ -21,8 +21,10 @@ namespace Asteroids.Player
 
             _playerAspect = world.Aspect<PlayerAspect>();
 
-            _it = new ProtoIt(new[] { typeof(PlayerTag) });
-            _it.Init(world);
+            _it = world
+                .Iterator()
+                .Include<PlayerTag>()
+                .Create();
 
             _input = systems.GetService<IInputService>();
             _input.Enable();
@@ -66,13 +68,16 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-
+                _playerAspect.IsFiring.Add(e);
             }
         }
 
         private void OnFireComplete()
         {
-
+            foreach (ProtoEntity e in _it)
+            {
+                _playerAspect.IsFiring.Del(e);
+            }
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Linq;
 using Asteroids.Conversion.Unity;
 using Asteroids.Input;
 using Asteroids.Input.Unity;
@@ -11,18 +12,29 @@ using Asteroids.Time;
 using Asteroids.Time.Unity;
 using Asteroids.Transform.Unity;
 using Asteroids.Utils;
+using Asteroids.Weapons;
 using Leopotam.EcsProto;
 using UnityEngine;
+using UnityEngine.LowLevel;
+using UnityEngine.PlayerLoop;
 
 namespace Asteroids.Boot
 {
+    public struct EntityEarlyUpdate { }
+    public struct EntityUpdate { }
+    public struct EntityFixedUpdate { }
+    public struct EntityLateUpdate { }
+    public struct EntityPostLateUpdate { }
+
     public class EntryPoint : MonoBehaviour
     {
         private ProtoWorld _world;
         private IProtoSystems _initializationSystems;
+        private IProtoSystems _earlyUpdateLoopSystems;
         private IProtoSystems _updateLoopSystems;
         private IProtoSystems _fixedUpdateLoopSystems;
         private IProtoSystems _lateUpdateLoopSystems;
+        private IProtoSystems _postLateUpdateLoopSystems;
 
         private ITimeService _time;
         private IInputService _input;
@@ -32,32 +44,22 @@ namespace Asteroids.Boot
 
         private void Awake()
         {
+            PlayerLoopSystem loop = PlayerLoop.GetDefaultPlayerLoop();
+            PlayerLoop.SetPlayerLoop(loop);
+
             InitializeWorld();
             InitializeServices();
             InitializeInitializationGroup();
+            InitializeEarlyUpdateGroup();
+            InitializeFixedUpdateGroup();
             InitializeUpdateGroup();
             InitializeLateUpdateGroup();
-            InitializeFixedUpdateGroup();
+            InitializePostLateUpdateGroup();
         }
 
         private void Start()
         {
-            _initializationSystems?.Run();
-        }
-
-        private void Update()
-        {
-            _updateLoopSystems?.Run();
-        }
-
-        private void LateUpdate()
-        {
-            _lateUpdateLoopSystems?.Run();
-        }
-
-        private void FixedUpdate()
-        {
-            _fixedUpdateLoopSystems?.Run();
+            _initializationSystems.Run();
         }
 
         private void OnDestroy()
@@ -88,10 +90,40 @@ namespace Asteroids.Boot
                 .AddSystem(new PlayerInputMoveSystem())
                 .AddSystem(new ConversionSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
+                .AddServiceAs<ITimeService>(_time)
+                .AddServiceAs<ILoggerService>(_logger)
                 .AddServiceAs<IInputService>(_input)
+                .AddServiceAs<ConversionService>(_conversion)
+                .Init();
+        }
+
+        private void InitializeEarlyUpdateGroup()
+        {
+            _earlyUpdateLoopSystems = new ProtoSystems(_world);
+            _earlyUpdateLoopSystems
+                .AddServiceAs<IProfilerService>(_profiler)
+                .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
                 .AddServiceAs<ConversionService>(_conversion)
                 .Init();
+
+            AddSystemWithCallback<EarlyUpdate, EntityEarlyUpdate>(_earlyUpdateLoopSystems.Run);
+        }
+
+        private void InitializePostLateUpdateGroup()
+        {
+            _postLateUpdateLoopSystems = new ProtoSystems(_world);
+            _postLateUpdateLoopSystems
+                .AddSystem(new EntityDestructionSystem())
+                .AddSystem(new PrefabInstantiationSystem())
+                .AddSystem(new DebugComponentsSystem())
+                .AddServiceAs<IProfilerService>(_profiler)
+                .AddServiceAs<ITimeService>(_time)
+                .AddServiceAs<ILoggerService>(_logger)
+                .AddServiceAs<ConversionService>(_conversion)
+                .Init();
+
+            AddSystemWithCallback<PostLateUpdate, EntityPostLateUpdate>(_postLateUpdateLoopSystems.Run);
         }
 
         private void InitializeUpdateGroup()
@@ -99,23 +131,26 @@ namespace Asteroids.Boot
             _updateLoopSystems = new ProtoSystems(_world);
             _updateLoopSystems
                 .AddSystem(new PortalSystem())
+                .AddSystem(new PlayerFiringSystem())
                 .AddSystem(new TransformSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
                 .Init();
+
+            AddSystemWithCallback<Update.ScriptRunBehaviourUpdate, EntityUpdate>(_updateLoopSystems.Run);
         }
 
         private void InitializeLateUpdateGroup()
         {
             _lateUpdateLoopSystems = new ProtoSystems(_world);
             _lateUpdateLoopSystems
-                .AddSystem(new PrefabInstantiationSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
-                .AddServiceAs<ConversionService>(_conversion)
                 .Init();
+
+            AddSystemWithCallback<PreLateUpdate.ScriptRunBehaviourLateUpdate, EntityLateUpdate>(_lateUpdateLoopSystems.Run);
         }
 
         private void InitializeFixedUpdateGroup()
@@ -123,24 +158,68 @@ namespace Asteroids.Boot
             _fixedUpdateLoopSystems = new ProtoSystems(_world);
             _fixedUpdateLoopSystems
                 .AddSystem(new PlayerMovementSystem())
+                .AddSystem(new BulletMoveSystem())
+                .AddSystem(new BulletCollisionSystem())
                 .AddSystem(new PhysicsMovementSystem())
                 .AddSystem(new PhysicsCollisionSystem())
+                .AddSystem(new CollisionEventsSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
                 .Init();
+
+            AddSystemWithCallback<FixedUpdate.ScriptRunBehaviourFixedUpdate, EntityFixedUpdate>(_fixedUpdateLoopSystems.Run);
         }
 
         private void CleanupSystems()
         {
             _initializationSystems?.Destroy();
             _initializationSystems = null;
+            _earlyUpdateLoopSystems?.Destroy();
+            _earlyUpdateLoopSystems = null;
             _updateLoopSystems?.Destroy();
             _updateLoopSystems = null;
             _lateUpdateLoopSystems?.Destroy();
             _lateUpdateLoopSystems = null;
             _fixedUpdateLoopSystems?.Destroy();
             _fixedUpdateLoopSystems = null;
+            _postLateUpdateLoopSystems?.Destroy();
+            _postLateUpdateLoopSystems = null;
+        }
+
+        private static void AddSystemWithCallback<T, TAdd>(PlayerLoopSystem.UpdateFunction callback)
+        {
+            PlayerLoopSystem newSystem = new()
+            {
+                updateDelegate = callback,
+                type = typeof(TAdd)
+            };
+
+            PlayerLoopSystem defaultSystems = PlayerLoop.GetCurrentPlayerLoop();
+            AddSystem<T>(ref defaultSystems, newSystem);
+            PlayerLoop.SetPlayerLoop(defaultSystems);
+        }
+
+        private static bool AddSystem<T>(ref PlayerLoopSystem system, PlayerLoopSystem replacement)
+        {
+            if (system.type == typeof(T))
+            {
+                system.subSystemList = system.subSystemList != null
+                    ? system.subSystemList.Concat(new[] { replacement }).ToArray()
+                    : new[] { replacement };
+                return true;
+            }
+            if (system.subSystemList != null)
+            {
+                for (var i = 0; i < system.subSystemList.Length; i++)
+                {
+                    if (AddSystem<T>(ref system.subSystemList[i], replacement))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
     }
 }

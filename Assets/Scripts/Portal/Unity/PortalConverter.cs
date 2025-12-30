@@ -2,6 +2,7 @@ using Asteroids.Conversion.Unity;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 using UnityEngine;
+using Vector2 = UnityEngine.Vector2;
 
 namespace Asteroids.Portal.Unity
 {

@@ -1,8 +1,9 @@
-﻿namespace Asteroids.Transform
+﻿using Asteroids.Utils;
+
+namespace Asteroids.Transform
 {
     public struct Position
     {
-        public float X;
-        public float Y;
+        public Vector2 Value;
     }
 }
