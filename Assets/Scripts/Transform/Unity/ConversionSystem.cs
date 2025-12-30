@@ -10,12 +10,10 @@ namespace Asteroids.Conversion.Unity
     {
         protected override void Init(IProtoSystems systems)
         {
-            ProtoWorld world = systems.World();
-
             GameObject[] gameObjectsToConvert = SceneManager.GetActiveScene().GetRootGameObjects();
 
             ConversionService conversion = systems.GetService<ConversionService>();
-            conversion.ConvertGameObjectsToEntities(world, gameObjectsToConvert);
+            conversion.ConvertGameObjectsToEntities(World, gameObjectsToConvert);
         }
     }
 }

@@ -19,7 +19,6 @@ namespace Asteroids
 
         void IProtoInitSystem.Init(IProtoSystems systems)
         {
-
             #if ENABLE_PROFILER
             _profiler = systems.GetService<IProfilerService>();
             string name = $"{GetType().Name}.Init()";
