@@ -6,21 +6,11 @@ namespace Asteroids.Objects
 {
     public class DamageSystem : SystemBase
     {
-        private HealthAspect _healthAspect;
+        [GetAspect] private HealthAspect _healthAspect;
 
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            ProtoWorld world = systems.World();
-
-            _healthAspect = world.Aspect<HealthAspect>();
-
-            _it = world
-                .Iterator()
-                .Include<DealDamageRequest>()
-                .Create();
-        }
+        private IProtoIt _it = ProtoIterator
+            .Include<DealDamageRequest>()
+            .Create();
 
         protected override void Run()
         {

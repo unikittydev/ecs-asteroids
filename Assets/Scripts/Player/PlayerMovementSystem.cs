@@ -7,25 +7,13 @@ namespace Asteroids.Player
 {
     public class PlayerMovementSystem : SystemBase
     {
-        private PlayerAspect _playerAspect;
-        private TransformAspect _transformAspect;
-        private PhysicsBodyAspect _physicsBodyAspect;
+        [GetAspect] private PlayerAspect _playerAspect;
+        [GetAspect] private TransformAspect _transformAspect;
+        [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
 
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            ProtoWorld world = systems.World();
-
-            _playerAspect = world.Aspect<PlayerAspect>();
-            _transformAspect = world.Aspect<TransformAspect>();
-            _physicsBodyAspect = world.Aspect<PhysicsBodyAspect>();
-
-            _it = world
-                .Iterator()
-                .Include<PlayerTag, PlayerInput, Rotation, PlayerMovementSpeed, Velocity, Torque>()
-                .Create();
-        }
+        private IProtoIt _it = ProtoIterator
+            .Include<PlayerTag, PlayerInput, Rotation, PlayerMovementSpeed, Velocity, Torque>()
+            .Create();
 
         protected override void Run()
         {

@@ -8,41 +8,21 @@ namespace Asteroids.Physics
 {
     public class PhysicsCollisionSystem : SystemBase
     {
+        [GetAspect] private TransformAspect _transformAspect;
+        [GetAspect] private PhysicsBodyAspect _physicsBodiesAspect;
+        [GetAspect] private CollisionAspect _collisionAspect;
+
+        private IProtoIt _it1 = ProtoIterator
+            .Include<Position, Velocity, Torque, PhysicsBody>()
+            .Create();
+        private IProtoIt _it2 = ProtoIterator
+            .Include<Position, Velocity, Torque, PhysicsBody>()
+            .Create();
+        private IProtoIt _collisionIt = ProtoIterator
+            .Include<HandleCollisionEventsRequest>()
+            .Create();
+
         private readonly HashSet<(ProtoEntity, ProtoEntity)> _processedPairs = new();
-
-        private ProtoWorld _world;
-
-        private TransformAspect _transformAspect;
-        private PhysicsBodyAspect _physicsBodiesAspect;
-        private CollisionAspect _collisionAspect;
-
-        private IProtoIt _it1;
-        private IProtoIt _it2;
-        private IProtoIt _collisionIt;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            _world = systems.World();
-
-            _transformAspect = _world.Aspect<TransformAspect>();
-            _physicsBodiesAspect = _world.Aspect<PhysicsBodyAspect>();
-            _collisionAspect = _world.Aspect<CollisionAspect>();
-
-            _it1 = _world
-                .Iterator()
-                .Include<Position, Velocity, Torque, PhysicsBody>()
-                .Create();
-
-            _it2 = _world
-                .Iterator()
-                .Include<Position, Velocity, Torque, PhysicsBody>()
-                .Create();
-
-            _collisionIt = _world
-                .Iterator()
-                .Include<HandleCollisionEventsRequest>()
-                .Create();
-        }
 
         protected override void Run()
         {
@@ -99,7 +79,7 @@ namespace Asteroids.Physics
                 }
                 if (!pairFound)
                 {
-                    _world.NewEntityWithComponents((ProtoEntity _, ref HandleCollisionEventsRequest req) =>
+                    World.NewEntityWithComponents((ProtoEntity _, ref HandleCollisionEventsRequest req) =>
                     {
                         req.First = e1;
                         req.Second = e2;

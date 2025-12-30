@@ -7,25 +7,13 @@ namespace Asteroids.Weapons
 {
     public class BulletMoveSystem : SystemBase
     {
-        private TransformAspect _transformAspect;
-        private PhysicsBodyAspect _physicsBodyAspect;
-        private WeaponAspect _weaponAspect;
+        [GetAspect] private TransformAspect _transformAspect;
+        [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
+        [GetAspect] private WeaponAspect _weaponAspect;
 
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            ProtoWorld world = systems.World();
-
-            _transformAspect = world.Aspect<TransformAspect>();
-            _physicsBodyAspect = world.Aspect<PhysicsBodyAspect>();
-            _weaponAspect = world.Aspect<WeaponAspect>();
-
-            _it = world
-                .Iterator()
-                .Include<Bullet, InitializeBulletRequest, Rotation, Velocity>()
-                .Create();
-        }
+        private IProtoIt _it = ProtoIterator
+            .Include<Bullet, InitializeBulletRequest, Rotation, Velocity>()
+            .Create();
 
         protected override void Run()
         {

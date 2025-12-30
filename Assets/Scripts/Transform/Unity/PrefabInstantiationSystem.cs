@@ -7,30 +7,19 @@ namespace Asteroids.Prefabs.Unity
 {
     public class PrefabInstantiationSystem : SystemBase
     {
-        private ProtoWorld _world;
+        [GetAspect] private PrefabAspect _prefabAspect;
+        [GetAspect] private PrefabReferenceAspect _prefabReferenceAspect;
+        [GetAspect] private TransformWithReferenceAspect _transformAspect;
 
-        private PrefabAspect _prefabAspect;
-        private PrefabReferenceAspect _prefabReferenceAspect;
-        private TransformWithReferenceAspect _transformAspect;
+        private IProtoIt _it = ProtoIterator
+            .Include<InstantiatePrefabRequest>()
+            .Create();
 
         private ConversionService _conversion;
 
-        private IProtoIt _it;
-
         protected override void Init(IProtoSystems systems)
         {
-            _world = systems.World();
-
-            _prefabAspect = _world.Aspect<PrefabAspect>();
-            _transformAspect = _world.Aspect<TransformWithReferenceAspect>();
-            _prefabReferenceAspect = _world.Aspect<PrefabReferenceAspect>();
-
             _conversion = systems.GetService<ConversionService>();
-
-            _it = _world
-                .Iterator()
-                .Include<InstantiatePrefabRequest>()
-                .Create();
         }
 
         protected override void Run()
@@ -60,11 +49,11 @@ namespace Asteroids.Prefabs.Unity
                         instanceTr = Instantiate(prefabTr);
                     }
 
-                    instance = _conversion.ConvertGameObjectToEntity(_world, instanceTr.gameObject);
+                    instance = _conversion.ConvertGameObjectToEntity(World, instanceTr.gameObject);
                 }
                 else
                 {
-                    instance = _world.CloneEntity(prefab);
+                    instance = World.CloneEntity(prefab);
 
                     // Это не внешний префаб, есть Unity Transform
                     if (_transformAspect.Transforms.Has(prefab))

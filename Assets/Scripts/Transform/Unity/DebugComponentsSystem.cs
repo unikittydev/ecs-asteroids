@@ -8,26 +8,19 @@ namespace Asteroids.Transform.Unity
 {
     public class DebugComponentsSystem : SystemBase
     {
+        [GetAspect] private TransformWithReferenceAspect _transformAspect;
+
+        private IProtoIt _it = ProtoIterator
+            .Include<TransformReference>()
+            .Create();
+
         private readonly Dictionary<Type, FieldInfo[]> _typeToFieldMap = new();
 
-        private ProtoWorld _world;
         private Slice<IProtoPool> _pools;
-
-        private TransformWithReferenceAspect _transformAspect;
-
-        private IProtoIt _it;
 
         protected override void Init(IProtoSystems systems)
         {
-            _world = systems.World();
-            _pools = _world.Pools();
-
-            _transformAspect = _world.Aspect<TransformWithReferenceAspect>();
-
-            _it = _world
-                .Iterator()
-                .Include<TransformReference>()
-                .Create();
+            _pools = World.Pools();
         }
 
         protected override void Run()

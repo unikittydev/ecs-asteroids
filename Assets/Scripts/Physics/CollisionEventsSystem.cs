@@ -5,42 +5,23 @@ namespace Asteroids.Physics
 {
     public class CollisionEventsSystem : SystemBase
     {
-        private ProtoWorld _world;
-        private CollisionAspect _collisionAspect;
+        [GetAspect] private CollisionAspect _collisionAspect;
 
-        private IProtoIt _requestIt;
-        private IProtoIt _collisionEndedBeginIt;
-        private IProtoIt _collisionEndedStayIt;
-        private IProtoIt _collisionEndedIt;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            _world = systems.World();
-            _collisionAspect = _world.Aspect<CollisionAspect>();
-
-            _requestIt = _world
-                .Iterator()
-                .Include<HandleCollisionEventsRequest>()
-                .Create();
-
-            _collisionEndedBeginIt = _world
-                .Iterator()
-                .Exclude<HandleCollisionEventsRequest>()
-                .Include<CollisionBeginEvent>()
-                .Create();
-
-            _collisionEndedStayIt = _world
-                .Iterator()
-                .Exclude<HandleCollisionEventsRequest>()
-                .Include<CollisionStayEvent>()
-                .Create();
-
-            _collisionEndedIt = _world
-                .Iterator()
-                .Exclude<HandleCollisionEventsRequest>()
-                .Include<CollisionEndEvent>()
-                .Create();
-        }
+        private IProtoIt _requestIt = ProtoIterator
+            .Include<HandleCollisionEventsRequest>()
+            .Create();
+        private IProtoIt _collisionEndedBeginIt = ProtoIterator
+            .Exclude<HandleCollisionEventsRequest>()
+            .Include<CollisionBeginEvent>()
+            .Create();
+        private IProtoIt _collisionEndedStayIt = ProtoIterator
+            .Exclude<HandleCollisionEventsRequest>()
+            .Include<CollisionStayEvent>()
+            .Create();
+        private IProtoIt _collisionEndedIt = ProtoIterator
+            .Exclude<HandleCollisionEventsRequest>()
+            .Include<CollisionEndEvent>()
+            .Create();
 
         protected override void Run()
         {
@@ -76,7 +57,7 @@ namespace Asteroids.Physics
             // 4. END event lasts 1 frame. If no request & has end event, remove end and destroy
             foreach (ProtoEntity e in _collisionEndedIt)
             {
-                _world.DelEntity(e);
+                World.DelEntity(e);
             }
 
             // 3. Entities WITHOUT HandleCollisionEventsRequest, but WITH Begin or Stay: add End

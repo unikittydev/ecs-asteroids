@@ -6,25 +6,12 @@ namespace Asteroids.Transform.Unity
 {
     public class EntityDestructionSystem : SystemBase
     {
-        private ProtoWorld _world;
+        [GetAspect] private EntityAspect _entityAspect;
+        [GetAspect] private TransformWithReferenceAspect _transformAspect;
 
-        private EntityAspect _entityAspect;
-        private TransformWithReferenceAspect _transformAspect;
-
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            _world = systems.World();
-
-            _entityAspect = _world.Aspect<EntityAspect>();
-            _transformAspect = _world.Aspect<TransformWithReferenceAspect>();
-
-            _it = _world
-                .Iterator()
-                .Include<DestroyEntityRequest>()
-                .Create();
-        }
+        private IProtoIt _it = ProtoIterator
+            .Include<DestroyEntityRequest>()
+            .Create();
 
         protected override void Run()
         {
@@ -38,7 +25,7 @@ namespace Asteroids.Transform.Unity
                     Object.Destroy(transformRef.Transform.gameObject);
                 }
 
-                _world.DelEntity(request.EntityToDestroy);
+                World.DelEntity(request.EntityToDestroy);
 
                 if (request.EntityToDestroy != e)
                 {

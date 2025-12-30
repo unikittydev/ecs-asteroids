@@ -6,23 +6,12 @@ namespace Asteroids.Physics
 {
     public class PhysicsMovementSystem : SystemBase
     {
-        private TransformAspect _transforms;
-        private PhysicsBodyAspect _physicsBodies;
+        [GetAspect] private TransformAspect _transforms;
+        [GetAspect] private PhysicsBodyAspect _physicsBodies;
 
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            ProtoWorld world = systems.World();
-
-            _transforms = world.Aspect<TransformAspect>();
-            _physicsBodies = world.Aspect<PhysicsBodyAspect>();
-
-            _it = world
-                .Iterator()
-                .Include<Position, Rotation, Velocity, Torque>()
-                .Create();
-        }
+        private IProtoIt _it = ProtoIterator
+            .Include<Position, Rotation, Velocity, Torque>()
+            .Create();
 
         protected override void Run()
         {

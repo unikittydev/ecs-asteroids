@@ -7,27 +7,11 @@ namespace Asteroids.Weapons
 {
     public class BulletCollisionSystem : SystemBase
     {
-        private ProtoWorld _world;
+        [GetAspect] private EntityAspect _entityAspect;
+        [GetAspect] private CollisionAspect _collisionAspect;
+        [GetAspect] private WeaponAspect _weaponAspect;
 
-        private EntityAspect _entityAspect;
-        private CollisionAspect _collisionAspect;
-        private WeaponAspect _weaponAspect;
-
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            _world = systems.World();
-
-            _entityAspect = _world.Aspect<EntityAspect>();
-            _collisionAspect = _world.Aspect<CollisionAspect>();
-            _weaponAspect = _world.Aspect<WeaponAspect>();
-
-            _it = _world
-                .Iterator()
-                .Include<Bullet>()
-                .Create();
-        }
+        private IProtoIt _it = ProtoIterator.Include<Bullet>().Create();
 
         protected override void Run()
         {
@@ -43,7 +27,7 @@ namespace Asteroids.Weapons
                     };
                     _entityAspect.DestroyRequests.Add(e) = request;
 
-                    _world.NewEntityWithComponents((ProtoEntity e, ref DealDamageRequest req) =>
+                    World.NewEntityWithComponents((ProtoEntity e, ref DealDamageRequest req) =>
                     {
                         // TODO: Source - игрок, а не пуля
                         req.Source = e;

@@ -8,27 +8,14 @@ namespace Asteroids.Player
 {
     public class PlayerFiringSystem : SystemBase
     {
-        private PlayerAspect _playerAspect;
-        private TransformAspect _transformAspect;
-        private PrefabAspect _prefabAspect;
-        private WeaponAspect _weaponAspect;
+        [GetAspect] private PlayerAspect _playerAspect;
+        [GetAspect] private TransformAspect _transformAspect;
+        [GetAspect] private PrefabAspect _prefabAspect;
+        [GetAspect] private WeaponAspect _weaponAspect;
 
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            ProtoWorld world = systems.World();
-
-            _playerAspect = world.Aspect<PlayerAspect>();
-            _transformAspect = world.Aspect<TransformAspect>();
-            _prefabAspect = world.Aspect<PrefabAspect>();
-            _weaponAspect = world.Aspect<WeaponAspect>();
-
-            _it = world
-                .Iterator()
-                .Include<PlayerTag, IsFiringTag, PlayerWeapons, Position, Rotation>()
-                .Create();
-        }
+        private IProtoIt _it = ProtoIterator
+            .Include<PlayerTag, IsFiringTag, PlayerWeapons, Position, Rotation>()
+            .Create();
 
         protected override void Run()
         {

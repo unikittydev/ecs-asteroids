@@ -10,9 +10,9 @@ namespace Asteroids.Physics
         [CreatePool] public ProtoPool<CollisionStayEvent> CollisionStayEvent;
         [CreatePool] public ProtoPool<CollisionEndEvent> CollisionEndEvent;
 
-        public IProtoIt CollisionBeginIt { get; } = new IteratorBuilder().Include<CollisionBeginEvent>().CreateNew();
-        public IProtoIt CollisionStayIt { get; } = new IteratorBuilder().Include<CollisionStayEvent>().CreateNew();
-        public IProtoIt CollisionEndIt { get; } = new IteratorBuilder().Include<CollisionEndEvent>().CreateNew();
+        public IProtoIt CollisionBeginIt { get; } = ProtoIterator.Include<CollisionBeginEvent>().Create();
+        public IProtoIt CollisionStayIt { get; } = ProtoIterator.Include<CollisionStayEvent>().Create();
+        public IProtoIt CollisionEndIt { get; } = ProtoIterator.Include<CollisionEndEvent>().Create();
 
         public bool HasBeginCollisionEvent(in ProtoEntity e, out ProtoEntity other)
         {

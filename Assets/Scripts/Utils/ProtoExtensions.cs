@@ -595,10 +595,5 @@ namespace Asteroids.Utils
 
             return ref pool.Add(e);
         }
-
-        public static IteratorBuilder Iterator(this ProtoWorld world)
-        {
-            return new IteratorBuilder(world);
-        }
     }
 }

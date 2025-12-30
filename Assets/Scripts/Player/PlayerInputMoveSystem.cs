@@ -9,23 +9,16 @@ namespace Asteroids.Player
     {
         private const float EPSILON = 0.001f;
 
-        private PlayerAspect _playerAspect;
+        [GetAspect] private PlayerAspect _playerAspect;
 
-        private IProtoIt _it;
+        private IProtoIt _it = ProtoIterator
+            .Include<PlayerTag>()
+            .Create();
 
         private IInputService _input;
 
         protected override void Init(IProtoSystems systems)
         {
-            ProtoWorld world = systems.World();
-
-            _playerAspect = world.Aspect<PlayerAspect>();
-
-            _it = world
-                .Iterator()
-                .Include<PlayerTag>()
-                .Create();
-
             _input = systems.GetService<IInputService>();
             _input.Enable();
             _input.Move += OnMove;

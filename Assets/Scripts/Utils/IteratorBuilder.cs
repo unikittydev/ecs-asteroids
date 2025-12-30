@@ -3,25 +3,144 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Utils
 {
+    public static class ProtoIterator
+    {
+        public static IteratorBuilder Include<T1>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1) },
+            };
+        }
+
+        public static IteratorBuilder Include<T1, T2>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1), typeof(T2) }
+
+            };
+        }
+
+        public static IteratorBuilder Include<T1, T2, T3>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1), typeof(T2), typeof(T3) }
+            };
+        }
+
+        public static IteratorBuilder Include<T1, T2, T3, T4>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4) }
+            };
+        }
+
+        public static IteratorBuilder Include<T1, T2, T3, T4, T5>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5) }
+            };
+        }
+
+        public static IteratorBuilder Include<T1, T2, T3, T4, T5, T6>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5), typeof(T6) }
+            };
+        }
+
+        public static IteratorBuilder Include<T1, T2, T3, T4, T5, T6, T7>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5), typeof(T6), typeof(T7) }
+            };
+        }
+
+        public static IteratorBuilder Include<T1, T2, T3, T4, T5, T6, T7, T8>()
+        {
+            return new IteratorBuilder()
+            {
+                _includeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5), typeof(T6), typeof(T7), typeof(T8) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1, T2>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1), typeof(T2) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1, T2, T3>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1), typeof(T2), typeof(T3) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1, T2, T3, T4>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1, T2, T3, T4, T5>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1, T2, T3, T4, T5, T6>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5), typeof(T6) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1, T2, T3, T4, T5, T6, T7>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5), typeof(T6), typeof(T7) }
+            };
+        }
+
+        public static IteratorBuilder Exclude<T1, T2, T3, T4, T5, T6, T7, T8>()
+        {
+            return new IteratorBuilder()
+            {
+                _excludeTypes = new[] { typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5), typeof(T6), typeof(T7), typeof(T8) }
+            };
+        }
+    }
+
     public class IteratorBuilder
     {
-        private ProtoWorld _world;
+        internal Type[] _includeTypes;
+        internal Type[] _excludeTypes;
 
-        private Type[] _includeTypes;
-        private Type[] _excludeTypes;
-
-        public IteratorBuilder()
-        {
-            _includeTypes = null;
-            _excludeTypes = null;
-        }
-
-        internal IteratorBuilder(ProtoWorld world)
-        {
-            _world = world;
-            _includeTypes = null;
-            _excludeTypes = null;
-        }
+        internal IteratorBuilder() { }
 
         public IteratorBuilder Include<T1>()
         {
@@ -120,26 +239,6 @@ namespace Asteroids.Utils
         }
 
         public IProtoIt Create()
-        {
-            IProtoIt it;
-
-            if (_excludeTypes != null)
-            {
-                it = new ProtoItExc(_includeTypes, _excludeTypes);
-            }
-            else
-            {
-                it = new ProtoIt(_includeTypes);
-            }
-
-            _includeTypes = null;
-            _excludeTypes = null;
-
-            it.Init(_world);
-            return it;
-        }
-
-        public IProtoIt CreateNew()
         {
             IProtoIt it;
 

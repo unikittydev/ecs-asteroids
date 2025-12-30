@@ -5,21 +5,11 @@ namespace Asteroids.Transform.Unity
 {
     public class TransformSystem : SystemBase
     {
-        private TransformWithReferenceAspect _aspect;
+        [GetAspect] private TransformWithReferenceAspect _aspect;
 
-        private IProtoIt _it;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            ProtoWorld world = systems.World();
-
-            _aspect = world.Aspect<TransformWithReferenceAspect>();
-
-            _it = world
-                .Iterator()
-                .Include<Position, Rotation, TransformReference>()
-                .Create();;
-        }
+        private IProtoIt _it = ProtoIterator
+            .Include<Position, Rotation, TransformReference>()
+            .Create();
 
         protected override void Run()
         {

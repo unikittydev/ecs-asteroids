@@ -6,29 +6,15 @@ namespace Asteroids.Portal
 {
     public class PortalSystem : SystemBase
     {
-        private PortalAspect _portalAspect;
-        private TransformAspect _transformAspect;
+        [GetAspect] private PortalAspect _portalAspect;
+        [GetAspect] private TransformAspect _transformAspect;
 
-        private IProtoIt _portalIt;
-        private IProtoIt _transformsIt;
-
-        protected override void Init(IProtoSystems systems)
-        {
-            ProtoWorld world = systems.World();
-
-            _portalAspect = world.Aspect<PortalAspect>();
-            _transformAspect = world.Aspect<TransformAspect>();
-
-            _portalIt = world
-                .Iterator()
-                .Include<PortalBoundsAABB>()
-                .Create();
-
-            _transformsIt = world
-                .Iterator()
-                .Include<Position, TeleportableTag>()
-                .Create();
-        }
+        private IProtoIt _portalIt = ProtoIterator
+            .Include<PortalBoundsAABB>()
+            .Create();
+        private IProtoIt _transformsIt = ProtoIterator
+            .Include<Position, TeleportableTag>()
+            .Create();
 
         protected override void Run()
         {
