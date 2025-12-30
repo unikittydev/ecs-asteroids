@@ -4,7 +4,7 @@ using Leopotam.EcsProto;
 
 namespace Asteroids
 {
-    public class SystemBase : IProtoInitSystem, IProtoRunSystem, IProtoDestroySystem
+    public abstract class SystemBase : IProtoInitSystem, IProtoRunSystem, IProtoDestroySystem
     {
         private IProfilerService _profiler;
         private ITimeService _time;

@@ -10,6 +10,12 @@ namespace Asteroids.Utils
         private Type[] _includeTypes;
         private Type[] _excludeTypes;
 
+        public IteratorBuilder()
+        {
+            _includeTypes = null;
+            _excludeTypes = null;
+        }
+
         internal IteratorBuilder(ProtoWorld world)
         {
             _world = world;
@@ -130,6 +136,25 @@ namespace Asteroids.Utils
             _excludeTypes = null;
 
             it.Init(_world);
+            return it;
+        }
+
+        public IProtoIt CreateNew()
+        {
+            IProtoIt it;
+
+            if (_excludeTypes != null)
+            {
+                it = new ProtoItExc(_includeTypes, _excludeTypes);
+            }
+            else
+            {
+                it = new ProtoIt(_includeTypes);
+            }
+
+            _includeTypes = null;
+            _excludeTypes = null;
+
             return it;
         }
     }

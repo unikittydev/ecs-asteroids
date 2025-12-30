@@ -1,5 +1,4 @@
-﻿using System;
-using Leopotam.EcsProto;
+﻿using Leopotam.EcsProto;
 
 namespace Asteroids.Utils
 {
@@ -571,7 +570,7 @@ namespace Asteroids.Utils
             }
 
             component = ref pool.Get(e);
-            return true;
+            return false;
         }
 
         public static bool TryDel<T>(this ProtoPool<T> pool, in ProtoEntity e)

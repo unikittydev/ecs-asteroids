@@ -10,80 +10,20 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Boot
 {
-    public class RootAspect : IProtoAspect
+    public class RootAspect : AspectBase
     {
         private ProtoWorld _world;
-        private ProtoWorld _prefabWorld;
 
-        private EntityAspect _entityAspect;
-        private TransformWithReferenceAspect _transformAspect;
-        private PrefabAspect _prefabAspect;
-        private PrefabReferenceAspect _prefabReferenceAspect;
-        private PlayerAspect _playerAspect;
-        private PhysicsBodyAspect _physicsBodyAspect;
-        private CollisionAspect _collisionAspect;
-        private PortalAspect _portalAspect;
-        private WeaponAspect _weaponAspect;
-        private HealthAspect _healthAspect;
-        private AsteroidAspect _asteroidAspect;
-
-        public void Init(ProtoWorld world)
-        {
-            _world = world;
-            _world.AddAspect(this);
-
-            _entityAspect = new EntityAspect();
-            _entityAspect.Init(_world);
-
-            _transformAspect = new TransformWithReferenceAspect();
-            _transformAspect.Init(_world);
-
-            _prefabAspect = new PrefabAspect();
-            _prefabAspect.Init(_world);
-
-            _prefabReferenceAspect = new PrefabReferenceAspect();
-            _prefabReferenceAspect.Init(_world);
-
-            _playerAspect = new PlayerAspect();
-            _playerAspect.Init(_world);
-
-            _collisionAspect = new CollisionAspect();
-            _collisionAspect.Init(_world);
-
-            _physicsBodyAspect = new PhysicsBodyAspect();
-            _physicsBodyAspect.Init(_world);
-
-            _portalAspect = new PortalAspect();
-            _portalAspect.Init(_world);
-
-            _weaponAspect = new WeaponAspect();
-            _weaponAspect.Init(_world);
-
-            _healthAspect = new HealthAspect();
-            _healthAspect.Init(_world);
-
-            _asteroidAspect = new AsteroidAspect();
-            _asteroidAspect.Init(_world);
-        }
-
-        public void PostInit()
-        {
-            _entityAspect.PostInit();
-            _transformAspect.PostInit();
-            _prefabAspect.PostInit();
-            _prefabReferenceAspect.PostInit();
-            _playerAspect.PostInit();
-            _collisionAspect.PostInit();
-            _physicsBodyAspect.PostInit();
-            _portalAspect.PostInit();
-            _weaponAspect.PostInit();
-            _healthAspect.PostInit();
-            _asteroidAspect.PostInit();
-        }
-
-        public ProtoWorld World()
-        {
-            return _world;
-        }
+        [CreateAspect] private EntityAspect _entityAspect;
+        [CreateAspect] private TransformWithReferenceAspect _transformAspect;
+        [CreateAspect] private PrefabAspect _prefabAspect;
+        [CreateAspect] private PrefabReferenceAspect _prefabReferenceAspect;
+        [CreateAspect] private PlayerAspect _playerAspect;
+        [CreateAspect] private PhysicsBodyAspect _physicsBodyAspect;
+        [CreateAspect] private CollisionAspect _collisionAspect;
+        [CreateAspect] private PortalAspect _portalAspect;
+        [CreateAspect] private WeaponAspect _weaponAspect;
+        [CreateAspect] private HealthAspect _healthAspect;
+        [CreateAspect] private AsteroidAspect _asteroidAspect;
     }
 }

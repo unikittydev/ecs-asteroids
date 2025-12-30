@@ -3,60 +3,20 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Physics
 {
-    public class CollisionAspect : IProtoAspect
+    public class CollisionAspect : AspectBase
     {
-        private ProtoWorld _world;
+        [CreatePool] public ProtoPool<HandleCollisionEventsRequest> HandleCollisionsRequest;
+        [CreatePool] public ProtoPool<CollisionBeginEvent> CollisionBeginEvent;
+        [CreatePool] public ProtoPool<CollisionStayEvent> CollisionStayEvent;
+        [CreatePool] public ProtoPool<CollisionEndEvent> CollisionEndEvent;
 
-        public ProtoPool<HandleCollisionEventsRequest> HandleCollisionsRequest;
-        public ProtoPool<CollisionBeginEvent> CollisionBeginEvent;
-        public ProtoPool<CollisionStayEvent> CollisionStayEvent;
-        public ProtoPool<CollisionEndEvent> CollisionEndEvent;
-
-        private IProtoIt _collisionBeginIt;
-        private IProtoIt _collisionStayIt;
-        private IProtoIt _collisionEndIt;
-
-        public IProtoIt CollisionBeginIt => _collisionBeginIt;
-        public IProtoIt CollisionStayIt => _collisionStayIt;
-        public IProtoIt CollisionEndIt => _collisionEndIt;
-
-        public void Init(ProtoWorld world)
-        {
-            _world = world;
-            _world.AddAspect(this);
-
-            HandleCollisionsRequest = world.CreateAndAddPool<HandleCollisionEventsRequest>();
-            CollisionBeginEvent = world.CreateAndAddPool<CollisionBeginEvent>();
-            CollisionStayEvent = world.CreateAndAddPool<CollisionStayEvent>();
-            CollisionEndEvent = world.CreateAndAddPool<CollisionEndEvent>();
-        }
-
-        public void PostInit()
-        {
-            _collisionBeginIt = _world
-                .Iterator()
-                .Include<CollisionBeginEvent>()
-                .Create();
-
-            _collisionStayIt = _world
-                .Iterator()
-                .Include<CollisionStayEvent>()
-                .Create();
-
-            _collisionEndIt = _world
-                .Iterator()
-                .Include<CollisionEndEvent>()
-                .Create();
-        }
-
-        public ProtoWorld World()
-        {
-            return _world;
-        }
+        public IProtoIt CollisionBeginIt { get; } = new IteratorBuilder().Include<CollisionBeginEvent>().CreateNew();
+        public IProtoIt CollisionStayIt { get; } = new IteratorBuilder().Include<CollisionStayEvent>().CreateNew();
+        public IProtoIt CollisionEndIt { get; } = new IteratorBuilder().Include<CollisionEndEvent>().CreateNew();
 
         public bool HasBeginCollisionEvent(in ProtoEntity e, out ProtoEntity other)
         {
-            foreach (ProtoEntity eventEntity in _collisionBeginIt)
+            foreach (ProtoEntity eventEntity in CollisionBeginIt)
             {
                 CollisionBeginEvent evt = CollisionBeginEvent.Get(eventEntity);
                 if (e == evt.First || e == evt.Second)

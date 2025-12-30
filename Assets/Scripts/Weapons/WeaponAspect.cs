@@ -1,34 +1,11 @@
-﻿using Asteroids.Utils;
-using Leopotam.EcsProto;
+﻿using Leopotam.EcsProto;
 
 namespace Asteroids.Weapons
 {
-    public class WeaponAspect : IProtoAspect
+    public class WeaponAspect : AspectBase
     {
-        private ProtoWorld _world;
-
-        public ProtoPool<Weapon> Weapons;
-        public ProtoPool<Bullet> Bullets;
-        public ProtoPool<InitializeBulletRequest> InitializeBulletRequests;
-
-        public void Init(ProtoWorld world)
-        {
-            _world = world;
-            _world.AddAspect(this);
-
-            Weapons = _world.CreateAndAddPool<Weapon>();
-            Bullets = _world.CreateAndAddPool<Bullet>();
-            InitializeBulletRequests = _world.CreateAndAddPool<InitializeBulletRequest>();
-        }
-
-        public void PostInit()
-        {
-
-        }
-
-        public ProtoWorld World()
-        {
-            return _world;
-        }
+        [CreatePool] public ProtoPool<Weapon> Weapons;
+        [CreatePool] public ProtoPool<Bullet> Bullets;
+        [CreatePool] public ProtoPool<InitializeBulletRequest> InitializeBulletRequests;
     }
 }
