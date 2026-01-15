@@ -1,4 +1,5 @@
-﻿using Asteroids.Transform.Unity;
+﻿using Asteroids.Physics;
+using Asteroids.Transform.Unity;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 using UnityEngine;
@@ -8,6 +9,7 @@ namespace Asteroids.Prefabs.Unity
     public class PrefabInstantiationSystem : SystemBase
     {
         [GetAspect] private PrefabAspect _prefabAspect;
+        [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
         [GetAspect] private PrefabReferenceAspect _prefabReferenceAspect;
         [GetAspect] private TransformWithReferenceAspect _transformAspect;
 
@@ -65,6 +67,16 @@ namespace Asteroids.Prefabs.Unity
                         UnityEngine.Transform instanceTr = Instantiate(prefabTr);
                         instanceTrReference.Transform = instanceTr;
                     }
+                }
+
+                if (_physicsBodyAspect.SetVelocitiesRequests.Has(eRequest))
+                {
+                    SetVelocitiesRequest request = _physicsBodyAspect.SetVelocitiesRequests.Get(eRequest);
+                    ref Velocity velocity = ref _physicsBodyAspect.Velocities.Get(instance);
+                    ref Torque torque = ref _physicsBodyAspect.Torques.Get(instance);
+
+                    velocity.Value = request.InitialVelocity;
+                    torque.RadiansPerSecond = request.InitialTorque;
                 }
 
                 _prefabAspect.InstantiateRequests.Del(eRequest);

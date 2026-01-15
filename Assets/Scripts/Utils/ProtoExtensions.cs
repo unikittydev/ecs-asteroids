@@ -4,9 +4,9 @@ namespace Asteroids.Utils
 {
     public static class ProtoWorldExtensions
     {
-        public static IProtoSystems AddServiceAs<T1>(this IProtoSystems systems, object service)
+        public static IProtoSystems AddServiceAs<T>(this IProtoSystems systems, object service)
         {
-            return systems.AddService(service, typeof(T1));
+            return systems.AddService(service, typeof(T));
         }
 
         public static T GetService<T>(this IProtoSystems systems)
@@ -570,7 +570,7 @@ namespace Asteroids.Utils
             }
 
             component = ref pool.Get(e);
-            return false;
+            return true;
         }
 
         public static bool TryDel<T>(this ProtoPool<T> pool, in ProtoEntity e)

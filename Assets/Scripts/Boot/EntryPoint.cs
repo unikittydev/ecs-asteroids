@@ -115,8 +115,8 @@ namespace Asteroids.Boot
         {
             _postLateUpdateLoopSystems = new ProtoSystems(_world);
             _postLateUpdateLoopSystems
-                .AddSystem(new EntityDestructionSystem())
                 .AddSystem(new PrefabInstantiationSystem())
+                .AddSystem(new EntityDestructionSystem())
                 .AddSystem(new DebugComponentsSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
