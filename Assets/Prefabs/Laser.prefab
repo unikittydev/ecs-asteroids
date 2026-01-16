@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3281281417108683786}
   - component: {fileID: 5653346651174013027}
   - component: {fileID: 6217923842869586153}
-  - component: {fileID: 3447201609792599590}
+  - component: {fileID: 7224739219572592192}
   - component: {fileID: -2559442528419761757}
   m_Layer: 0
   m_Name: Laser
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01c2e8ce8863ca9448f00c8c8b97fe86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Transform.Unity::Asteroids.Transform.Unity.TransformConverter
---- !u!114 &3447201609792599590
+--- !u!114 &7224739219572592192
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -70,14 +70,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2875347782515161194}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15187a2a632b4691a7bf6de2c20a700c, type: 3}
+  m_Script: {fileID: 11500000, guid: f8651af14a5d46f7bc9a23b4eb036422, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Asteroids.Physics.Unity::Asteroids.Physics.Unity.PhysicsBodyConverter
-  _initialVelocity: {x: 0, y: 0}
-  _initialTorqueDegrees: 0
-  _initialRadius: 0.12
-  _initialMass: 2
-  _initialBounciness: 0
+  m_EditorClassIdentifier: Asteroids.Physics.Unity::Asteroids.Physics.Unity.BoxTriggerConverter
+  _offset: {x: 10.4, y: 0}
+  _size: {x: 20, y: 0.4}
 --- !u!114 &-2559442528419761757
 MonoBehaviour:
   m_ObjectHideFlags: 0

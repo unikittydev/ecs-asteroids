@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5653346651174013027}
   - component: {fileID: 6217923842869586153}
   - component: {fileID: 3447201609792599590}
+  - component: {fileID: 4981814052137546464}
   - component: {fileID: -2559442528419761757}
   m_Layer: 0
   m_Name: Bullet
@@ -134,6 +135,19 @@ MonoBehaviour:
   _initialRadius: 0.12
   _initialMass: 2
   _initialBounciness: 0
+--- !u!114 &4981814052137546464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2875347782515161194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d934c29e0caf465f942c4105bc02081d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Physics.Unity::Asteroids.Physics.Unity.CircleColliderConverter
+  _initialRadius: 0.12
 --- !u!114 &-2559442528419761757
 MonoBehaviour:
   m_ObjectHideFlags: 0

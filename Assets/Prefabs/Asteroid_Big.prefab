@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1347277739599685389}
   - component: {fileID: 2518290537733078591}
   - component: {fileID: 5733715457748938788}
+  - component: {fileID: 1627078870274791235}
   - component: {fileID: 4184899552804323779}
   - component: {fileID: 6891952987098669818}
   m_Layer: 0
@@ -135,6 +136,19 @@ MonoBehaviour:
   _initialRadius: 1
   _initialMass: 3
   _initialBounciness: 1
+--- !u!114 &1627078870274791235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3009906999528666760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d934c29e0caf465f942c4105bc02081d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Physics.Unity::Asteroids.Physics.Unity.CircleColliderConverter
+  _initialRadius: 1
 --- !u!114 &4184899552804323779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,8 +161,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40375ccc902c424994bce5fee66e8368, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Objects.Unity::Asteroids.Objects.Unity.HealthConverter
-  _maxHealth: 3
-  _initialHealth: 3
+  _maxHealth: 1
+  _initialHealth: 1
 --- !u!114 &6891952987098669818
 MonoBehaviour:
   m_ObjectHideFlags: 0

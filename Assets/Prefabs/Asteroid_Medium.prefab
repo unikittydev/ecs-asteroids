@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1347277739599685389}
   - component: {fileID: 2518290537733078591}
   - component: {fileID: 5733715457748938788}
+  - component: {fileID: 8000464211144701197}
   - component: {fileID: 4184899552804323779}
   - component: {fileID: 6891952987098669818}
   m_Layer: 0
@@ -135,6 +136,19 @@ MonoBehaviour:
   _initialRadius: 0.5
   _initialMass: 1
   _initialBounciness: 1
+--- !u!114 &8000464211144701197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3009906999528666760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d934c29e0caf465f942c4105bc02081d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Physics.Unity::Asteroids.Physics.Unity.CircleColliderConverter
+  _initialRadius: 0.5
 --- !u!114 &4184899552804323779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,7 +175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d112db86d97c4913844afb4a4b3e7f4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Objects.Unity::Asteroids.Objects.Unity.AsteroidConverter
-  _childAsteroid: {fileID: 3009906999528666760, guid: 5c3d447c49fbfe246869eaf65d52d3ab, type: 3}
-  _spawnCount: 4
-  _spawnDistance: 0.5
-  _spawnSpeed: 1
+  _childAsteroid: {fileID: 0}
+  _spawnCount: 0
+  _spawnDistance: 0
+  _spawnSpeed: 0

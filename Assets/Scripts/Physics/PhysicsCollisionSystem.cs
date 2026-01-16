@@ -8,15 +8,21 @@ namespace Asteroids.Physics
 {
     public class PhysicsCollisionSystem : SystemBase
     {
+        // Для объектов, находящихся друг в друге, чтобы избежать деления на 0.
+        private const float MIN_COLLISION_DISTANCE = 1e-4f;
+
         [GetAspect] private TransformAspect _transformAspect;
         [GetAspect] private PhysicsBodyAspect _physicsBodiesAspect;
         [GetAspect] private CollisionAspect _collisionAspect;
 
-        private IProtoIt _it1 = ProtoIterator
-            .Include<Position, Velocity, Torque, PhysicsBody>()
+        private IProtoIt _itCircle1 = ProtoIterator
+            .Include<Position, Velocity, Torque, PhysicsBody, CircleCollider>()
             .Create();
-        private IProtoIt _it2 = ProtoIterator
-            .Include<Position, Velocity, Torque, PhysicsBody>()
+        private IProtoIt _itCircle2 = ProtoIterator
+            .Include<Position, Velocity, Torque, PhysicsBody, CircleCollider>()
+            .Create();
+        private IProtoIt _itTrigger2 = ProtoIterator
+            .Include<Position, Rotation, BoxTrigger>()
             .Create();
         private IProtoIt _collisionIt = ProtoIterator
             .Include<HandleCollisionEventsRequest>()
@@ -28,14 +34,16 @@ namespace Asteroids.Physics
         {
             _processedPairs.Clear();
 
-            foreach (ProtoEntity e1 in _it1)
+            foreach (ProtoEntity e1 in _itCircle1)
             {
                 ref Position position1 = ref _transformAspect.Positions.Get(e1);
                 ref Velocity velocity1 = ref _physicsBodiesAspect.Velocities.Get(e1);
                 ref Torque torque1 = ref _physicsBodiesAspect.Torques.Get(e1);
                 ref PhysicsBody body1 = ref _physicsBodiesAspect.Bodies.Get(e1);
+                ref CircleCollider col1 = ref _physicsBodiesAspect.Colliders.Get(e1);
 
-                foreach (ProtoEntity e2 in _it2)
+                // Проверка на коллизию с круглыми объектами.
+                foreach (ProtoEntity e2 in _itCircle2)
                 {
                     if (e1 == e2 || _processedPairs.Contains((e1, e2)) || _processedPairs.Contains((e2, e1)))
                     {
@@ -48,20 +56,35 @@ namespace Asteroids.Physics
                     ref Velocity velocity2 = ref _physicsBodiesAspect.Velocities.Get(e2);
                     ref Torque torque2 = ref _physicsBodiesAspect.Torques.Get(e2);
                     ref PhysicsBody body2 = ref _physicsBodiesAspect.Bodies.Get(e2);
+                    ref CircleCollider col2 = ref _physicsBodiesAspect.Colliders.Get(e2);
 
-                    bool hasCollision = ResolveCollision(
-                        ref position1, ref velocity1, ref torque1, ref body1,
-                        ref position2, ref velocity2, ref torque2, ref body2);
+                    bool hasCollision = ResolveCircleCircleCollision(
+                        ref position1, ref velocity1, ref torque1, ref body1, ref col1,
+                        ref position2, ref velocity2, ref torque2, ref body2, ref col2);
 
                     HandleCollisionEvents(e1, e2, hasCollision);
+                }
+
+                // Проверка на коллизию с квадратными триггерами.
+                foreach (ProtoEntity e2 in _itTrigger2)
+                {
+                    ref Position position2 = ref _transformAspect.Positions.Get(e2);
+                    ref Rotation rotation2 = ref _transformAspect.Rotations.Get(e2);
+                    ref BoxTrigger trigger2 = ref _physicsBodiesAspect.Triggers.Get(e2);
+
+                    bool enteredTrigger = ResolveCircleBoxTrigger(
+                        ref position1, ref col1,
+                        ref position2, ref rotation2, ref trigger2);
+
+                    HandleCollisionEvents(e1, e2, enteredTrigger);
                 }
             }
         }
 
         /// <summary>
-        /// CollisionBegin added on frame collision began, deleted on the next frame.
-        /// CollisionStay added on frame collision began, deleted only when collision has ended.
-        /// CollisionEnd added on frame collision is completed, deleted on the next frame.
+        /// CollisionBegin добавляется в кадр, когда началась коллизия, удаляется в следующем кадре.
+        /// CollisionStay добавляется в кадр, когда началась коллизия, удаляется только когда коллизия закончилась.
+        /// CollisionEnd добавляется в кадр, когда коллизия закончилась, удаляется в следующем кадре.
         /// </summary>
         private void HandleCollisionEvents(ProtoEntity e1, ProtoEntity e2, bool hasCollision)
         {
@@ -99,15 +122,15 @@ namespace Asteroids.Physics
             }
         }
 
-        private bool ResolveCollision(
-            ref Position pos1, ref Velocity vel1, ref Torque torque1, ref PhysicsBody body1,
-            ref Position pos2, ref Velocity vel2, ref Torque torque2, ref PhysicsBody body2)
+        private bool ResolveCircleCircleCollision(
+            ref Position pos1, ref Velocity vel1, ref Torque torque1, ref PhysicsBody body1, ref CircleCollider col1,
+            ref Position pos2, ref Velocity vel2, ref Torque torque2, ref PhysicsBody body2, ref CircleCollider col2)
         {
             // Calculate distance between centers
             Vector2 delta = pos2.Value - pos1.Value;
 
             float distanceSquared = VectorUtils.SqrDistance(pos1.Value, pos2.Value);
-            float minDistance = body1.Radius + body2.Radius;
+            float minDistance = col1.Radius + col2.Radius;
             float minDistanceSquared = minDistance * minDistance;
 
             // Check if circles are colliding
@@ -115,9 +138,8 @@ namespace Asteroids.Physics
                 return false;
 
             // Handle collision
-            const float MIN_DISTANCE = 1e-4f;
             float distance = MathF.Sqrt(distanceSquared);
-            distance = MathF.Max(distance, MIN_DISTANCE);
+            distance = MathF.Max(distance, MIN_COLLISION_DISTANCE);
 
             // Normalize collision normal (from body1 to body2)
             Vector2 n = delta / distance;
@@ -125,10 +147,10 @@ namespace Asteroids.Physics
             // Calculate contact points relative to centers
             // For spheres, contact point is along the line connecting centers
             // Contact point from center of body1
-            Vector2 contact1 = body1.Radius * n;
+            Vector2 contact1 = col1.Radius * n;
 
             // Contact point from center of body2 (opposite direction)
-            Vector2 contact2 = -body2.Radius * n;
+            Vector2 contact2 = -col2.Radius * n;
 
             // Calculate velocity at contact points (linear + rotational)
             // For a rotating circle: v_contact = v_center + ω × r
@@ -162,8 +184,8 @@ namespace Asteroids.Physics
 
             // Moment of inertia for a solid sphere/disk: I = (2/5) * m * r² for sphere
             // For a 2D disk (simpler): I = (1/2) * m * r²
-            float inertia1 = 0.5f * body1.Mass * body1.Radius * body1.Radius;
-            float inertia2 = 0.5f * body2.Mass * body2.Radius * body2.Radius;
+            float inertia1 = 0.5f * body1.Mass * col1.Radius * col1.Radius;
+            float inertia2 = 0.5f * body2.Mass * col2.Radius * col2.Radius;
 
             // Calculate cross products for torque effect
             // r × n (cross product in 2D: r_x * n_y - r_y * n_x)
@@ -213,6 +235,29 @@ namespace Asteroids.Physics
             }
 
             return true;
+        }
+
+        private bool ResolveCircleBoxTrigger(
+            ref Position pos1, ref CircleCollider col1,
+            ref Position pos2, ref Rotation rotation2, ref BoxTrigger trigger2)
+        {
+            // Позиция триггера WorldSpace.
+            Vector2 triggerCenter = pos2.Value + VectorUtils.Rotate(trigger2.Offset, rotation2.Radians);
+
+            // Преобразование позиции круга в LocalSpace триггера.
+            Vector2 circleRelBox = pos1.Value - triggerCenter;
+            Vector2 localCircle = VectorUtils.Rotate(circleRelBox, -rotation2.Radians);
+
+            // Ограничение позиции круга LocalSpace триггера.
+            Vector2 closestPoint = new(
+                MathF.Max(-trigger2.Extends.X, MathF.Min(localCircle.X, trigger2.Extends.X)),
+                MathF.Max(-trigger2.Extends.Y, MathF.Min(localCircle.Y, trigger2.Extends.Y))
+            );
+
+            Vector2 closestToCircle = localCircle - closestPoint;
+            float distSqr = VectorUtils.SqrMagnitude(closestToCircle);
+
+            return distSqr <= col1.Radius * col1.Radius;
         }
     }
 }
