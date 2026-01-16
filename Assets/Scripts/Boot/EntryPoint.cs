@@ -6,6 +6,7 @@ using Asteroids.Logger.Unity;
 using Asteroids.Objects;
 using Asteroids.Physics;
 using Asteroids.Player;
+using Asteroids.Player.Unity;
 using Asteroids.Portal;
 using Asteroids.Prefabs.Unity;
 using Asteroids.Profiler.Unity;
@@ -136,6 +137,9 @@ namespace Asteroids.Boot
                 .AddSystem(new DamageSystem())
                 .AddSystem(new AsteroidDestructionSystem())
                 .AddSystem(new TransformSystem())
+                .AddSystem(new PlayerPositionHUDSystem())
+                .AddSystem(new PlayerSpeedHUDSystem())
+                .AddSystem(new PlayerHealthHUDSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)

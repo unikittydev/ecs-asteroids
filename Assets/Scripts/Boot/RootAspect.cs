@@ -1,6 +1,7 @@
 ﻿using Asteroids.Objects;
 using Asteroids.Physics;
 using Asteroids.Player;
+using Asteroids.Player.Unity;
 using Asteroids.Portal;
 using Asteroids.Prefabs;
 using Asteroids.Prefabs.Unity;
@@ -22,5 +23,7 @@ namespace Asteroids.Boot
         [CreateAspect] private WeaponAspect _weaponAspect;
         [CreateAspect] private HealthAspect _healthAspect;
         [CreateAspect] private AsteroidAspect _asteroidAspect;
+        [CreateAspect] private UIAspect _uiAspect;
+        [CreateAspect] private PlayerHUDAspect _playerHUDAspect;
     }
 }

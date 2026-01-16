@@ -1,0 +1,37 @@
+﻿using Asteroids.Physics;
+using Asteroids.Utils;
+using Leopotam.EcsProto;
+
+namespace Asteroids.Player.Unity
+{
+    public class PlayerSpeedHUDSystem : SystemBase
+    {
+        [GetAspect]
+        private UIAspect _uiAspect;
+        [GetAspect]
+        private PhysicsBodyAspect _physicsAspect;
+
+        private IProtoIt _playerIt = ProtoIterator
+            .Include<PlayerTag, Velocity>()
+            .Create();
+
+        private IProtoIt _hudIt = ProtoIterator
+            .Include<SpeedViewTag, FormattableTextReference>()
+            .Create();
+
+        protected override void Run()
+        {
+            foreach (ProtoEntity playerE in _playerIt)
+            {
+                Velocity velocity = _physicsAspect.Velocities.Get(playerE);
+
+                foreach (ProtoEntity hudE in _hudIt)
+                {
+                    FormattableTextReference text = _uiAspect.FormattableText.Get(hudE);
+
+                    text.FormattableText.SetTextFormat(VectorUtils.Magnitude(velocity.Value));
+                }
+            }
+        }
+    }
+}
