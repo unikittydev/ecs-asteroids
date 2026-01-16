@@ -12,50 +12,43 @@ namespace Asteroids.Transform.Unity
     {
         private readonly Dictionary<GameObject, ProtoEntity> _convertedObjects = new();
         private readonly Dictionary<GameObject, ProtoEntity> _prefabs = new();
-        private readonly List<GameObjectConverter> _goConverters = new();
         private readonly List<Converter> _converters = new();
 
-        public void ConvertGameObjectsToEntities(in ProtoWorld world, params GameObject[] gameObjects)
+        public void ConvertGameObjectsToEntities(in ProtoWorld world, params GameObjectConverter[] gameObjects)
         {
-            foreach (GameObject go in gameObjects)
+            foreach (GameObjectConverter goConverter in gameObjects)
             {
-                ConvertGameObjectToEntity(world, go);
+                ConvertGameObjectToEntity(world, goConverter);
             }
         }
 
-        public ProtoEntity ConvertGameObjectToEntity(in ProtoWorld world, GameObject go)
+        public ProtoEntity ConvertGameObjectToEntity(in ProtoWorld world, GameObjectConverter goConverter)
         {
-            if (_convertedObjects.TryGetValue(go, out ProtoEntity e))
+            if (_convertedObjects.TryGetValue(goConverter.gameObject, out ProtoEntity e))
             {
                 return e;
             }
 
             e = world.NewEntity();
-            go.GetComponentsInChildren(_goConverters);
 
-            for (int i = 0; i < _goConverters.Count; i++)
+            goConverter.GetComponents(_converters);
+
+            for (int j = 0; j < _converters.Count; j++)
             {
-                GameObjectConverter goConverter = _goConverters[i];
-                goConverter.GetComponents(_converters);
-
-                for (int j = 0; j < _converters.Count; j++)
-                {
-                    Converter converter = _converters[j];
-                    converter.ConvertInternal(world, e, GetOrCreatePrefab);
-                }
-
-                for (int j = 0; j < _converters.Count; j++)
-                {
-                    Converter converter = _converters[j];
-                    Object.Destroy(converter);
-                }
-
-                _converters.Clear();
-                Object.Destroy(goConverter);
+                Converter converter = _converters[j];
+                converter.ConvertInternal(world, e, GetOrCreatePrefab);
             }
 
-            _goConverters.Clear();
-            _convertedObjects.Add(go, e);
+            for (int j = 0; j < _converters.Count; j++)
+            {
+                Converter converter = _converters[j];
+                Object.Destroy(converter);
+            }
+
+            _converters.Clear();
+            _convertedObjects.Add(goConverter.gameObject, e);
+
+            Object.Destroy(goConverter);
 
             return e;
         }

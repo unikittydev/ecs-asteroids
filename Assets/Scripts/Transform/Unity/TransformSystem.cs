@@ -19,6 +19,9 @@ namespace Asteroids.Transform.Unity
                 ref Rotation rotation = ref _aspect.Rotations.Get(e);
                 ref TransformReference tr = ref _aspect.Transforms.Get(e);
 
+                // rotation.Radians: [0, 2*Pi)
+                rotation.Radians = (rotation.Radians + MathUtils.TAU) % MathUtils.TAU;
+
                 tr.Transform.SetPositionAndRotation(
                     TransformUtils.PositionToVector3(position.Value),
                     TransformUtils.RotationToQuaternion(rotation.Radians));

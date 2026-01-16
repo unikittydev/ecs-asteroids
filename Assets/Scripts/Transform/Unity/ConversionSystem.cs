@@ -1,4 +1,5 @@
-﻿using Asteroids.Transform.Unity;
+﻿using System.Linq;
+using Asteroids.Transform.Unity;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 using UnityEngine;
@@ -11,9 +12,12 @@ namespace Asteroids.Conversion.Unity
         protected override void Init(IProtoSystems systems)
         {
             GameObject[] gameObjectsToConvert = SceneManager.GetActiveScene().GetRootGameObjects();
+            GameObjectConverter[] goConverters = gameObjectsToConvert
+                .SelectMany(go => go.GetComponentsInChildren<GameObjectConverter>())
+                .ToArray();
 
-            ConversionService conversion = systems.GetService<ConversionService>();
-            conversion.ConvertGameObjectsToEntities(World, gameObjectsToConvert);
+            ConversionService conversionService = systems.GetService<ConversionService>();
+            conversionService.ConvertGameObjectsToEntities(World, goConverters);
         }
     }
 }

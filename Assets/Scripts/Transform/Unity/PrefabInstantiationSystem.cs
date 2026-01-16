@@ -1,4 +1,5 @@
-﻿using Asteroids.Physics;
+﻿using Asteroids.Conversion.Unity;
+using Asteroids.Physics;
 using Asteroids.Transform.Unity;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
@@ -51,7 +52,7 @@ namespace Asteroids.Prefabs.Unity
                         instanceTr = Instantiate(prefabTr);
                     }
 
-                    instance = _conversion.ConvertGameObjectToEntity(World, instanceTr.gameObject);
+                    instance = _conversion.ConvertGameObjectToEntity(World, instanceTr.gameObject.GetComponent<GameObjectConverter>());
                 }
                 else
                 {
