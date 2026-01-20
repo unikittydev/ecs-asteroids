@@ -8,12 +8,15 @@ namespace Asteroids.Weapons.Unity
     public class LaserConverter : Converter
     {
         [SerializeField] private int _damage;
+        [SerializeField] private float _lifetime;
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
             world.AddComponents(e, (ref Laser laser, ref InitializeLaserRequest _) =>
             {
                 laser.Damage = _damage;
+                laser.Lifetime = _lifetime;
+                laser.Counter = 0f;
             });
         }
     }

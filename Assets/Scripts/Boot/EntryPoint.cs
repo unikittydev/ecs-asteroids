@@ -135,6 +135,7 @@ namespace Asteroids.Boot
                 .AddSystem(new PortalSystem())
                 .AddSystem(new PlayerBulletFiringSystem())
                 .AddSystem(new PlayerLaserFiringSystem())
+                .AddSystem(new LaserLifetimeSystem())
                 .AddSystem(new DamageSystem())
                 .AddSystem(new AsteroidDestructionSystem())
                 .AddSystem(new TransformSystem())

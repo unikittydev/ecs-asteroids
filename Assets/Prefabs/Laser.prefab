@@ -88,6 +88,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Weapons.Unity::Asteroids.Weapons.Unity.LaserConverter
   _damage: 1
+  _lifetime: 1
 --- !u!1 &7909433792173708590
 GameObject:
   m_ObjectHideFlags: 0

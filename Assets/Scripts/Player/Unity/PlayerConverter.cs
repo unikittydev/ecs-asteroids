@@ -54,12 +54,12 @@ namespace Asteroids.Player.Unity
                 spawnData.Prefab = ePrefab;
                 spawnData.SpawnDistance = weaponData.SpawnDistance;
 
-                shotReload.Counter = 0f;
+                shotReload.Counter = weaponData.ShotReloadTime;
                 shotReload.ReloadTime = weaponData.ShotReloadTime;
 
                 magazineReload.Ammo = weaponData.MaxAmmo;
                 magazineReload.MaxAmmo = weaponData.MaxAmmo;
-                magazineReload.Counter = 0f;
+                magazineReload.Counter = weaponData.AmmoReloadTime;
                 magazineReload.ReloadTime = weaponData.AmmoReloadTime;
             });
             return weaponEntity;
