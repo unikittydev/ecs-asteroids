@@ -15,15 +15,15 @@ namespace Asteroids.Transform.Unity
         {
             foreach (ProtoEntity e in _it)
             {
-                ref Position position = ref _aspect.Positions.Get(e);
-                ref Rotation rotation = ref _aspect.Rotations.Get(e);
+                ref Position positionComp = ref _aspect.Positions.Get(e);
+                ref Rotation rotationComp = ref _aspect.Rotations.Get(e);
                 ref TransformReference tr = ref _aspect.Transforms.Get(e);
 
                 // rotation.Radians: [0, 2*Pi)
-                rotation.Radians = (rotation.Radians + MathUtils.TAU) % MathUtils.TAU;
+                rotationComp.Radians = (rotationComp.Radians + MathUtils.TAU) % MathUtils.TAU;
 
-                Vector2 localPosition = position.Value;
-                float localRotation = rotation.Radians;
+                Vector2 position = positionComp.Value;
+                float rotation = rotationComp.Radians;
 
                 // Учитывается только один родитель. В этом случае позиция и вращение интерпретируются как "в пространстве родителя".
                 if (_aspect.Parents.Has(e))
@@ -33,13 +33,15 @@ namespace Asteroids.Transform.Unity
                     Vector2 parentPosition = _aspect.Positions.Get(parent).Value;
                     float parentRotation = _aspect.Rotations.Get(parent).Radians;
 
-                    localPosition = parentPosition + VectorUtils.Rotate(localPosition, parentRotation / 2f);
-                    localRotation += parentRotation;
+                    VectorUtils.LocalToWorld(
+                        parentPosition, parentRotation,
+                        position, rotation,
+                        out position, out rotation);
                 }
 
                 tr.Transform.SetPositionAndRotation(
-                    TransformUtils.PositionToVector3(localPosition),
-                    TransformUtils.RotationToQuaternion(localRotation));
+                    TransformUtils.PositionToVector3(position),
+                    TransformUtils.RotationToQuaternion(rotation));
             }
         }
     }

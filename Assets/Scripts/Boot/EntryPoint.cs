@@ -168,6 +168,7 @@ namespace Asteroids.Boot
                 .AddSystem(new PlayerMovementSystem())
                 .AddSystem(new BulletMoveSystem())
                 .AddSystem(new BulletCollisionSystem())
+                .AddSystem(new LaserDamageSystem())
                 .AddSystem(new PhysicsMovementSystem())
                 .AddSystem(new PhysicsCollisionSystem())
                 .AddSystem(new CollisionEventsSystem())

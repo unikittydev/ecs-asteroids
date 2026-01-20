@@ -72,9 +72,24 @@ namespace Asteroids.Physics
                     ref Rotation rotation2 = ref _transformAspect.Rotations.Get(e2);
                     ref BoxTrigger trigger2 = ref _physicsBodiesAspect.Triggers.Get(e2);
 
+                    Vector2 localPosition = position2.Value;
+                    float localRotation = rotation2.Radians;
+
+                    if (_transformAspect.Parents.Has(e2))
+                    {
+                        ProtoEntity parent = _transformAspect.Parents.Get(e2).Value;
+
+                        Vector2 parentPosition = _transformAspect.Positions.Get(parent).Value;
+                        float parentRotation = _transformAspect.Rotations.Get(parent).Radians;
+
+                        localPosition = parentPosition + VectorUtils.Rotate(localPosition, parentRotation / 2f);
+                        localRotation += parentRotation;
+                    }
+
+
                     bool enteredTrigger = ResolveCircleBoxTrigger(
-                        ref position1, ref col1,
-                        ref position2, ref rotation2, ref trigger2);
+                        position1.Value, col1.Radius,
+                        localPosition, localRotation, trigger2, e1, e2);
 
                     HandleCollisionEvents(e1, e2, enteredTrigger);
                 }
@@ -238,26 +253,27 @@ namespace Asteroids.Physics
         }
 
         private bool ResolveCircleBoxTrigger(
-            ref Position pos1, ref CircleCollider col1,
-            ref Position pos2, ref Rotation rotation2, ref BoxTrigger trigger2)
+            Vector2 pos1, float radius1,
+            Vector2 pos2, float rotation2, in BoxTrigger trigger2, ProtoEntity e1, ProtoEntity e2)
         {
-            // Позиция триггера WorldSpace.
-            Vector2 triggerCenter = pos2.Value + VectorUtils.Rotate(trigger2.Offset, rotation2.Radians);
+            // Compute box center in world coordinates
+            Vector2 boxCenter = VectorUtils.LocalToWorldPosition(pos2, rotation2, trigger2.Offset);
+            Vector2 boxExtents = trigger2.Extends;
+            float boxRotation = rotation2;
 
-            // Преобразование позиции круга в LocalSpace триггера.
-            Vector2 circleRelBox = pos1.Value - triggerCenter;
-            Vector2 localCircle = VectorUtils.Rotate(circleRelBox, -rotation2.Radians);
+            // Transform circle center into box's local space
+            Vector2 circleCenterLocal = VectorUtils.WorldToLocalPosition(boxCenter, boxRotation, pos1);
 
-            // Ограничение позиции круга LocalSpace триггера.
-            Vector2 closestPoint = new(
-                MathF.Max(-trigger2.Extends.X, MathF.Min(localCircle.X, trigger2.Extends.X)),
-                MathF.Max(-trigger2.Extends.Y, MathF.Min(localCircle.Y, trigger2.Extends.Y))
-            );
+            // Closest point on box to circle center in box's local space
+            float closestX = MathF.Max(-boxExtents.X, MathF.Min(circleCenterLocal.X, boxExtents.X));
+            float closestY = MathF.Max(-boxExtents.Y, MathF.Min(circleCenterLocal.Y, boxExtents.Y));
+            Vector2 closestPoint = new Vector2(closestX, closestY);
 
-            Vector2 closestToCircle = localCircle - closestPoint;
-            float distSqr = VectorUtils.SqrMagnitude(closestToCircle);
+            // Distance from circle center to closest point
+            float sqrDistance = VectorUtils.SqrMagnitude(circleCenterLocal - closestPoint);
 
-            return distSqr <= col1.Radius * col1.Radius;
+            // Overlap if distance is less than circle radius squared
+            return sqrDistance <= radius1 * radius1;
         }
     }
 }

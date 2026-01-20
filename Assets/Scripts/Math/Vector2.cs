@@ -18,6 +18,11 @@ namespace Asteroids.Utils
             Y = y;
         }
 
+        public override string ToString()
+        {
+            return $"({X:F}; {Y:F})";
+        }
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 operator +(in Vector2 left, in Vector2 right)
         {

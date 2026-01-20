@@ -88,13 +88,65 @@ namespace Asteroids.Utils
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 Rotate(Vector2 vector, float angle)
         {
-            Vector2 u = ForwardVector(angle);
-            Vector2 uPerp = new(-u.Y, u.X);
+            float cos = MathF.Cos(angle);
+            float sin = MathF.Sin(angle);
+            
+            return new Vector2(
+                vector.X * cos - vector.Y * sin,
+                vector.X * sin + vector.Y * cos
+            );
+        }
 
-            float dot = Dot(vector, u);
-            float cross = Cross(vector, u);
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void LocalToWorld(
+            in Vector2 parentPosition, in float parentRotation,
+            in Vector2 localPosition, in float localRotation,
+            out Vector2 position, out float rotation)
+        {
+            position = parentPosition + Rotate(localPosition, parentRotation);
+            rotation = parentRotation + localRotation;
+        }
 
-            return dot * u + cross * uPerp;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void WorldToLocal(
+            in Vector2 parentPosition, in float parentRotation,
+            in Vector2 position, in float rotation,
+            out Vector2 localPosition, out float localRotation)
+        {
+            Vector2 delta = position - parentPosition;
+            localPosition = Rotate(delta, -parentRotation);
+            localRotation = rotation - parentRotation;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 LocalToWorldPosition(
+            in Vector2 parentPosition, in float parentRotation,
+            in Vector2 localPosition)
+        {
+            return parentPosition + Rotate(localPosition, parentRotation);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 WorldToLocalPosition(
+            in Vector2 parentPosition, in float parentRotation,
+            in Vector2 worldPosition)
+        {
+            Vector2 delta = worldPosition - parentPosition;
+            return Rotate(delta, -parentRotation);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static float LocalToWorldRotation(
+            in float parentRotation, in float localRotation)
+        {
+            return parentRotation + localRotation;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static float WorldToLocalRotation(
+            in float parentRotation, in float worldRotation)
+        {
+            return worldRotation - parentRotation;
         }
     }
 }
