@@ -6,10 +6,8 @@ namespace Asteroids.Player.Unity
 {
     public class PlayerHealthHUDSystem : SystemBase
     {
-        [GetAspect]
-        private UIAspect _uiAspect;
-        [GetAspect]
-        private HealthAspect _healthAspect;
+        [GetAspect] private UIAspect _uiAspect;
+        [GetAspect] private HealthAspect _healthAspect;
 
         private IProtoIt _playerIt = ProtoIterator
             .Include<PlayerTag, Health, MaxHealth>()
