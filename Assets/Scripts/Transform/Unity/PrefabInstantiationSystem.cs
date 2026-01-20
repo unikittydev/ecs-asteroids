@@ -1,5 +1,6 @@
 ﻿using Asteroids.Conversion.Unity;
 using Asteroids.Physics;
+using Asteroids.Transform;
 using Asteroids.Transform.Unity;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
@@ -29,6 +30,7 @@ namespace Asteroids.Prefabs.Unity
         {
             foreach (ProtoEntity eRequest in _it)
             {
+                SetTransformRequest setTransformRequest = _prefabAspect.SetTransformRequests.Get(eRequest);
                 ProtoEntity prefab = _prefabAspect.InstantiateRequests.Get(eRequest).Prefab;
                 ProtoEntity instance;
 
@@ -40,7 +42,6 @@ namespace Asteroids.Prefabs.Unity
 
                     if (_prefabAspect.SetTransformRequests.Has(eRequest))
                     {
-                        ref SetTransformRequest setTransformRequest = ref _prefabAspect.SetTransformRequests.Get(eRequest);
                         instanceTr = Instantiate(prefabTr,
                             TransformUtils.PositionToVector3(setTransformRequest.Position),
                             TransformUtils.RotationToQuaternion(setTransformRequest.Radians));
@@ -69,15 +70,20 @@ namespace Asteroids.Prefabs.Unity
                         instanceTrReference.Transform = instanceTr;
                     }
                 }
+                if (setTransformRequest.Parent.HasValue)
+                {
+                    ref Parent parent = ref _transformAspect.Parents.Add(instance);
+                    parent.Value = setTransformRequest.Parent.Value;
+                }
 
                 if (_physicsBodyAspect.SetVelocitiesRequests.Has(eRequest))
                 {
-                    SetVelocitiesRequest request = _physicsBodyAspect.SetVelocitiesRequests.Get(eRequest);
+                    SetVelocitiesRequest setVelocitiesRequest = _physicsBodyAspect.SetVelocitiesRequests.Get(eRequest);
                     ref Velocity velocity = ref _physicsBodyAspect.Velocities.Get(instance);
                     ref Torque torque = ref _physicsBodyAspect.Torques.Get(instance);
 
-                    velocity.Value = request.InitialVelocity;
-                    torque.RadiansPerSecond = request.InitialTorque;
+                    velocity.Value = setVelocitiesRequest.InitialVelocity;
+                    torque.RadiansPerSecond = setVelocitiesRequest.InitialTorque;
                 }
 
                 _prefabAspect.InstantiateRequests.Del(eRequest);

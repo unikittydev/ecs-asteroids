@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5653346651174013027}
   - component: {fileID: 6217923842869586153}
   - component: {fileID: 7224739219572592192}
-  - component: {fileID: -2559442528419761757}
+  - component: {fileID: -5645109421547431663}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -75,7 +75,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Asteroids.Physics.Unity::Asteroids.Physics.Unity.BoxTriggerConverter
   _offset: {x: 10.4, y: 0}
   _size: {x: 20, y: 0.4}
---- !u!114 &-2559442528419761757
+--- !u!114 &-5645109421547431663
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -84,10 +84,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2875347782515161194}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1e6d4b246f368640ad2865806133b46, type: 3}
+  m_Script: {fileID: 11500000, guid: 9127737a73e75634899b27d66dcc7c54, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Asteroids.Weapons.Unity::Asteroids.Weapons.Unity.BulletConverter
-  _initialSpeed: 4
+  m_EditorClassIdentifier: Asteroids.Weapons.Unity::Asteroids.Weapons.Unity.LaserConverter
   _damage: 1
 --- !u!1 &7909433792173708590
 GameObject:
@@ -167,7 +166,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 0.8995, b: 0.397, a: 1}
   m_FlipX: 0
@@ -257,7 +256,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 0.8995, b: 0.397, a: 0.5019608}
   m_FlipX: 0

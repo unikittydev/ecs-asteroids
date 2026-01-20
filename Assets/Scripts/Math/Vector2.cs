@@ -4,6 +4,11 @@ namespace Asteroids.Utils
 {
     public struct Vector2
     {
+        public static readonly Vector2 Forward = new(1f, 0f);
+        public static readonly Vector2 Up = new(0f, 1f);
+        public static readonly Vector2 Zero = new(0f, 0f);
+        public static readonly Vector2 One = new(1f, 1f);
+
         public float X;
         public float Y;
 

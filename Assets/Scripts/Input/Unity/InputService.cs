@@ -12,6 +12,8 @@ namespace Asteroids.Input.Unity
 
         public event Action FireStart;
         public event Action FireComplete;
+        public event Action LaserStart;
+        public event Action LaserComplete;
 
         public void Enable()
         {
@@ -20,6 +22,8 @@ namespace Asteroids.Input.Unity
             _input.Player.Move.performed += OnMovePerform;
             _input.Player.Attack.started += OnFireStart;
             _input.Player.Attack.canceled += OnFireComplete;
+            _input.Player.Jump.started += OnLaserStart;
+            _input.Player.Jump.canceled += OnLaserComplete;
         }
 
         public void Disable()
@@ -29,6 +33,8 @@ namespace Asteroids.Input.Unity
             _input.Player.Move.performed -= OnMovePerform;
             _input.Player.Attack.started -= OnFireStart;
             _input.Player.Attack.canceled -= OnFireComplete;
+            _input.Player.Jump.started -= OnLaserStart;
+            _input.Player.Jump.canceled -= OnLaserComplete;
         }
 
         private void OnMovePerform(InputAction.CallbackContext ctx)
@@ -45,6 +51,16 @@ namespace Asteroids.Input.Unity
         private void OnFireComplete(InputAction.CallbackContext _)
         {
             FireComplete?.Invoke();
+        }
+
+        private void OnLaserStart(InputAction.CallbackContext _)
+        {
+            LaserStart?.Invoke();
+        }
+
+        private void OnLaserComplete(InputAction.CallbackContext _)
+        {
+            LaserComplete?.Invoke();
         }
     }
 }

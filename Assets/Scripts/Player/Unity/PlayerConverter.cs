@@ -1,4 +1,5 @@
-﻿using Asteroids.Conversion.Unity;
+﻿using System;
+using Asteroids.Conversion.Unity;
 using Asteroids.Portal;
 using Asteroids.Utils;
 using Asteroids.Weapons;
@@ -9,20 +10,27 @@ namespace Asteroids.Player.Unity
 {
     public class PlayerConverter : Converter
     {
+        [Serializable]
+        private class WeaponData
+        {
+            public GameObject Prefab;
+            public float SpawnDistance;
+
+            public int MaxAmmo;
+            public float AmmoReloadTime;
+
+            public float ShotReloadTime;
+        }
+
         [Header("Movement")]
         [SerializeField] private float _forwardSpeed;
         [SerializeField] private float _rotationSpeedInDegrees;
         [SerializeField] private float _maxForwardSpeed;
         [SerializeField] private float _maxRotationSpeedInDegrees;
 
-        [Header("Primary Weapon")]
-        [SerializeField] private GameObject _bulletPrefab;
-        [SerializeField] private float _bulletReloadTime;
-        [SerializeField] private float _bulletSpawnDistance;
-        [Header("Secondary Weapon")]
-        [SerializeField] private GameObject _laserPrefab;
-        [SerializeField] private float _laserReloadTime;
-        [SerializeField] private float _laserSpawnDistance;
+        [Header("Weapons")]
+        [SerializeField] private WeaponData _bulletWeapon;
+        [SerializeField] private WeaponData _laserWeapon;
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
@@ -33,19 +41,26 @@ namespace Asteroids.Player.Unity
                 speed.MaxForwardSpeed = _maxForwardSpeed;
                 speed.MaxRotationSpeed = _maxRotationSpeedInDegrees * Mathf.Deg2Rad;
 
-                weapons.BulletWeapon = CreateWeapon(world, _bulletPrefab, _bulletReloadTime, _bulletSpawnDistance);
-                weapons.LaserWeapon = CreateWeapon(world, _laserPrefab, _laserReloadTime, _laserSpawnDistance);
+                weapons.BulletWeapon = CreateWeapon(world, _bulletWeapon);
+                weapons.LaserWeapon = CreateWeapon(world, _laserWeapon);
             });
         }
 
-        private ProtoEntity CreateWeapon(ProtoWorld world, GameObject prefab, float reloadTime, float spawnDistance)
+        private ProtoEntity CreateWeapon(ProtoWorld world, WeaponData weaponData)
         {
-            ProtoEntity ePrefab = CreatePrefab(prefab);
-            ProtoEntity weaponEntity = world.NewEntityWithComponents((ref Weapon weapon) =>
+            ProtoEntity ePrefab = CreatePrefab(weaponData.Prefab);
+            ProtoEntity weaponEntity = world.NewEntityWithComponents((ref WeaponTag _, ref WeaponSpawnData spawnData, ref ShotReload shotReload, ref MagazineReload magazineReload) =>
             {
-                weapon.Prefab = ePrefab;
-                weapon.ReloadTime = reloadTime;
-                weapon.SpawnDistance = spawnDistance;
+                spawnData.Prefab = ePrefab;
+                spawnData.SpawnDistance = weaponData.SpawnDistance;
+
+                shotReload.Counter = 0f;
+                shotReload.ReloadTime = weaponData.ShotReloadTime;
+
+                magazineReload.Ammo = weaponData.MaxAmmo;
+                magazineReload.MaxAmmo = weaponData.MaxAmmo;
+                magazineReload.Counter = 0f;
+                magazineReload.ReloadTime = weaponData.AmmoReloadTime;
             });
             return weaponEntity;
         }

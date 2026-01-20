@@ -133,7 +133,8 @@ namespace Asteroids.Boot
             _updateLoopSystems = new ProtoSystems(_world);
             _updateLoopSystems
                 .AddSystem(new PortalSystem())
-                .AddSystem(new PlayerFiringSystem())
+                .AddSystem(new PlayerBulletFiringSystem())
+                .AddSystem(new PlayerLaserFiringSystem())
                 .AddSystem(new DamageSystem())
                 .AddSystem(new AsteroidDestructionSystem())
                 .AddSystem(new TransformSystem())

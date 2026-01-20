@@ -1,0 +1,20 @@
+using Asteroids.Conversion.Unity;
+using Asteroids.Utils;
+using Leopotam.EcsProto;
+using UnityEngine;
+
+namespace Asteroids.Weapons.Unity
+{
+    public class LaserConverter : Converter
+    {
+        [SerializeField] private int _damage;
+
+        protected override void Convert(ProtoWorld world, ProtoEntity e)
+        {
+            world.AddComponents(e, (ref Laser laser, ref InitializeLaserRequest _) =>
+            {
+                laser.Damage = _damage;
+            });
+        }
+    }
+}

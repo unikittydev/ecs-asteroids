@@ -11,5 +11,6 @@ namespace Asteroids.Transform.Unity
         public ProtoPool<TransformReference> Transforms => _transforms;
         public ProtoPool<Position> Positions => _aspect.Positions;
         public ProtoPool<Rotation> Rotations => _aspect.Rotations;
+        public ProtoPool<Parent> Parents => _aspect.Parents;
     }
 }

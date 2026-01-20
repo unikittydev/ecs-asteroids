@@ -24,6 +24,8 @@ namespace Asteroids.Player
             _input.Move += OnMove;
             _input.FireStart += OnFireStart;
             _input.FireComplete += OnFireComplete;
+            _input.LaserStart += OnLaserStart;
+            _input.LaserComplete += OnLaserComplete;
         }
 
         protected override void Destroy()
@@ -31,6 +33,8 @@ namespace Asteroids.Player
             _input.Move -= OnMove;
             _input.FireStart -= OnFireStart;
             _input.FireComplete -= OnFireComplete;
+            _input.LaserStart -= OnLaserStart;
+            _input.LaserComplete -= OnLaserComplete;
             _input.Disable();
         }
 
@@ -61,7 +65,7 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                _playerAspect.IsFiring.Add(e);
+                _playerAspect.IsFiringMain.Add(e);
             }
         }
 
@@ -69,7 +73,23 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                _playerAspect.IsFiring.Del(e);
+                _playerAspect.IsFiringMain.Del(e);
+            }
+        }
+
+        private void OnLaserStart()
+        {
+            foreach (ProtoEntity e in _it)
+            {
+                _playerAspect.IsFiringAbility.Add(e);
+            }
+        }
+
+        private void OnLaserComplete()
+        {
+            foreach (ProtoEntity e in _it)
+            {
+                _playerAspect.IsFiringAbility.Del(e);
             }
         }
     }

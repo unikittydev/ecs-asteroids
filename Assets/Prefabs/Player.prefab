@@ -134,7 +134,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Asteroids.Player.Unity::Asteroids.Player.Unity.PhysicsBodyConverter
   _initialVelocity: {x: 0, y: 0}
   _initialTorqueDegrees: 0
-  _initialRadius: 0
   _initialMass: 1
   _initialBounciness: 1
 --- !u!114 &6831295507503265497
@@ -166,12 +165,18 @@ MonoBehaviour:
   _rotationSpeedInDegrees: 360
   _maxForwardSpeed: 6
   _maxRotationSpeedInDegrees: 180
-  _bulletPrefab: {fileID: 2875347782515161194, guid: 876f50423dd21b2429070f3111359393, type: 3}
-  _bulletReloadTime: 0.25
-  _bulletSpawnDistance: 1.2
-  _laserPrefab: {fileID: 0}
-  _laserReloadTime: 1
-  _laserSpawnDistance: 1
+  _bulletWeapon:
+    Prefab: {fileID: 2875347782515161194, guid: 876f50423dd21b2429070f3111359393, type: 3}
+    SpawnDistance: 1.2
+    MaxAmmo: 1
+    AmmoReloadTime: 0
+    ShotReloadTime: 0.25
+  _laserWeapon:
+    Prefab: {fileID: 2875347782515161194, guid: 99b066baeb2020d40b8abc9795873f9b, type: 3}
+    SpawnDistance: 1
+    MaxAmmo: 3
+    AmmoReloadTime: 10
+    ShotReloadTime: 2
 --- !u!114 &815742076443059155
 MonoBehaviour:
   m_ObjectHideFlags: 0

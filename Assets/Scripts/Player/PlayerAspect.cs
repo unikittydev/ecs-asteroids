@@ -8,6 +8,7 @@ namespace Asteroids.Player
         [CreatePool] public ProtoPool<PlayerMovementSpeed> PlayersSpeed;
         [CreatePool] public ProtoPool<PlayerWeapons> PlayerWeapons;
         [CreatePool] public ProtoPool<PlayerTag> Players;
-        [CreatePool] public ProtoPool<IsFiringTag> IsFiring;
+        [CreatePool] public ProtoPool<IsFiringMainTag> IsFiringMain;
+        [CreatePool] public ProtoPool<IsFiringAbilityTag> IsFiringAbility;
     }
 }

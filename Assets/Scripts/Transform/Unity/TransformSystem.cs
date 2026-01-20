@@ -22,9 +22,24 @@ namespace Asteroids.Transform.Unity
                 // rotation.Radians: [0, 2*Pi)
                 rotation.Radians = (rotation.Radians + MathUtils.TAU) % MathUtils.TAU;
 
+                Vector2 localPosition = position.Value;
+                float localRotation = rotation.Radians;
+
+                // Учитывается только один родитель. В этом случае позиция и вращение интерпретируются как "в пространстве родителя".
+                if (_aspect.Parents.Has(e))
+                {
+                    ProtoEntity parent = _aspect.Parents.Get(e).Value;
+
+                    Vector2 parentPosition = _aspect.Positions.Get(parent).Value;
+                    float parentRotation = _aspect.Rotations.Get(parent).Radians;
+
+                    localPosition = parentPosition + VectorUtils.Rotate(localPosition, parentRotation / 2f);
+                    localRotation += parentRotation;
+                }
+
                 tr.Transform.SetPositionAndRotation(
-                    TransformUtils.PositionToVector3(position.Value),
-                    TransformUtils.RotationToQuaternion(rotation.Radians));
+                    TransformUtils.PositionToVector3(localPosition),
+                    TransformUtils.RotationToQuaternion(localRotation));
             }
         }
     }
