@@ -1,10 +1,10 @@
+using Asteroids.Utils;
+
 namespace Asteroids.Portal
 {
     public struct PortalBoundsAABB
     {
-        public float CenterX;
-        public float CenterY;
-        public float ExtendsX;
-        public float ExtendsY;
+        public Vector2 Center;
+        public Vector2 Extents;
     }
 }

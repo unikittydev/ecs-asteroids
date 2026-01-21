@@ -74,6 +74,12 @@ namespace Asteroids.Utils
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 Normalize(in Vector2 vector)
+        {
+            return vector / Magnitude(vector);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Dot(Vector2 left, Vector2 right)
         {
             return left.X * right.X + left.Y * right.Y;
@@ -90,7 +96,7 @@ namespace Asteroids.Utils
         {
             float cos = MathF.Cos(angle);
             float sin = MathF.Sin(angle);
-            
+
             return new Vector2(
                 vector.X * cos - vector.Y * sin,
                 vector.X * sin + vector.Y * cos

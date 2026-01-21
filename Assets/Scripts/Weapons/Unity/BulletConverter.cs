@@ -13,10 +13,12 @@ namespace Asteroids.Weapons.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref Bullet bullet, ref InitializeBulletRequest _, ref TeleportableTag _) =>
+            world.AddComponents(e, (ref Bullet bullet, ref Teleportable teleportable, ref InitializeBulletRequest _) =>
             {
                 bullet.InitialSpeed = _initialSpeed;
                 bullet.Damage = _damage;
+
+                teleportable.PortalId = 1;
             });
         }
     }

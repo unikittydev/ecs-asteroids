@@ -10,39 +10,47 @@ namespace Asteroids.Portal
         [GetAspect] private TransformAspect _transformAspect;
 
         private IProtoIt _portalIt = ProtoIterator
-            .Include<PortalBoundsAABB>()
+            .Include<PortalId, PortalBoundsAABB>()
             .Create();
         private IProtoIt _transformsIt = ProtoIterator
-            .Include<Position, TeleportableTag>()
+            .Include<Position, Teleportable>()
             .Create();
 
         protected override void Run()
         {
             foreach (ProtoEntity ePortal in _portalIt)
             {
-                ref PortalBoundsAABB bounds = ref _portalAspect.Portals.Get(ePortal);
+                PortalId portalId = _portalAspect.PortalIds.Get(ePortal);
+                PortalBoundsAABB bounds = _portalAspect.PortalBounds.Get(ePortal);
 
-                float sizeX = bounds.ExtendsX * 2f;
-                float sizeY = bounds.ExtendsY * 2f;
+                float sizeX = bounds.Extents.X * 2f;
+                float sizeY = bounds.Extents.Y * 2f;
 
                 foreach (ProtoEntity eTr in _transformsIt)
                 {
+                    Teleportable teleportable = _portalAspect.Teleportables.Get(eTr);
+
+                    if (portalId.Id != teleportable.PortalId)
+                    {
+                        continue;
+                    }
+
                     ref Position position = ref _transformAspect.Positions.Get(eTr);
 
-                    if (position.Value.X < bounds.CenterX - bounds.ExtendsX)
+                    if (position.Value.X < bounds.Center.X - bounds.Extents.X)
                     {
                         position.Value.X += sizeX;
                     }
-                    else if (position.Value.X > bounds.CenterX + bounds.ExtendsX)
+                    else if (position.Value.X > bounds.Center.X + bounds.Extents.X)
                     {
                         position.Value.X -= sizeX;
                     }
 
-                    if (position.Value.Y < bounds.CenterY - bounds.ExtendsY)
+                    if (position.Value.Y < bounds.Center.Y - bounds.Extents.Y)
                     {
                         position.Value.Y += sizeY;
                     }
-                    else if (position.Value.Y > bounds.CenterY + bounds.ExtendsY)
+                    else if (position.Value.Y > bounds.Center.Y + bounds.Extents.Y)
                     {
                         position.Value.Y -= sizeY;
                     }

@@ -43,6 +43,7 @@ namespace Asteroids.Boot
         private ILoggerService _logger;
         private IProfilerService _profiler;
         private ConversionService _conversion;
+        private IRandomService _random;
 
         private void Awake()
         {
@@ -83,6 +84,7 @@ namespace Asteroids.Boot
             _logger = new UnityLogger();
             _profiler = new UnityProfiler();
             _conversion = new ConversionService();
+            _random = new RandomService();
         }
 
         private void InitializeInitializationGroup()
@@ -137,6 +139,7 @@ namespace Asteroids.Boot
                 .AddSystem(new PlayerLaserFiringSystem())
                 .AddSystem(new LaserLifetimeSystem())
                 .AddSystem(new DamageSystem())
+                .AddSystem(new AsteroidSpawnerSystem())
                 .AddSystem(new AsteroidDestructionSystem())
                 .AddSystem(new TransformSystem())
                 .AddSystem(new PlayerPositionHUDSystem())
@@ -146,6 +149,7 @@ namespace Asteroids.Boot
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
+                .AddServiceAs<IRandomService>(_random)
                 .Init();
 
             AddSystemWithCallback<Update.ScriptRunBehaviourUpdate, EntityUpdate>(_updateLoopSystems.Run);
