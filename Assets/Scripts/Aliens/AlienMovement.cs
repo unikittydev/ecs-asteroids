@@ -1,6 +1,6 @@
 ﻿using Asteroids.Utils;
 
-namespace Asteroids.Objects
+namespace Asteroids.Aliens
 {
     public struct AlienMovement
     {

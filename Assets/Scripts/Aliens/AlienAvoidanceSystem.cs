@@ -1,41 +1,11 @@
-﻿using Asteroids.Physics;
+﻿using Asteroids.Objects;
 using Asteroids.Player;
 using Asteroids.Transform;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
-namespace Asteroids.Objects
+namespace Asteroids.Aliens
 {
-    public class AlienMovementSystem : SystemBase
-    {
-        [GetAspect] private AlienAspect _alienAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsAspect;
-
-        private IProtoIt _it = ProtoIterator
-            .Include<AlienTag, AlienMovement, Velocity>()
-            .Create();
-
-        protected override void Run()
-        {
-            foreach (ProtoEntity e in _it)
-            {
-                AlienMovement movement = _alienAspect.AlienMovements.Get(e);
-                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
-
-                float currVelocityMagnitude = VectorUtils.Magnitude(velocity.Value);
-                float desiredVelocityMagnitude = VectorUtils.Magnitude(movement.DesiredVelocity);
-
-                Vector2 currVelocityDir =  VectorUtils.NormalizeSafe(velocity.Value);
-                Vector2 desiredVelocityDir = VectorUtils.NormalizeSafe(movement.DesiredVelocity);
-
-
-
-                float t = Time.DeltaTime * movement.EaseSpeed;
-                velocity.Value = VectorUtils.RotateTowards(currVelocityDir, desiredVelocityDir, t) * MathUtils.Lerp(currVelocityMagnitude, desiredVelocityMagnitude, t);
-            }
-        }
-    }
-
     public class AlienAvoidanceSystem : SystemBase
     {
         [GetAspect] private AlienAspect _alienAspect;
@@ -46,7 +16,7 @@ namespace Asteroids.Objects
             .Create();
 
         private IProtoIt _avoidIt = ProtoIterator
-            .Include<AsteroidTag, Position>()
+            .Include<ObstacleTag, Position>()
             .Create();
 
         private IProtoIt _chaseIt = ProtoIterator
@@ -64,11 +34,12 @@ namespace Asteroids.Objects
                 Vector2 alienPosition = position.Value;
 
                 // Находим ближайшее препятствие (дельта-вектор от пришельца до препятствия)
-                Vector2 closestObstacleDelta = GetClosestObstacleDelta(alienPosition);
+                Vector2 closestObstacleDelta = GetClosestObstacleDelta(alienPosition, out ProtoEntity? closestObstacleE);
 
-                // Вычисляем силу избегания ближайшего препятствия
-                // CalculateAvoidVelocity требует на вход именно этот дельта-вектор и радиус избежания
-                Vector2 avoidForce = CalculateAvoidForce(closestObstacleDelta, brain.Radius) * brain.AvoidWeight;
+                bool isAlien = closestObstacleE.HasValue && _alienAspect.AlienTags.Has(closestObstacleE.Value);
+
+                // Собратья-пришельцы тоже считаются препятствиями, но к ним можно подлететь ближе
+                Vector2 avoidForce = CalculateAvoidForce(closestObstacleDelta, !isAlien ? brain.Radius : brain.Radius / 2f) * brain.AvoidWeight;
 
                 // Находим ближайшего игрока для преследования
                 Vector2? playerPosition = null;
@@ -96,7 +67,7 @@ namespace Asteroids.Objects
         /// <summary>
         /// Рассчитывает относительную позицию до ближайшего препятствия
         /// </summary>
-        private Vector2 GetClosestObstacleDelta(in Vector2 position)
+        private Vector2 GetClosestObstacleDelta(in Vector2 position, out ProtoEntity? closestObstacleE)
         {
             Vector2? closest = null;
             float minSqrDist = float.MaxValue;
@@ -110,9 +81,11 @@ namespace Asteroids.Objects
                 {
                     minSqrDist = sqrDist;
                     closest = obstaclePos;
+                    closestObstacleE = obstacleE;
                 }
             }
 
+            closestObstacleE = null;
             return closest.HasValue ? closest.Value - position : Vector2.Zero;
         }
 

@@ -1,4 +1,5 @@
-﻿using Asteroids.Objects;
+﻿using Asteroids.Aliens;
+using Asteroids.Objects;
 using Asteroids.Physics;
 using Asteroids.Player;
 using Asteroids.Player.Unity;
@@ -27,5 +28,6 @@ namespace Asteroids.Boot
         [CreateAspect] private PlayerHUDAspect _playerHUDAspect;
         [CreateAspect] private AlienAspect _alienAspect;
         [CreateAspect] private SpawnerAspect _spawnerAspect;
+        [CreateAspect] private ObjectsAspect _objectsAspect;
     }
 }

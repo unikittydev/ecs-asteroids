@@ -1,4 +1,5 @@
 using System.Linq;
+using Asteroids.Aliens;
 using Asteroids.Conversion.Unity;
 using Asteroids.Input;
 using Asteroids.Input.Unity;

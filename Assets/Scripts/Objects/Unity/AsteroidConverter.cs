@@ -15,7 +15,7 @@ namespace Asteroids.Objects.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref AsteroidTag _, ref Teleportable teleportable) =>
+            world.AddComponents(e, (ref AsteroidTag _, ref ObstacleTag _, ref Teleportable teleportable) =>
             {
                 teleportable.PortalId = 2;
             });

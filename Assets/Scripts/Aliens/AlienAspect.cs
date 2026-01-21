@@ -1,6 +1,6 @@
 ﻿using Leopotam.EcsProto;
 
-namespace Asteroids.Objects
+namespace Asteroids.Aliens
 {
     public class AlienAspect : AspectBase
     {

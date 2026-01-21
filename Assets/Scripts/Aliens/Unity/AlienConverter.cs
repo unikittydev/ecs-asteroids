@@ -1,9 +1,10 @@
 using Asteroids.Conversion.Unity;
+using Asteroids.Objects;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 using UnityEngine;
 
-namespace Asteroids.Objects
+namespace Asteroids.Aliens.Unity
 {
     public class AlienConverter : Converter
     {
@@ -15,7 +16,7 @@ namespace Asteroids.Objects
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref AlienTag _, ref AlienBrain brain, ref AlienMovement movement) =>
+            world.AddComponents(e, (ref AlienTag _, ref ObstacleTag _, ref AlienBrain brain, ref AlienMovement movement) =>
             {
                 brain.Radius = _avoidRadius;
                 brain.AvoidWeight = _avoidWeight;
