@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4015874424543891508}
   - component: {fileID: 6969469980685125298}
+  - component: {fileID: 9123377590309647322}
   - component: {fileID: 7651248007864372871}
   m_Layer: 0
   m_Name: Spawner_Asteroids
@@ -45,6 +46,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bb8e6d9104f4a208e9bb6bfdf6204ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Transform.Unity::Asteroids.Conversion.Unity.GameObjectConverter
+--- !u!114 &9123377590309647322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796672693602482641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60b62049bcd428a8ff5777b261549d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Objects.Unity::Asteroids.Objects.Unity.RandomSpawnerConverter
+  _asteroidPrefab: {fileID: 3009906999528666760, guid: 687d0e72b7aa773449d97cdbb15a82a3, type: 3}
+  _minSpawnCount: 1
+  _maxSpawnCount: 3
+  _minSpawnTimeDuration: 5
+  _maxSpawnTimeDuration: 10
+  _minSpawnDistance: 14
+  _maxSpawnDistance: 20
+  _initialSpawnCount: 3
+  _initialSpawnDistance: 15
 --- !u!114 &7651248007864372871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57,18 +79,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90b30ad822f744afa8a80bdd827c57fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Objects.Unity::Asteroids.Objects.Unity.AsteroidSpawnerConverter
-  _asteroidPrefab: {fileID: 3009906999528666760, guid: 687d0e72b7aa773449d97cdbb15a82a3, type: 3}
-  _minSpawnCount: 1
-  _maxSpawnCount: 3
-  _minSpawnTimeDuration: 5
-  _maxSpawnTimeDuration: 10
-  _minSpawnDistance: 14
-  _maxSpawnDistance: 16
   _minSpawnVelocity: 0.5
   _maxSpawnVelocity: 3
   _minSpawnTorque: -2
   _maxSpawnTorque: 2
-  _initialSpawnCount: 3
-  _initialSpawnDistance: 14
   _initialSpawnVelocity: 0.5
   _initialSpawnTorque: 0

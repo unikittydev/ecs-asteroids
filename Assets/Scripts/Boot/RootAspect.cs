@@ -26,5 +26,6 @@ namespace Asteroids.Boot
         [CreateAspect] private UIAspect _uiAspect;
         [CreateAspect] private PlayerHUDAspect _playerHUDAspect;
         [CreateAspect] private AlienAspect _alienAspect;
+        [CreateAspect] private SpawnerAspect _spawnerAspect;
     }
 }

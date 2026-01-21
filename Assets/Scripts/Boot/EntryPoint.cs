@@ -139,7 +139,7 @@ namespace Asteroids.Boot
                 .AddSystem(new PlayerLaserFiringSystem())
                 .AddSystem(new LaserLifetimeSystem())
                 .AddSystem(new DamageSystem())
-                .AddSystem(new AsteroidSpawnerSystem())
+                .AddSystem(new RandomSpawnerSystem())
                 .AddSystem(new AsteroidDestructionSystem())
                 .AddSystem(new TransformSystem())
                 .AddSystem(new PlayerPositionHUDSystem())

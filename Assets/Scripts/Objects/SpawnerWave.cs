@@ -2,7 +2,7 @@
 
 namespace Asteroids.Objects
 {
-    public struct AsteroidSpawner
+    public struct SpawnerWave
     {
          public ProtoEntity Prefab;
          public int MinSpawnCount;
@@ -11,9 +11,5 @@ namespace Asteroids.Objects
          public float MaxSpawnTimeDuration;
          public float MinSpawnDistance;
          public float MaxSpawnDistance;
-         public float MinSpawnVelocity;
-         public float MaxSpawnVelocity;
-         public float MinSpawnTorque;
-         public float MaxSpawnTorque;
     }
 }

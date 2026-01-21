@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Asteroids.Objects.Unity
 {
-    public class AsteroidSpawnerConverter : Converter
+    public class RandomSpawnerConverter : Converter
     {
         [SerializeField] private GameObject _asteroidPrefab;
 
@@ -16,20 +16,14 @@ namespace Asteroids.Objects.Unity
         [SerializeField] private float _maxSpawnTimeDuration;
         [SerializeField] private float _minSpawnDistance;
         [SerializeField] private float _maxSpawnDistance;
-        [SerializeField] private float _minSpawnVelocity;
-        [SerializeField] private float _maxSpawnVelocity;
-        [SerializeField] private float _minSpawnTorque;
-        [SerializeField] private float _maxSpawnTorque;
 
         [Header("Initial Settings")]
         [SerializeField] private int _initialSpawnCount;
         [SerializeField] private float _initialSpawnDistance;
-        [SerializeField] private float _initialSpawnVelocity;
-        [SerializeField] private float _initialSpawnTorque;
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref AsteroidSpawner spawner, ref AsteroidNextSpawnData nextSpawn) =>
+            world.AddComponents(e, (ref SpawnerWave spawner, ref NextSpawnData nextSpawn) =>
             {
                 spawner.Prefab = CreatePrefab(_asteroidPrefab);
                 spawner.MinSpawnCount = _minSpawnCount;
@@ -38,17 +32,11 @@ namespace Asteroids.Objects.Unity
                 spawner.MaxSpawnTimeDuration = _maxSpawnTimeDuration;
                 spawner.MinSpawnDistance = _minSpawnDistance;
                 spawner.MaxSpawnDistance = _maxSpawnDistance;
-                spawner.MinSpawnVelocity = _minSpawnVelocity;
-                spawner.MaxSpawnVelocity = _maxSpawnVelocity;
-                spawner.MinSpawnTorque = _minSpawnTorque;
-                spawner.MaxSpawnTorque = _maxSpawnTorque;
 
                 nextSpawn.Prefab = spawner.Prefab;
                 nextSpawn.SpawnCount = _initialSpawnCount;
                 nextSpawn.SpawnTimeDuration = 0f;
                 nextSpawn.SpawnDistance = _initialSpawnDistance;
-                nextSpawn.SpawnVelocity = _initialSpawnVelocity;
-                nextSpawn.SpawnTorque = _initialSpawnTorque;
 
                 nextSpawn.Counter = 0f;
             });
