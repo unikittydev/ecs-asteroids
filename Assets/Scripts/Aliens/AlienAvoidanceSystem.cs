@@ -34,12 +34,9 @@ namespace Asteroids.Aliens
                 Vector2 alienPosition = position.Value;
 
                 // Находим ближайшее препятствие (дельта-вектор от пришельца до препятствия)
-                Vector2 closestObstacleDelta = GetClosestObstacleDelta(alienPosition, out ProtoEntity? closestObstacleE);
+                Vector2 closestObstacleDelta = GetClosestObstacleDelta(e, alienPosition);
 
-                bool isAlien = closestObstacleE.HasValue && _alienAspect.AlienTags.Has(closestObstacleE.Value);
-
-                // Собратья-пришельцы тоже считаются препятствиями, но к ним можно подлететь ближе
-                Vector2 avoidForce = CalculateAvoidForce(closestObstacleDelta, !isAlien ? brain.Radius : brain.Radius / 2f) * brain.AvoidWeight;
+                Vector2 avoidForce = CalculateAvoidForce(closestObstacleDelta, brain.Radius) * brain.AvoidWeight;
 
                 // Находим ближайшего игрока для преследования
                 Vector2? playerPosition = null;
@@ -67,13 +64,18 @@ namespace Asteroids.Aliens
         /// <summary>
         /// Рассчитывает относительную позицию до ближайшего препятствия
         /// </summary>
-        private Vector2 GetClosestObstacleDelta(in Vector2 position, out ProtoEntity? closestObstacleE)
+        private Vector2 GetClosestObstacleDelta(ProtoEntity e, in Vector2 position)
         {
             Vector2? closest = null;
             float minSqrDist = float.MaxValue;
 
             foreach (ProtoEntity obstacleE in _avoidIt)
             {
+                if (obstacleE == e)
+                {
+                    continue;
+                }
+
                 Vector2 obstaclePos = _transformAspect.Positions.Get(obstacleE).Value;
                 float sqrDist = VectorUtils.SqrMagnitude(obstaclePos - position);
 
@@ -81,11 +83,9 @@ namespace Asteroids.Aliens
                 {
                     minSqrDist = sqrDist;
                     closest = obstaclePos;
-                    closestObstacleE = obstacleE;
                 }
             }
 
-            closestObstacleE = null;
             return closest.HasValue ? closest.Value - position : Vector2.Zero;
         }
 

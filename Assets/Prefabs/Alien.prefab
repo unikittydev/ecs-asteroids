@@ -75,9 +75,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beabefd812780034d997502332a3607c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Asteroids.Aliens.Unity::Asteroids.Objects.AlienConverter
-  _velocity: 4
+  _velocity: 3
   _velocityEaseSpeed: 3
-  _avoidRadius: 3
+  _avoidRadius: 2.5
   _avoidWeight: 5
   _chaseWeight: 1
 --- !u!114 &3921882092740254960
