@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &796672693602482641
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4015874424543891508}
+  - component: {fileID: 6969469980685125298}
+  - component: {fileID: 7651248007864372871}
+  m_Layer: 0
+  m_Name: Spawner_Asteroids
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4015874424543891508
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796672693602482641}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6969469980685125298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796672693602482641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bb8e6d9104f4a208e9bb6bfdf6204ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Transform.Unity::Asteroids.Conversion.Unity.GameObjectConverter
+--- !u!114 &7651248007864372871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796672693602482641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90b30ad822f744afa8a80bdd827c57fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Asteroids.Objects.Unity::Asteroids.Objects.Unity.AsteroidSpawnerConverter
+  _asteroidPrefab: {fileID: 3009906999528666760, guid: 687d0e72b7aa773449d97cdbb15a82a3, type: 3}
+  _minSpawnCount: 1
+  _maxSpawnCount: 3
+  _minSpawnTimeDuration: 5
+  _maxSpawnTimeDuration: 10
+  _minSpawnDistance: 14
+  _maxSpawnDistance: 16
+  _minSpawnVelocity: 0.5
+  _maxSpawnVelocity: 3
+  _minSpawnTorque: -2
+  _maxSpawnTorque: 2
+  _initialSpawnCount: 3
+  _initialSpawnDistance: 14
+  _initialSpawnVelocity: 0.5
+  _initialSpawnTorque: 0
