@@ -22,5 +22,11 @@ namespace Asteroids.Utils
         {
             return MathF.Min(Math.Max(value, 0f), 1f);
         }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static float Lerp(float a, float b, float t)
+        {
+            return t * b + (1f - t) * a;
+        }
     }
 }

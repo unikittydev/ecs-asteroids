@@ -172,6 +172,8 @@ namespace Asteroids.Boot
             _fixedUpdateLoopSystems = new ProtoSystems(_world);
             _fixedUpdateLoopSystems
                 .AddSystem(new PlayerMovementSystem())
+                .AddSystem(new AlienAvoidanceSystem())
+                .AddSystem(new AlienMovementSystem())
                 .AddSystem(new BulletMoveSystem())
                 .AddSystem(new BulletCollisionSystem())
                 .AddSystem(new LaserDamageSystem())

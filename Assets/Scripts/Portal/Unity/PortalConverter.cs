@@ -13,6 +13,8 @@ namespace Asteroids.Portal.Unity
         [SerializeField] private float _portalScale = 1f;
         [SerializeField] private int _portalId = 0;
 
+        [SerializeField] private Color _debugColor = Color.blue;
+
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
             world.AddComponents(e, (ref PortalBoundsAABB bounds, ref PortalId portalId) =>
@@ -28,7 +30,7 @@ namespace Asteroids.Portal.Unity
 
         private void OnDrawGizmos()
         {
-            Gizmos.color = Color.blue;
+            Gizmos.color = _debugColor;
             Gizmos.DrawWireCube(transform.position, TransformUtils.PositionToVector3(GetPortalSize()));
         }
 

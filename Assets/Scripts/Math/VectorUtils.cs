@@ -80,6 +80,13 @@ namespace Asteroids.Utils
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 NormalizeSafe(in Vector2 vector)
+        {
+            float sqrMagnitude = SqrMagnitude(vector);
+            return sqrMagnitude == 0f ? Vector2.Zero : vector / MathF.Sqrt(sqrMagnitude);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Dot(Vector2 left, Vector2 right)
         {
             return left.X * right.X + left.Y * right.Y;
@@ -153,6 +160,37 @@ namespace Asteroids.Utils
             in float parentRotation, in float worldRotation)
         {
             return worldRotation - parentRotation;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static float Angle(in Vector2 from, in Vector2 to)
+        {
+            float dot = Dot(Normalize(from), Normalize(to));
+            dot = MathF.Max(-1f, MathF.Min(1f, dot));
+            return MathF.Acos(dot);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector2 RotateTowards(in Vector2 from, in Vector2 to, float t)
+        {
+            if (t <= 0f) return from;
+            if (t >= 1f) return to;
+
+            float angleFrom = MathF.Atan2(from.Y, from.X);
+            float angleTo = MathF.Atan2(to.Y, to.X);
+            float deltaAngle = DeltaAngleRad(angleFrom, angleTo);
+
+            float angle = angleFrom + deltaAngle * t;
+            float length = MathUtils.Lerp(Magnitude(from), Magnitude(to), t);
+
+            return new Vector2(MathF.Cos(angle) * length, MathF.Sin(angle) * length);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private static float DeltaAngleRad(float current, float target)
+        {
+            float delta = ((target - current + MathF.PI) % (2 * MathF.PI)) - MathF.PI;
+            return delta < -MathF.PI ? delta + 2 * MathF.PI : delta;
         }
     }
 }

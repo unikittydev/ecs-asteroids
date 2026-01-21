@@ -1,0 +1,29 @@
+using Asteroids.Conversion.Unity;
+using Asteroids.Utils;
+using Leopotam.EcsProto;
+using UnityEngine;
+
+namespace Asteroids.Objects
+{
+    public class AlienConverter : Converter
+    {
+        [SerializeField] private float _velocity;
+        [SerializeField] private float _velocityEaseSpeed;
+        [SerializeField] private float _avoidRadius;
+        [SerializeField] private float _avoidWeight;
+        [SerializeField] private float _chaseWeight;
+
+        protected override void Convert(ProtoWorld world, ProtoEntity e)
+        {
+            world.AddComponents(e, (ref AlienTag _, ref AlienBrain brain, ref AlienMovement movement) =>
+            {
+                brain.Radius = _avoidRadius;
+                brain.AvoidWeight = _avoidWeight;
+                brain.ChaseWeight = _chaseWeight;
+
+                movement.MaxVelocity = _velocity;
+                movement.EaseSpeed = _velocityEaseSpeed;
+            });
+        }
+    }
+}

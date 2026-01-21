@@ -1,8 +1,9 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System;
+using System.Runtime.CompilerServices;
 
 namespace Asteroids.Utils
 {
-    public struct Vector2
+    public struct Vector2 : IEquatable<Vector2>
     {
         public static readonly Vector2 Forward = new(1f, 0f);
         public static readonly Vector2 Up = new(0f, 1f);
@@ -16,6 +17,21 @@ namespace Asteroids.Utils
         {
             X = x;
             Y = y;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is Vector2 vectorObj && this == vectorObj;
+        }
+
+        public bool Equals(Vector2 other)
+        {
+            return X.Equals(other.X) && Y.Equals(other.Y);
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(X, Y);
         }
 
         public override string ToString()
@@ -69,6 +85,18 @@ namespace Asteroids.Utils
         public static implicit operator Vector2(in float left)
         {
             return new Vector2(left, left);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool operator ==(in Vector2 left, in Vector2 right)
+        {
+            return left.X == right.X && left.Y == right.Y;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool operator !=(in Vector2 left, in Vector2 right)
+        {
+            return left.X != right.X || left.Y != right.Y;
         }
     }
 }
