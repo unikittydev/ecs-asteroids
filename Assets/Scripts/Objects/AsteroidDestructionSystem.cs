@@ -9,19 +9,18 @@ namespace Asteroids.Objects
 {
     public class AsteroidDestructionSystem : SystemBase
     {
-        [GetAspect] private EntityAspect _entityAspect;
         [GetAspect] private TransformAspect _transformAspect;
         [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
         [GetAspect] private AsteroidAspect _asteroidAspect;
 
-        private IProtoIt _it = ProtoIterator.Include<AsteroidTag, IsDeadTag>().Create();
+        private IProtoIt _it = ProtoIterator
+            .Include<AsteroidTag, IsDeadTag>()
+            .Create();
 
         protected override void Run()
         {
             foreach (ProtoEntity e in _it)
             {
-                _entityAspect.DestroyRequests.Add(e).EntityToDestroy = e;
-
                 Position position = _transformAspect.Positions.Get(e);
                 Velocity velocity = _physicsBodyAspect.Velocities.Get(e);
 

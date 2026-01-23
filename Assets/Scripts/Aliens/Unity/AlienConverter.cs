@@ -16,7 +16,7 @@ namespace Asteroids.Aliens.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref AlienTag _, ref ObstacleTag _, ref AlienBrain brain, ref AlienMovement movement) =>
+            world.AddComponents(e, (ref AlienTag _, ref ObstacleTag _, ref DestroyOnDeadTag _, ref AlienBrain brain, ref AlienMovement movement) =>
             {
                 brain.Radius = _avoidRadius;
                 brain.AvoidWeight = _avoidWeight;

@@ -8,5 +8,7 @@ namespace Asteroids.Objects
         [CreatePool] public ProtoPool<Health> Health;
         [CreatePool] public ProtoPool<DealDamageRequest> DealDamageRequests;
         [CreatePool] public ProtoPool<IsDeadTag> IsDeadTags;
+        [CreatePool] public ProtoPool<DestroyOnDeadTag> DestroyOnDeadTags;
+        [CreatePool] public ProtoPool<Invincible> Invincible;
     }
 }

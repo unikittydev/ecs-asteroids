@@ -1,5 +1,6 @@
 using System;
 using Asteroids.Input;
+using Asteroids.Objects;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
@@ -13,6 +14,7 @@ namespace Asteroids.Player
 
         private IProtoIt _it = ProtoIterator
             .Include<PlayerTag>()
+            .Exclude<IsDeadTag>()
             .Create();
 
         private IInputService _input;

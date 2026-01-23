@@ -31,19 +31,5 @@ namespace Asteroids.Weapons
                 }
             }
         }
-
-        private void HandleDamage(in ProtoEntity e, in Laser laser)
-        {
-            if (_collisionAspect.CollisionBeginEvent.Has(e))
-            {
-                CollisionBeginEvent evt = _collisionAspect.CollisionBeginEvent.Get(e);
-                ProtoEntity other = evt.First == e ? evt.Second : evt.First;
-
-                ref DealDamageRequest req = ref _healthAspect.DealDamageRequests.Add(e);
-                req.Target = other;
-                req.Source = e;
-                req.Damage = laser.Damage;
-            }
-        }
     }
 }

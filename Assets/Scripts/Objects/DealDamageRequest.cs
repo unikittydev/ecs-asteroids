@@ -7,5 +7,6 @@ namespace Asteroids.Objects
         public ProtoEntity Source;
         public ProtoEntity Target;
         public int Damage;
+        public float? InvincibilityDuration;
     }
 }
