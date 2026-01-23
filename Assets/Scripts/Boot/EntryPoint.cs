@@ -117,16 +117,20 @@ namespace Asteroids.Boot
 
         private void InitializePostLateUpdateGroup()
         {
+            DebugComponentsSystem debugSystem = new();
+
             _postLateUpdateLoopSystems = new ProtoSystems(_world);
             _postLateUpdateLoopSystems
                 .AddSystem(new PrefabInstantiationSystem())
                 .AddSystem(new EntityDestructionSystem())
-                .AddSystem(new DebugComponentsSystem())
+                .AddSystem(debugSystem)
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)
                 .AddServiceAs<ConversionService>(_conversion)
                 .Init();
+
+            _world.AddEventListener(debugSystem);
 
             AddSystemWithCallback<PostLateUpdate, EntityPostLateUpdate>(_postLateUpdateLoopSystems.Run);
         }

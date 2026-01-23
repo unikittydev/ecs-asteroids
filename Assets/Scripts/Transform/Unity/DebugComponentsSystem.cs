@@ -3,15 +3,16 @@ using System.Collections.Generic;
 using System.Reflection;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
+using UnityEngine;
 
 namespace Asteroids.Transform.Unity
 {
-    public class DebugComponentsSystem : SystemBase
+    public class DebugComponentsSystem : SystemBase, IProtoEventListener
     {
         [GetAspect] private TransformWithReferenceAspect _transformAspect;
 
         private IProtoIt _it = ProtoIterator
-            .Include<TransformReference>()
+            .Include<DebugTransformReference>()
             .Create();
 
         private readonly Dictionary<Type, FieldInfo[]> _typeToFieldMap = new();
@@ -27,33 +28,51 @@ namespace Asteroids.Transform.Unity
         {
             foreach (ProtoEntity e in _it)
             {
-                UnityEngine.Transform tr = _transformAspect.Transforms.Get(e).Transform;
-                ProtoEntityDebugInfo debugInfo = tr.GetOrAdd<ProtoEntityDebugInfo>();
-                debugInfo.Components.Clear();
+                ref DebugTransformReference debugTrReference = ref _transformAspect.DebugTransforms.Get(e);
 
-                foreach (IProtoPool pool in _pools)
+                if (_transformAspect.Transforms.Has(e))
                 {
-                    if (!pool.Has(e))
+                    ref TransformReference trReference = ref _transformAspect.Transforms.Get(e);
+
+                    if (debugTrReference.Transform != trReference.Transform)
                     {
-                        continue;
+                        UnityEngine.Object.Destroy(debugTrReference.Transform.gameObject);
+                        debugTrReference.Transform = trReference.Transform;
                     }
-                    object component = pool.Raw(e);
-                    object[] fieldValues = GetFieldsValues(component, out FieldInfo[] fields);
-
-                    DebugComponentData data = new(component.GetType().Name);
-
-                    for (int i = 0; i < fieldValues.Length; i++)
-                    {
-                        object fieldValue = fieldValues[i];
-                        string fieldName = fields[i].Name;
-                        data.AddField(fieldValue, fieldName);
-                    }
-
-                    debugInfo.Components.Add(data);
                 }
 
-                debugInfo.EntityId = e.GetHashCode();
+                UnityEngine.Transform tr = debugTrReference.Transform;
+                ShowDebugInfoForEntity(e, tr);
             }
+        }
+
+        private void ShowDebugInfoForEntity(ProtoEntity e, UnityEngine.Transform tr)
+        {
+            ProtoEntityDebugInfo debugInfo = tr.GetOrAdd<ProtoEntityDebugInfo>();
+            debugInfo.Components.Clear();
+
+            foreach (IProtoPool pool in _pools)
+            {
+                if (!pool.Has(e))
+                {
+                    continue;
+                }
+                object component = pool.Raw(e);
+                object[] fieldValues = GetFieldsValues(component, out FieldInfo[] fields);
+
+                DebugComponentData data = new(component.GetType().Name);
+
+                for (int i = 0; i < fieldValues.Length; i++)
+                {
+                    object fieldValue = fieldValues[i];
+                    string fieldName = fields[i].Name;
+                    data.AddField(fieldValue, fieldName);
+                }
+
+                debugInfo.Components.Add(data);
+            }
+
+            debugInfo.EntityId = e.GetHashCode();
         }
 
         private object[] GetFieldsValues(object component, out FieldInfo[] fields)
@@ -71,6 +90,34 @@ namespace Asteroids.Transform.Unity
             }
 
             return values;
+        }
+
+        public void OnEntityCreated(ProtoEntity e)
+        {
+            UnityEngine.Transform tr = new GameObject($"e:{e.ToString()}").transform;
+
+            ref DebugTransformReference trReference = ref _transformAspect.DebugTransforms.Add(e);
+            trReference.Transform = tr;
+        }
+
+        public void OnEntityChanged(ProtoEntity entity, ushort poolId, bool added)
+        {
+
+        }
+
+        public void OnEntityDestroyed(ProtoEntity entity)
+        {
+
+        }
+
+        public void OnWorldResized(int capacity)
+        {
+
+        }
+
+        public void OnWorldDestroyed()
+        {
+
         }
     }
 }
