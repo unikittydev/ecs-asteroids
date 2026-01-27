@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Reflection;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
-using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace Asteroids.Transform.Unity
 {
-    public class DebugComponentsSystem : SystemBase, IProtoEventListener
+    public class DebugComponentsSystem : SystemBase
     {
         [GetAspect] private TransformWithReferenceAspect _transformAspect;
 
@@ -33,10 +32,11 @@ namespace Asteroids.Transform.Unity
 
                 if (_transformAspect.Transforms.Has(e))
                 {
-                    ref TransformReference trReference = ref _transformAspect.Transforms.Get(e);
+                    TransformReference trReference = _transformAspect.Transforms.Get(e);
 
                     if (debugTrReference.Transform != trReference.Transform)
                     {
+                        // Нужно удалить задублированную дебажную пустышку, которая была создана в OnEntityCreated, т.к. у сущности с TransformReference уже есть свой GameObject.
                         Object.Destroy(debugTrReference.Transform.gameObject);
                         debugTrReference.Transform = trReference.Transform;
                     }
@@ -51,6 +51,7 @@ namespace Asteroids.Transform.Unity
         {
             ProtoEntityDebugInfo debugInfo = tr.GetOrAdd<ProtoEntityDebugInfo>();
             debugInfo.Components.Clear();
+            debugInfo.EntityId = e.GetHashCode();
 
             foreach (IProtoPool pool in _pools)
             {
@@ -72,8 +73,6 @@ namespace Asteroids.Transform.Unity
 
                 debugInfo.Components.Add(data);
             }
-
-            debugInfo.EntityId = e.GetHashCode();
         }
 
         private object[] GetFieldsValues(object component, out FieldInfo[] fields)
@@ -91,34 +90,6 @@ namespace Asteroids.Transform.Unity
             }
 
             return values;
-        }
-
-        public void OnEntityCreated(ProtoEntity e)
-        {
-            UnityEngine.Transform tr = new GameObject($"e:{e.ToString()}").transform;
-
-            ref DebugTransformReference trReference = ref _transformAspect.DebugTransforms.Add(e);
-            trReference.Transform = tr;
-        }
-
-        public void OnEntityChanged(ProtoEntity entity, ushort poolId, bool added)
-        {
-
-        }
-
-        public void OnEntityDestroyed(ProtoEntity entity)
-        {
-
-        }
-
-        public void OnWorldResized(int capacity)
-        {
-
-        }
-
-        public void OnWorldDestroyed()
-        {
-
         }
     }
 }
