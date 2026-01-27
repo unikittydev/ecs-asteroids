@@ -10,8 +10,9 @@ namespace Asteroids.Objects
     public class AsteroidDestructionSystem : SystemBase
     {
         [GetAspect] private TransformAspect _transformAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
         [GetAspect] private AsteroidAspect _asteroidAspect;
+        [GetAspect] private PrefabAspect _prefabAspect;
 
         private IProtoIt _it = ProtoIterator
             .Include<AsteroidTag, IsDeadTag>()
@@ -22,7 +23,7 @@ namespace Asteroids.Objects
             foreach (ProtoEntity e in _it)
             {
                 Position position = _transformAspect.Positions.Get(e);
-                Velocity velocity = _physicsBodyAspect.Velocities.Get(e);
+                Velocity velocity = _physicsAspect.Velocities.Get(e);
 
                 if (!_asteroidAspect.AsteroidSpawnData.Has(e))
                 {
@@ -32,20 +33,20 @@ namespace Asteroids.Objects
 
                 for (int i = 0; i < spawnData.SpawnCount; i++)
                 {
-                    int index = i;
+                    float angle = (float)i / spawnData.SpawnCount * 2f * MathF.PI;
+                    Vector2 direction = VectorUtils.VectorFromAngle(angle);
+                    Vector2 transformPosition = position.Value + direction * spawnData.SpawnDistance;
 
-                    World.NewEntityWithComponents((ProtoEntity eRequest, ref DestroyEntityRequest destroyRequest, ref InstantiatePrefabRequest prefabRequest, ref SetTransformRequest transformRequest, ref SetVelocitiesRequest velocitiesRequest) =>
+                    Vector2 initialVelocity = velocity.Value + direction * spawnData.SpawnSpeed;
+
+                    ProtoEntity eRequest = World.NewEntity();
+                    _prefabAspect.AddInstantiatePrefabRequest(eRequest, spawnData.ChildAsteroid);
+                    _prefabAspect.AddSetTransformRequest(eRequest, transformPosition, 0f);
+                    _physicsAspect.AddSetVelocitiesRequest(eRequest, initialVelocity, 0f);
+
+                    World.AddComponents(eRequest, (ref DestroyEntityRequest destroyRequest) =>
                     {
                         destroyRequest.EntityToDestroy = eRequest;
-
-                        prefabRequest.Prefab = spawnData.ChildAsteroid;
-
-                        float angle = (float)index / spawnData.SpawnCount * 2f * MathF.PI;
-                        Vector2 direction = VectorUtils.VectorFromAngle(angle);
-
-                        transformRequest.Position = position.Value + direction * spawnData.SpawnDistance;
-
-                        velocitiesRequest.InitialVelocity = velocity.Value + direction * spawnData.SpawnSpeed;
                     });
                 }
             }

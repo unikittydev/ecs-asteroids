@@ -45,12 +45,9 @@ namespace Asteroids.Player
         {
             Vector2 spawnPosition = Vector2.Forward * spawnDistance;
 
-            _prefabAspect.InstantiateRequests.Add(player).Prefab = prefab;
-
-            ref SetTransformRequest setTransformRequest = ref _prefabAspect.SetTransformRequests.Add(player);
-            setTransformRequest.Parent = player;
-            setTransformRequest.Position = spawnPosition;
-            setTransformRequest.Radians = 0f;
+            ProtoEntity eRequest = World.NewEntity();
+            _prefabAspect.AddInstantiatePrefabRequest(eRequest, prefab);
+            _prefabAspect.AddSetTransformRequest(eRequest, spawnPosition, 0f, player);
         }
     }
 }

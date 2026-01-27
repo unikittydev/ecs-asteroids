@@ -6,8 +6,8 @@ namespace Asteroids.Physics
 {
     public class PhysicsMovementSystem : SystemBase
     {
-        [GetAspect] private TransformAspect _transforms;
-        [GetAspect] private PhysicsBodyAspect _physicsBodies;
+        [GetAspect] private TransformAspect _transformAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
 
         private IProtoIt _it = ProtoIterator
             .Include<Position, Rotation, Velocity, Torque>()
@@ -19,10 +19,10 @@ namespace Asteroids.Physics
 
             foreach (ProtoEntity e in _it)
             {
-                ref Position position = ref _transforms.Positions.Get(e);
-                ref Rotation rotation = ref _transforms.Rotations.Get(e);
-                ref Velocity velocity = ref _physicsBodies.Velocities.Get(e);
-                ref Torque torque = ref _physicsBodies.Torques.Get(e);
+                ref Position position = ref _transformAspect.Positions.Get(e);
+                ref Rotation rotation = ref _transformAspect.Rotations.Get(e);
+                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
+                ref Torque torque = ref _physicsAspect.Torques.Get(e);
 
                 position.Value += velocity.Value * dt;
                 rotation.Radians += torque.RadiansPerSecond * dt;

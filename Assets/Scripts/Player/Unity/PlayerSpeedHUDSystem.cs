@@ -9,7 +9,7 @@ namespace Asteroids.Player.Unity
         [GetAspect]
         private UIAspect _uiAspect;
         [GetAspect]
-        private PhysicsBodyAspect _physicsAspect;
+        private PhysicsAspect _physicsAspect;
 
         private IProtoIt _playerIt = ProtoIterator
             .Include<PlayerTag, Velocity>()

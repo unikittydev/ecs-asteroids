@@ -4,6 +4,7 @@ using System.Reflection;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Asteroids.Transform.Unity
 {
@@ -36,7 +37,7 @@ namespace Asteroids.Transform.Unity
 
                     if (debugTrReference.Transform != trReference.Transform)
                     {
-                        UnityEngine.Object.Destroy(debugTrReference.Transform.gameObject);
+                        Object.Destroy(debugTrReference.Transform.gameObject);
                         debugTrReference.Transform = trReference.Transform;
                     }
                 }

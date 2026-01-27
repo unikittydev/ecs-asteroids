@@ -8,7 +8,7 @@ namespace Asteroids.Weapons
     public class BulletMoveSystem : SystemBase
     {
         [GetAspect] private TransformAspect _transformAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
         [GetAspect] private WeaponAspect _weaponAspect;
 
         private IProtoIt _it = ProtoIterator
@@ -21,7 +21,7 @@ namespace Asteroids.Weapons
             {
                 Bullet bullet = _weaponAspect.Bullets.Get(e);
                 Rotation rotation = _transformAspect.Rotations.Get(e);
-                ref Velocity velocity = ref _physicsBodyAspect.Velocities.Get(e);
+                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
 
                 Vector2 forward = VectorUtils.ForwardVector(rotation.Radians);
                 velocity.Value = forward * bullet.InitialSpeed;

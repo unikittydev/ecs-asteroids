@@ -12,7 +12,7 @@ namespace Asteroids.Physics
         private const float MIN_COLLISION_DISTANCE = 1e-4f;
 
         [GetAspect] private TransformAspect _transformAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsBodiesAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
         [GetAspect] private CollisionAspect _collisionAspect;
 
         private IProtoIt _itCircle1 = ProtoIterator
@@ -37,10 +37,10 @@ namespace Asteroids.Physics
             foreach (ProtoEntity e1 in _itCircle1)
             {
                 ref Position position1 = ref _transformAspect.Positions.Get(e1);
-                ref Velocity velocity1 = ref _physicsBodiesAspect.Velocities.Get(e1);
-                ref Torque torque1 = ref _physicsBodiesAspect.Torques.Get(e1);
-                ref PhysicsBody body1 = ref _physicsBodiesAspect.Bodies.Get(e1);
-                ref CircleCollider col1 = ref _physicsBodiesAspect.Colliders.Get(e1);
+                ref Velocity velocity1 = ref _physicsAspect.Velocities.Get(e1);
+                ref Torque torque1 = ref _physicsAspect.Torques.Get(e1);
+                ref PhysicsBody body1 = ref _physicsAspect.Bodies.Get(e1);
+                ref CircleCollider col1 = ref _physicsAspect.Colliders.Get(e1);
 
                 // Проверка на коллизию с круглыми объектами.
                 foreach (ProtoEntity e2 in _itCircle2)
@@ -53,10 +53,10 @@ namespace Asteroids.Physics
                     _processedPairs.Add((e1, e2));
 
                     ref Position position2 = ref _transformAspect.Positions.Get(e2);
-                    ref Velocity velocity2 = ref _physicsBodiesAspect.Velocities.Get(e2);
-                    ref Torque torque2 = ref _physicsBodiesAspect.Torques.Get(e2);
-                    ref PhysicsBody body2 = ref _physicsBodiesAspect.Bodies.Get(e2);
-                    ref CircleCollider col2 = ref _physicsBodiesAspect.Colliders.Get(e2);
+                    ref Velocity velocity2 = ref _physicsAspect.Velocities.Get(e2);
+                    ref Torque torque2 = ref _physicsAspect.Torques.Get(e2);
+                    ref PhysicsBody body2 = ref _physicsAspect.Bodies.Get(e2);
+                    ref CircleCollider col2 = ref _physicsAspect.Colliders.Get(e2);
 
                     bool hasCollision = ResolveCircleCircleCollision(
                         ref position1, ref velocity1, ref torque1, ref body1, ref col1,
@@ -70,7 +70,7 @@ namespace Asteroids.Physics
                 {
                     ref Position position2 = ref _transformAspect.Positions.Get(e2);
                     ref Rotation rotation2 = ref _transformAspect.Rotations.Get(e2);
-                    ref BoxTrigger trigger2 = ref _physicsBodiesAspect.Triggers.Get(e2);
+                    ref BoxTrigger trigger2 = ref _physicsAspect.Triggers.Get(e2);
 
                     Vector2 localPosition = position2.Value;
                     float localRotation = rotation2.Radians;
@@ -131,7 +131,7 @@ namespace Asteroids.Physics
                     HandleCollisionEventsRequest req = _collisionAspect.HandleCollisionsRequest.Get(requestEntity);
                     if (req.First == e1 && req.Second == e2 || req.First == e2 && req.Second == e1)
                     {
-                        _collisionAspect.HandleCollisionsRequest.Del(requestEntity);
+                        World.DelEntity(requestEntity);
                     }
                 }
             }

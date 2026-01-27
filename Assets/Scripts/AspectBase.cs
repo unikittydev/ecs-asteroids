@@ -6,6 +6,8 @@ namespace Asteroids
     {
         private ProtoWorld _world;
 
+        protected ProtoWorld World => _world;
+
         void IProtoAspect.Init(ProtoWorld world)
         {
             _world = world;

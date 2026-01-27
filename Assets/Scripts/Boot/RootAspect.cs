@@ -18,7 +18,7 @@ namespace Asteroids.Boot
         [CreateAspect] private PrefabAspect _prefabAspect;
         [CreateAspect] private PrefabReferenceAspect _prefabReferenceAspect;
         [CreateAspect] private PlayerAspect _playerAspect;
-        [CreateAspect] private PhysicsBodyAspect _physicsBodyAspect;
+        [CreateAspect] private PhysicsAspect _physicsAspect;
         [CreateAspect] private CollisionAspect _collisionAspect;
         [CreateAspect] private PortalAspect _portalAspect;
         [CreateAspect] private WeaponAspect _weaponAspect;

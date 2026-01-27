@@ -8,7 +8,7 @@ namespace Asteroids.Player
     public class PlayerDamageOnCollisionSystem : SystemBase
     {
         [GetAspect] private CollisionAspect _collisionAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
         [GetAspect] private ObjectsAspect _objectAspect;
         [GetAspect] private HealthAspect _healthAspect;
 

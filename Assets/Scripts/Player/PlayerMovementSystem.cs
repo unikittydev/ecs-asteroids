@@ -9,7 +9,7 @@ namespace Asteroids.Player
     {
         [GetAspect] private PlayerAspect _playerAspect;
         [GetAspect] private TransformAspect _transformAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
 
         private IProtoIt _it = ProtoIterator
             .Include<PlayerTag, PlayerInput, Rotation, PlayerMovementSpeed, Velocity, Torque>()
@@ -24,8 +24,8 @@ namespace Asteroids.Player
                 ref PlayerInput input = ref _playerAspect.PlayersInput.Get(e);
                 ref Rotation rotation = ref _transformAspect.Rotations.Get(e);
                 ref PlayerMovementSpeed speed = ref _playerAspect.PlayersSpeed.Get(e);
-                ref Velocity velocity = ref _physicsBodyAspect.Velocities.Get(e);
-                ref Torque torque = ref _physicsBodyAspect.Torques.Get(e);
+                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
+                ref Torque torque = ref _physicsAspect.Torques.Get(e);
 
                 Vector2 velocityDelta = VectorUtils.ForwardVector(rotation.Radians) * speed.ForwardSpeed * dt * input.Forward;
 

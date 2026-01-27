@@ -582,7 +582,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Standalone: LEOECSPROTO_NEW_EMPTY_ENTITY
+    Standalone: LEOECSPROTO_NEW_EMPTY_ENTITY;LEOECSPROTO_WORLD_EVENTS
   additionalCompilerArguments:
     Standalone: []
   platformArchitecture: {}

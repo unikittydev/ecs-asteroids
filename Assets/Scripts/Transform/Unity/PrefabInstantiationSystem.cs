@@ -12,7 +12,7 @@ namespace Asteroids.Prefabs.Unity
     public class PrefabInstantiationSystem : SystemBase
     {
         [GetAspect] private PrefabAspect _prefabAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsBodyAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
         [GetAspect] private PrefabReferenceAspect _prefabReferenceAspect;
         [GetAspect] private TransformWithReferenceAspect _transformAspect;
 
@@ -31,38 +31,43 @@ namespace Asteroids.Prefabs.Unity
         {
             foreach (ProtoEntity eRequest in _it)
             {
-                ProtoEntity instance = _prefabAspect.SetTransformRequests.Has(eRequest)
-                    ? InstantiateWithSetTransformRequest(eRequest, _prefabAspect.SetTransformRequests.Get(eRequest))
-                    : InstantiateWithoutSetTransformRequest(eRequest);
-
-                if (_physicsBodyAspect.SetVelocitiesRequests.Has(eRequest))
+                ProtoEntity instance;
+                if (_prefabAspect.HasSetTransformRequest(eRequest))
                 {
-                    SetVelocitiesRequest setVelocitiesRequest = _physicsBodyAspect.SetVelocitiesRequests.Get(eRequest);
-                    ref Velocity velocity = ref _physicsBodyAspect.Velocities.Get(instance);
-                    ref Torque torque = ref _physicsBodyAspect.Torques.Get(instance);
-
-                    velocity.Value = setVelocitiesRequest.InitialVelocity;
-                    torque.RadiansPerSecond = setVelocitiesRequest.InitialTorque;
-
-                    _physicsBodyAspect.SetVelocitiesRequests.Del(eRequest);
+                    (Vector2 position, float radians, ProtoEntity? parent) = _prefabAspect.GetTransformRequestData(eRequest);
+                    instance = InstantiateWithSetTransform(eRequest, position, radians, parent);
+                }
+                else
+                {
+                    instance = InstantiateWithoutSetTransform(eRequest);
                 }
 
-                _prefabAspect.InstantiateRequests.Del(eRequest);
+                if (_physicsAspect.HasSetVelocitiesRequest(eRequest))
+                {
+                    (Vector2 initialVelocity, float initialTorque) = _physicsAspect.GetVelocitiesRequestData(eRequest);
+                    ref Velocity velocity = ref _physicsAspect.Velocities.Get(instance);
+                    ref Torque torque = ref _physicsAspect.Torques.Get(instance);
+
+                    velocity.Value = initialVelocity;
+                    torque.RadiansPerSecond = initialTorque;
+                }
+
+                World.DelEntity(eRequest);
             }
         }
 
-        private ProtoEntity InstantiateWithSetTransformRequest(in ProtoEntity eRequest, in SetTransformRequest setTransformRequest)
+        private ProtoEntity InstantiateWithSetTransform(in ProtoEntity eRequest, Vector2 requestPosition, float requestRadians, ProtoEntity? requestParent)
         {
-            ProtoEntity prefab = _prefabAspect.InstantiateRequests.Get(eRequest).Prefab;
+            ProtoEntity prefab = _prefabAspect.GetPrefabFromRequest(eRequest);
             ProtoEntity instance;
 
             // Считаем мировую позицию и вращение
-            Vector2 position = setTransformRequest.Position;
-            float rotation = setTransformRequest.Radians;
+            Vector2 position = requestPosition;
+            float rotation = requestRadians;
 
-            if (setTransformRequest.Parent.HasValue)
+            if (requestParent.HasValue)
             {
-                ProtoEntity parentE = setTransformRequest.Parent.Value;
+                ProtoEntity parentE = requestParent.Value;
                 if (_transformAspect.Positions.Has(parentE) && _transformAspect.Rotations.Has(parentE))
                 {
                     Vector2 parentPosition = _transformAspect.Positions.Get(parentE).Value;
@@ -106,23 +111,21 @@ namespace Asteroids.Prefabs.Unity
             ref Position positionComp = ref _transformAspect.Positions.Get(instance);
             ref Rotation rotationComp = ref _transformAspect.Rotations.Get(instance);
 
-            positionComp.Value = setTransformRequest.Position;
-            rotationComp.Radians = setTransformRequest.Radians;
+            positionComp.Value = requestPosition;
+            rotationComp.Radians = requestRadians;
 
-            if (setTransformRequest.Parent.HasValue)
+            if (requestParent.HasValue)
             {
                 ref Parent parent = ref _transformAspect.Parents.Add(instance);
-                parent.Value = setTransformRequest.Parent.Value;
+                parent.Value = requestParent.Value;
             }
-
-            _prefabAspect.SetTransformRequests.Del(eRequest);
 
             return instance;
         }
 
-        private ProtoEntity InstantiateWithoutSetTransformRequest(in ProtoEntity eRequest)
+        private ProtoEntity InstantiateWithoutSetTransform(in ProtoEntity eRequest)
         {
-            ProtoEntity prefab = _prefabAspect.InstantiateRequests.Get(eRequest).Prefab;
+            ProtoEntity prefab = _prefabAspect.GetPrefabFromRequest(eRequest);
             ProtoEntity instance;
 
             // Это внешний префаб, создаём новую сущность

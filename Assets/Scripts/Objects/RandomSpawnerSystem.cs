@@ -9,6 +9,7 @@ namespace Asteroids.Objects
     {
         [GetAspect] private SpawnerAspect _spawnerAspect;
         [GetAspect] private PrefabAspect _prefabAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
 
         private IProtoIt _it = ProtoIterator
             .Include<SpawnerWave, NextSpawnData>()
@@ -46,13 +47,9 @@ namespace Asteroids.Objects
 
                 float rotation = _random.RangeFloat(0f, MathUtils.TAU);
 
-                ProtoEntity eRequest = World.NewEntityWithComponents((ref InstantiatePrefabRequest instantiatePrefabRequest, ref SetTransformRequest setTransformRequest) =>
-                {
-                    instantiatePrefabRequest.Prefab = nextSpawn.Prefab;
-
-                    setTransformRequest.Position = positionFrom;
-                    setTransformRequest.Radians = rotation;
-                });
+                ProtoEntity eRequest = World.NewEntity();
+                _prefabAspect.AddInstantiatePrefabRequest(eRequest, nextSpawn.Prefab);
+                _prefabAspect.AddSetTransformRequest(eRequest, positionFrom, rotation);
 
                 if (_spawnerAspect.SpawnerVelocitiesData.Has(e))
                 {
@@ -61,11 +58,7 @@ namespace Asteroids.Objects
                     Vector2 velocity = VectorUtils.Normalize(positionTo - positionFrom) * velocitiesData.SpawnVelocity;
                     float torque = velocitiesData.SpawnTorque;
 
-                    World.AddComponents(eRequest, (ref SetVelocitiesRequest setVelocitiesRequest) =>
-                    {
-                        setVelocitiesRequest.InitialVelocity = velocity;
-                        setVelocitiesRequest.InitialTorque = torque;
-                    });
+                    _physicsAspect.AddSetVelocitiesRequest(eRequest, velocity, torque);
                 }
             }
         }

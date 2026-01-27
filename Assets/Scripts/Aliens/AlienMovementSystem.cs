@@ -7,7 +7,7 @@ namespace Asteroids.Aliens
     public class AlienMovementSystem : SystemBase
     {
         [GetAspect] private AlienAspect _alienAspect;
-        [GetAspect] private PhysicsBodyAspect _physicsAspect;
+        [GetAspect] private PhysicsAspect _physicsAspect;
 
         private IProtoIt _it = ProtoIterator
             .Include<AlienTag, AlienMovement, Velocity>()
