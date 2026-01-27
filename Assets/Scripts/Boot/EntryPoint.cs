@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Asteroids.Aliens;
 using Asteroids.Conversion.Unity;
@@ -46,6 +47,10 @@ namespace Asteroids.Boot
         private ConversionService _conversion;
         private IRandomService _random;
 
+        private DebugProtoEventListener _debugEventListener;
+
+        [SerializeField] private bool _logEntityEvents;
+
         private void Awake()
         {
             PlayerLoopSystem loop = PlayerLoop.GetDefaultPlayerLoop();
@@ -64,8 +69,10 @@ namespace Asteroids.Boot
 
         private void InitializeEventListeners()
         {
-            DebugProtoEventListener debugSystem = new(_world);
-            _world.AddEventListener(debugSystem);
+            _debugEventListener = new DebugProtoEventListener(_world);
+            _world.AddEventListener(_debugEventListener);
+
+            _debugEventListener.LogEntityEvents = _logEntityEvents;
         }
 
         private void Start()
@@ -78,6 +85,14 @@ namespace Asteroids.Boot
             CleanupSystems();
             _world?.Destroy();
             _world = null;
+        }
+
+        private void OnValidate()
+        {
+            if (_debugEventListener != null)
+            {
+                _debugEventListener.LogEntityEvents = _logEntityEvents;
+            }
         }
 
         private void InitializeWorld()

@@ -16,35 +16,35 @@ namespace Asteroids.Objects
         {
             foreach (ProtoEntity eRequest in _it)
             {
-                DealDamageRequest req = _healthAspect.DealDamageRequests.Get(eRequest);
+                (ProtoEntity source, ProtoEntity target, int damage, float? invincibilityDuration) = _healthAspect.GetDealDamageRequestData(eRequest);
 
-                if (_healthAspect.Health.Has(req.Target) && !_healthAspect.IsDeadTags.Has(req.Target))
+                if (_healthAspect.Health.Has(target) && !_healthAspect.IsDeadTags.Has(target))
                 {
-                    if (_healthAspect.Invincible.Has(req.Target))
+                    if (_healthAspect.Invincible.Has(target))
                     {
-                        ref Invincible invincible = ref _healthAspect.Invincible.Get(req.Target);
+                        ref Invincible invincible = ref _healthAspect.Invincible.Get(target);
                         invincible.Counter = 0f;
-                        _healthAspect.DealDamageRequests.Del(eRequest);
+                        World.DelEntity(eRequest);
                         continue;
                     }
 
-                    ref Health targetHp = ref _healthAspect.Health.Get(req.Target);
+                    ref Health targetHp = ref _healthAspect.Health.Get(target);
 
-                    targetHp.Value = Math.Max(targetHp.Value - req.Damage, 0);
+                    targetHp.Value = Math.Max(targetHp.Value - damage, 0);
 
                     if (targetHp.Value == 0)
                     {
-                        _healthAspect.IsDeadTags.TryAdd(req.Target);
+                        _healthAspect.IsDeadTags.TryAdd(target);
                     }
-                    else if (req.InvincibilityDuration.HasValue)
+                    else if (invincibilityDuration.HasValue)
                     {
-                        ref Invincible invincible = ref _healthAspect.Invincible.Add(req.Target);
+                        ref Invincible invincible = ref _healthAspect.Invincible.Add(target);
                         invincible.Counter = 0f;
                         invincible.Duration = 0.5f; // TODO: убрать хардкод
                     }
                 }
 
-                _healthAspect.DealDamageRequests.Del(eRequest);
+                World.DelEntity(eRequest);
             }
         }
     }

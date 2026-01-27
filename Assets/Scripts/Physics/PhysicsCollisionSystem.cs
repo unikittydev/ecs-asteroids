@@ -117,7 +117,7 @@ namespace Asteroids.Physics
                 }
                 if (!pairFound)
                 {
-                    World.NewEntityWithComponents((ProtoEntity _, ref HandleCollisionEventsRequest req) =>
+                    World.NewEntityWithComponents((ref HandleCollisionEventsRequest req) =>
                     {
                         req.First = e1;
                         req.Second = e2;
@@ -131,7 +131,7 @@ namespace Asteroids.Physics
                     HandleCollisionEventsRequest req = _collisionAspect.HandleCollisionsRequest.Get(requestEntity);
                     if (req.First == e1 && req.Second == e2 || req.First == e2 && req.Second == e1)
                     {
-                        World.DelEntity(requestEntity);
+                        _collisionAspect.HandleCollisionsRequest.Del(requestEntity);
                     }
                 }
             }
