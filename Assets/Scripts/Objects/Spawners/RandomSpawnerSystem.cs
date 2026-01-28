@@ -35,20 +35,20 @@ namespace Asteroids.Objects.Spawners
 
                 if (nextSpawn.Counter >= nextSpawn.SpawnTimeDuration)
                 {
-                    SpawnAsteroids(e, nextSpawn);
+                    Spawn(e, nextSpawn);
                     RefreshSpawnerNextData(e, ref nextSpawn);
                 }
             }
         }
 
-        private void SpawnAsteroids(in ProtoEntity e, NextSpawnData nextSpawn)
+        private void Spawn(in ProtoEntity e, NextSpawnData nextSpawn)
         {
             for (int i = 0; i < nextSpawn.SpawnCount; i++)
             {
                 Vector2 positionFrom = _random.UnitVector() * nextSpawn.SpawnDistance;
                 Vector2 positionTo = _random.UnitVector() * nextSpawn.SpawnDistance;
 
-                float rotation = _random.RangeFloat(0f, MathUtils.TAU);
+                float rotation = nextSpawn.RandomizeRotation ? _random.RangeFloat(0f, MathUtils.TAU) : 0f;
 
                 ProtoEntity eRequest = World.NewEntity();
                 _prefabAspect.AddInstantiatePrefabRequest(eRequest, nextSpawn.Prefab);
@@ -74,6 +74,7 @@ namespace Asteroids.Objects.Spawners
             nextSpawn.SpawnCount = _random.RangeInt(spawnerWave.MinSpawnCount, spawnerWave.MaxSpawnCount);
             nextSpawn.SpawnTimeDuration = _random.RangeFloat(spawnerWave.MinSpawnTimeDuration, spawnerWave.MaxSpawnTimeDuration);
             nextSpawn.SpawnDistance = _random.RangeFloat(spawnerWave.MinSpawnDistance, spawnerWave.MaxSpawnDistance);
+            nextSpawn.RandomizeRotation = spawnerWave.RandomizeRotation;
 
             if (_spawnerAspect.NextSpawnVelocitiesData.Has(e))
             {

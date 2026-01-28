@@ -65,6 +65,7 @@ MonoBehaviour:
   _maxSpawnTimeDuration: 10
   _minSpawnDistance: 14
   _maxSpawnDistance: 20
+  _randomizeRotation: 1
   _initialSpawnCount: 3
   _initialSpawnDistance: 15
 --- !u!114 &7651248007864372871

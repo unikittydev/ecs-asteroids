@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 796672693602482641, guid: 38106c5872369a845965b60a3785f3f0, type: 3}
       propertyPath: m_Name
-      value: Spawner_Aliens Variant
+      value: Spawner_Aliens
       objectReference: {fileID: 0}
     - target: {fileID: 4015874424543891508, guid: 38106c5872369a845965b60a3785f3f0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -69,12 +69,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9123377590309647322, guid: 38106c5872369a845965b60a3785f3f0, type: 3}
+      propertyPath: _randomizeRotation
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9123377590309647322, guid: 38106c5872369a845965b60a3785f3f0, type: 3}
       propertyPath: _initialSpawnDistance
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9123377590309647322, guid: 38106c5872369a845965b60a3785f3f0, type: 3}
       propertyPath: _maxSpawnTimeDuration
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7651248007864372871, guid: 38106c5872369a845965b60a3785f3f0, type: 3}

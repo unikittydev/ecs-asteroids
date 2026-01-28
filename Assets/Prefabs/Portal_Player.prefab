@@ -60,3 +60,4 @@ MonoBehaviour:
   _camera: {fileID: 0}
   _portalScale: 1.1
   _portalId: 1
+  _debugColor: {r: 0, g: 0, b: 1, a: 1}

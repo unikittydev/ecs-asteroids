@@ -23,7 +23,10 @@ namespace Asteroids.Objects.Spawners
         /// Расстояние спавна от центра уровня.
         /// </summary>
         public float SpawnDistance;
-
+        /// <summary>
+        /// Вращать объект при спавне?
+        /// </summary>
+        public bool RandomizeRotation;
         /// <summary>
         /// Счётчик спавна.
         /// </summary>

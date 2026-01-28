@@ -19,6 +19,7 @@ namespace Asteroids.Objects.Spawners.Unity
         [SerializeField] private float _maxSpawnTimeDuration;
         [SerializeField] private float _minSpawnDistance;
         [SerializeField] private float _maxSpawnDistance;
+        [SerializeField] private bool _randomizeRotation;
 
         [Header("Initial Settings")]
         [SerializeField] private int _initialSpawnCount;
@@ -35,11 +36,13 @@ namespace Asteroids.Objects.Spawners.Unity
                 spawner.MaxSpawnTimeDuration = _maxSpawnTimeDuration;
                 spawner.MinSpawnDistance = _minSpawnDistance;
                 spawner.MaxSpawnDistance = _maxSpawnDistance;
+                spawner.RandomizeRotation = _randomizeRotation;
 
                 nextSpawn.Prefab = spawner.Prefab;
                 nextSpawn.SpawnCount = _initialSpawnCount;
                 nextSpawn.SpawnTimeDuration = 0f;
                 nextSpawn.SpawnDistance = _initialSpawnDistance;
+                nextSpawn.RandomizeRotation = _randomizeRotation;
 
                 nextSpawn.Counter = 0f;
             });

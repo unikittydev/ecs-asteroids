@@ -35,5 +35,9 @@ namespace Asteroids.Objects.Spawners
         /// Макс. дистанция от центра уровня до спавна.
         /// </summary>
         public float MaxSpawnDistance;
+        /// <summary>
+        /// Вращать объект при спавне?
+        /// </summary>
+        public bool RandomizeRotation;
     }
 }
