@@ -12,11 +12,12 @@ namespace Asteroids.Player
     {
         [GetAspect] private CollisionAspect _collisionAspect;
         [GetAspect] private PhysicsAspect _physicsAspect;
-        [GetAspect] private ObstacleAspect m_obstacleAspect;
+        [GetAspect] private ObstacleAspect _obstacleAspect;
         [GetAspect] private HealthAspect _healthAspect;
+        [GetAspect] private PlayerAspect _playerAspect;
 
         private IProtoIt _it = ProtoIterator
-            .Include<PlayerTag, Health, Velocity>()
+            .Include<PlayerTag, PlayerDamageOnCollision, Health, Velocity>()
             .Create();
 
         protected override void Run()
@@ -25,17 +26,19 @@ namespace Asteroids.Player
             {
                 if (_collisionAspect.HasBeginCollisionEvent(e, out ProtoEntity other))
                 {
-                    if (!m_obstacleAspect.ObstacleTag.Has(other))
+                    if (!_obstacleAspect.ObstacleTag.Has(other))
                     {
                         continue;
                     }
 
+                    PlayerDamageOnCollision playerDamage = _playerAspect.PlayerDamageOnCollision.Get(e);
+
                     World.NewEntityWithComponents((ref DealDamageRequest damageRequest) =>
                     {
-                        damageRequest.Damage = 1;
+                        damageRequest.Damage = playerDamage.Damage;
                         damageRequest.Source = other;
                         damageRequest.Target = e;
-                        damageRequest.InvincibilityDuration = 0.5f; // TODO: добавить компонент игроку
+                        damageRequest.InvincibilityDuration = playerDamage.InvincibilityDuration;
                     });
                 }
             }

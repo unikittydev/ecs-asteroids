@@ -35,9 +35,13 @@ namespace Asteroids.Player.Unity
         [SerializeField] private WeaponData _bulletWeapon;
         [SerializeField] private WeaponData _laserWeapon;
 
+        [Header("Damage")]
+        [SerializeField] private int _damageOnCollision = 1;
+        [SerializeField] private float _invincibilityTimeOnCollision = 0.5f;
+
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref PlayerTag _, ref Teleportable teleportable, ref PlayerScore score, ref PlayerMovementSpeed speed, ref PlayerWeapons weapons) =>
+            world.AddComponents(e, (ref PlayerTag _, ref Teleportable teleportable, ref PlayerScore score, ref PlayerMovementSpeed speed, ref PlayerWeapons weapons, ref PlayerDamageOnCollision damageOnCollision) =>
             {
                 teleportable.PortalId = 1;
 
@@ -50,6 +54,9 @@ namespace Asteroids.Player.Unity
 
                 weapons.BulletWeapon = CreateWeapon(world, _bulletWeapon);
                 weapons.LaserWeapon = CreateWeapon(world, _laserWeapon);
+
+                damageOnCollision.Damage = _damageOnCollision;
+                damageOnCollision.InvincibilityDuration = _invincibilityTimeOnCollision;
             });
         }
 

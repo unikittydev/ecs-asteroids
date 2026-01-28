@@ -14,5 +14,6 @@ namespace Asteroids.Player
         [CreatePool] public ProtoPool<IsFiringBulletsTag> IsFiringMain;
         [CreatePool] public ProtoPool<IsFiringLaserTag> IsFiringAbility;
         [CreatePool] public ProtoPool<PlayerScore> PlayerScore;
+        [CreatePool] public ProtoPool<PlayerDamageOnCollision> PlayerDamageOnCollision;
     }
 }
