@@ -11,6 +11,7 @@ namespace Asteroids.Player
         [GetAspect] private PlayerAspect _playerAspect;
         [GetAspect] private TransformAspect _transformAspect;
         [GetAspect] private PrefabAspect _prefabAspect;
+        [GetAspect] private EntityAspect _entityAspect;
         [GetAspect] private WeaponAspect _weaponAspect;
 
         private IProtoIt _it = ProtoIterator
@@ -53,6 +54,7 @@ namespace Asteroids.Player
             ProtoEntity eRequest = World.NewEntity();
             _prefabAspect.AddInstantiatePrefabRequest(eRequest, prefab);
             _prefabAspect.AddSetTransformRequest(eRequest, spawnPosition, playerRotation.Radians);
+            _entityAspect.AddSetOwnerRequest(eRequest, player);
         }
     }
 }

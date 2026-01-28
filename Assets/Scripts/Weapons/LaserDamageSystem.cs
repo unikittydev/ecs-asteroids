@@ -24,8 +24,14 @@ namespace Asteroids.Weapons
 
                 if (_collisionAspect.HasBeginCollisionEvent(e, out ProtoEntity other))
                 {
+                    ProtoEntity source = e;
+                    if (_entityAspect.Owner.Has(e))
+                    {
+                        source = _entityAspect.Owner.Get(e).Value;
+                    }
+
                     ProtoEntity eRequest = World.NewEntity();
-                    _healthAspect.AddDealDamageRequest(eRequest, e, other, laser.Damage);
+                    _healthAspect.AddDealDamageRequest(eRequest, source, other, laser.Damage);
                 }
             }
         }

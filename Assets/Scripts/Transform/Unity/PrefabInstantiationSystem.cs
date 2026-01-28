@@ -15,6 +15,7 @@ namespace Asteroids.Prefabs.Unity
         [GetAspect] private PhysicsAspect _physicsAspect;
         [GetAspect] private PrefabReferenceAspect _prefabReferenceAspect;
         [GetAspect] private TransformWithReferenceAspect _transformAspect;
+        [GetAspect] private EntityAspect _entityAspect;
 
         private IProtoIt _it = ProtoIterator
             .Include<InstantiatePrefabRequest>()
@@ -50,6 +51,13 @@ namespace Asteroids.Prefabs.Unity
 
                     velocity.Value = initialVelocity;
                     torque.RadiansPerSecond = initialTorque;
+                }
+
+                if (_entityAspect.HasSetOwnerRequest(eRequest))
+                {
+                    ProtoEntity ownerE = _entityAspect.GetOwnerFromRequest(eRequest);
+                    ref Owner owner = ref _entityAspect.Owner.Add(instance);
+                    owner.Value = ownerE;
                 }
 
                 World.DelEntity(eRequest);

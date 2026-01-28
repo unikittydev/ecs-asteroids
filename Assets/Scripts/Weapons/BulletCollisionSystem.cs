@@ -10,6 +10,7 @@ namespace Asteroids.Weapons
         [GetAspect] private EntityAspect _entityAspect;
         [GetAspect] private CollisionAspect _collisionAspect;
         [GetAspect] private WeaponAspect _weaponAspect;
+        [GetAspect] private HealthAspect _healthAspect;
 
         private IProtoIt _it = ProtoIterator.Include<Bullet>().Create();
 
@@ -27,13 +28,14 @@ namespace Asteroids.Weapons
                     };
                     _entityAspect.DestroyRequests.Add(e) = request;
 
-                    World.NewEntityWithComponents((ProtoEntity e, ref DealDamageRequest req) =>
+                    ProtoEntity source = e;
+                    if (_entityAspect.Owner.Has(e))
                     {
-                        // TODO: Source - игрок, а не пуля
-                        req.Source = e;
-                        req.Target = other;
-                        req.Damage = bullet.Damage;
-                    });
+                        source = _entityAspect.Owner.Get(e).Value;
+                    }
+
+                    ProtoEntity eRequest = World.NewEntity();
+                    _healthAspect.AddDealDamageRequest(eRequest, source, other, bullet.Damage);
                 }
             }
         }
