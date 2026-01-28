@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Система уничтожения сущностей.
+    /// </summary>
     public class EntityDestructionSystem : SystemBase
     {
         [GetAspect] private EntityAspect _entityAspect;

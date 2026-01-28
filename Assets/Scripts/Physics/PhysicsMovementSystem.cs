@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Physics
 {
+    /// <summary>
+    /// Система движения объектов по физике.
+    /// </summary>
     public class PhysicsMovementSystem : SystemBase
     {
         [GetAspect] private TransformAspect _transformAspect;

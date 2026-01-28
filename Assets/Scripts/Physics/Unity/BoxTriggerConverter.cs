@@ -5,6 +5,9 @@ using ProtoWorldExtensions = Asteroids.Utils.ProtoWorldExtensions;
 
 namespace Asteroids.Physics.Unity
 {
+    /// <summary>
+    /// Конвертер бокс. триггера.
+    /// </summary>
     public class BoxTriggerConverter : Converter
     {
         [SerializeField] private Vector2 _offset;
@@ -22,7 +25,7 @@ namespace Asteroids.Physics.Unity
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.green;
-            
+
             Matrix4x4 oldMatrix = Gizmos.matrix;
 
             Vector3 position = transform.position;

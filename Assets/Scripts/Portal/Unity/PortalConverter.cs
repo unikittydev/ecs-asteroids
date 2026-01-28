@@ -7,6 +7,9 @@ using Vector2 = Asteroids.Utils.Vector2;
 
 namespace Asteroids.Portal.Unity
 {
+    /// <summary>
+    /// Конвертер портала.
+    /// </summary>
     public class PortalConverter : Converter
     {
         [SerializeField] private Camera _camera;
@@ -17,7 +20,7 @@ namespace Asteroids.Portal.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref PortalBoundsAABB bounds, ref PortalId portalId) =>
+            world.AddComponents(e, (ref PortalAABB bounds, ref PortalId portalId) =>
             {
                 bounds.Center = TransformUtils.Vector3ToPosition(transform.position);
 

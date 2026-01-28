@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Конвертер вью позиции игрока.
+    /// </summary>
     public class PlayerPositionHUDConverter : Converter
     {
         [SerializeField] private FormattableTextView _text;

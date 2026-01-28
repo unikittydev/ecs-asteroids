@@ -5,6 +5,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Weapons
 {
+    /// <summary>
+    /// Система урона лазера.
+    /// </summary>
     public class LaserDamageSystem : SystemBase
     {
         [GetAspect] private WeaponAspect _weaponAspect;

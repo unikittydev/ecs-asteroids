@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Objects.Unity
 {
+    /// <summary>
+    /// Конвертер объектов со здоровьем.
+    /// </summary>
     public class HealthConverter : Converter
     {
         [Header("Health")]

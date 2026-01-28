@@ -11,6 +11,9 @@ using Asteroids.Weapons;
 
 namespace Asteroids.Boot
 {
+    /// <summary>
+    /// Корневой аспект мира.
+    /// </summary>
     public class RootAspect : AspectBase
     {
         [CreateAspect] private EntityAspect _entityAspect;
@@ -28,6 +31,6 @@ namespace Asteroids.Boot
         [CreateAspect] private PlayerHUDAspect _playerHUDAspect;
         [CreateAspect] private AlienAspect _alienAspect;
         [CreateAspect] private SpawnerAspect _spawnerAspect;
-        [CreateAspect] private ObjectsAspect _objectsAspect;
+        [CreateAspect] private ObstacleAspect m_obstacleAspect;
     }
 }

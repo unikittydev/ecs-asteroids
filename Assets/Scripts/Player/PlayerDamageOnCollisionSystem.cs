@@ -5,11 +5,14 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player
 {
+    /// <summary>
+    /// Система получения урона игроком при столкновениях.
+    /// </summary>
     public class PlayerDamageOnCollisionSystem : SystemBase
     {
         [GetAspect] private CollisionAspect _collisionAspect;
         [GetAspect] private PhysicsAspect _physicsAspect;
-        [GetAspect] private ObjectsAspect _objectAspect;
+        [GetAspect] private ObstacleAspect m_obstacleAspect;
         [GetAspect] private HealthAspect _healthAspect;
 
         private IProtoIt _it = ProtoIterator
@@ -22,7 +25,7 @@ namespace Asteroids.Player
             {
                 if (_collisionAspect.HasBeginCollisionEvent(e, out ProtoEntity other))
                 {
-                    if (!_objectAspect.ObstacleTag.Has(other))
+                    if (!m_obstacleAspect.ObstacleTag.Has(other))
                     {
                         continue;
                     }

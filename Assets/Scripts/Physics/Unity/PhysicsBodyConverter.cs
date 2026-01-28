@@ -6,6 +6,9 @@ using Vector2 = UnityEngine.Vector2;
 
 namespace Asteroids.Physics.Unity
 {
+    /// <summary>
+    /// Конвертер физического тела.
+    /// </summary>
     public class PhysicsBodyConverter : Converter
     {
         [SerializeField] private Vector2 _initialVelocity;

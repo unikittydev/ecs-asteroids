@@ -5,6 +5,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Weapons
 {
+    /// <summary>
+    /// Система столкновения с пулями.
+    /// </summary>
     public class BulletCollisionSystem : SystemBase
     {
         [GetAspect] private EntityAspect _entityAspect;

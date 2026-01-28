@@ -5,6 +5,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Weapons
 {
+    /// <summary>
+    /// Система движения пуль. Задаёт им скорость только один раз, дальше они летят по инерции.
+    /// </summary>
     public class BulletMoveSystem : SystemBase
     {
         [GetAspect] private TransformAspect _transformAspect;

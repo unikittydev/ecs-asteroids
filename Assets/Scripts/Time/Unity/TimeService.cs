@@ -1,6 +1,9 @@
 ﻿
 namespace Asteroids.Time.Unity
 {
+    /// <summary>
+    /// <inheritdoc cref="ITimeService"/>
+    /// </summary>
     public class TimeService : ITimeService
     {
         public float DeltaTime => UnityEngine.Time.deltaTime;

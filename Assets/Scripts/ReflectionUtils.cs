@@ -4,9 +4,9 @@ using System.Reflection;
 
 namespace Asteroids
 {
-    public static class ReflectionUtils
+    internal static class ReflectionUtils
     {
-        public static FieldInfo[] GetFields<TField>(object @object)
+        internal static FieldInfo[] GetFields<TField>(object @object)
         {
             return @object.GetType()
                 .GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
@@ -14,7 +14,7 @@ namespace Asteroids
                 .ToArray();
         }
 
-        public static FieldInfo[] GetFieldsWithAttribute<TField, TAttribute>(object @object)
+        internal static FieldInfo[] GetFieldsWithAttribute<TField, TAttribute>(object @object)
             where TAttribute : Attribute
         {
             return @object.GetType()

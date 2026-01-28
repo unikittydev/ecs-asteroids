@@ -2,7 +2,10 @@
 
 namespace Asteroids.Physics
 {
-    public struct HandleCollisionEventsRequest
+    /// <summary>
+    /// Запрос от системы столкновений на обработку событий.
+    /// </summary>
+    internal struct HandleCollisionEventsRequest
     {
         public ProtoEntity First;
         public ProtoEntity Second;

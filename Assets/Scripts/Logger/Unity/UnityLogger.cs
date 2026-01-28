@@ -3,6 +3,9 @@ using Debug = UnityEngine.Debug;
 
 namespace Asteroids.Logger.Unity
 {
+    /// <summary>
+    /// <inheritdoc cref="ILoggerService"/>
+    /// </summary>
     public class UnityLogger : ILoggerService
     {
         [HideInCallstack]
@@ -18,13 +21,13 @@ namespace Asteroids.Logger.Unity
         }
 
         [HideInCallstack]
-        public void Warn(object value)
+        public void Warning(object value)
         {
             Debug.LogWarning(value);
         }
 
         [HideInCallstack]
-        public void Warn(object value, object context)
+        public void Warning(object value, object context)
         {
             Debug.LogWarning(value, context as Object);
         }

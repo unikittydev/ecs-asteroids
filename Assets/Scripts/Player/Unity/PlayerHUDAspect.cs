@@ -2,6 +2,9 @@
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Аспект Heads-Up Display игрока.
+    /// </summary>
     public class PlayerHUDAspect : AspectBase
     {
         [CreatePool] public ProtoPool<HealthViewTag> HealthViewTag;

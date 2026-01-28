@@ -3,6 +3,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Utils
 {
+    /// <summary>
+    /// Утилитарный класс для вызова билдера для упрощённого создания итераторов.
+    /// </summary>
     public static class ProtoIterator
     {
         public static IteratorBuilder Include<T1>()

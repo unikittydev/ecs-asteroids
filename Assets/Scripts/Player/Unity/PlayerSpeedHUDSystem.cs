@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Система отображения скорости игрока.
+    /// </summary>
     public class PlayerSpeedHUDSystem : SystemBase
     {
         [GetAspect]

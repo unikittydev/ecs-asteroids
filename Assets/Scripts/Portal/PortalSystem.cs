@@ -10,7 +10,7 @@ namespace Asteroids.Portal
         [GetAspect] private TransformAspect _transformAspect;
 
         private IProtoIt _portalIt = ProtoIterator
-            .Include<PortalId, PortalBoundsAABB>()
+            .Include<PortalId, PortalAABB>()
             .Create();
         private IProtoIt _transformsIt = ProtoIterator
             .Include<Position, Teleportable>()
@@ -21,7 +21,7 @@ namespace Asteroids.Portal
             foreach (ProtoEntity ePortal in _portalIt)
             {
                 PortalId portalId = _portalAspect.PortalIds.Get(ePortal);
-                PortalBoundsAABB bounds = _portalAspect.PortalBounds.Get(ePortal);
+                PortalAABB bounds = _portalAspect.PortalBounds.Get(ePortal);
 
                 float sizeX = bounds.Extents.X * 2f;
                 float sizeY = bounds.Extents.Y * 2f;

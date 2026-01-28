@@ -6,6 +6,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player
 {
+    /// <summary>
+    /// Система передвижения игрока.
+    /// </summary>
     public class PlayerMovementSystem : SystemBase
     {
         [GetAspect] private PlayerAspect _playerAspect;

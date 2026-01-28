@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Конвертер вью здоровья игрока.
+    /// </summary>
     public class PlayerHealthHUDConverter : Converter
     {
         [SerializeField] private Slider _health;

@@ -6,6 +6,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player
 {
+    /// <summary>
+    /// Система стрельбы пулями.
+    /// </summary>
     public class PlayerBulletFiringSystem : SystemBase
     {
         [GetAspect] private PlayerAspect _playerAspect;

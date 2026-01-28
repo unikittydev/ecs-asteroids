@@ -5,6 +5,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Objects
 {
+    /// <summary>
+    /// Система случайного спавна объектов.
+    /// </summary>
     public class RandomSpawnerSystem : SystemBase
     {
         [GetAspect] private SpawnerAspect _spawnerAspect;

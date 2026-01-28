@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Objects
 {
+    /// <summary>
+    /// Система нанесения урона.
+    /// </summary>
     public class DamageSystem : SystemBase
     {
         [GetAspect] private HealthAspect _healthAspect;
@@ -18,7 +21,7 @@ namespace Asteroids.Objects
             {
                 (ProtoEntity source, ProtoEntity target, int damage, float? invincibilityDuration) = _healthAspect.GetDealDamageRequestData(eRequest);
 
-                if (_healthAspect.Health.Has(target) && !_healthAspect.IsDeadTags.Has(target))
+                if (_healthAspect.Health.Has(target) && !_healthAspect.IsDeadTag.Has(target))
                 {
                     if (_healthAspect.Invincible.Has(target))
                     {
@@ -34,7 +37,7 @@ namespace Asteroids.Objects
 
                     if (targetHp.Value == 0)
                     {
-                        _healthAspect.IsDeadTags.TryAdd(target);
+                        _healthAspect.IsDeadTag.TryAdd(target);
                     }
                     else if (invincibilityDuration.HasValue)
                     {

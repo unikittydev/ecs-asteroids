@@ -2,6 +2,9 @@
 
 namespace Asteroids.Utils
 {
+    /// <summary>
+    /// <inheritdoc cref="IRandomService"/>
+    /// </summary>
     public class RandomService : IRandomService
     {
         private Random _rnd = new();

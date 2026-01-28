@@ -3,6 +3,12 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Система позиционирования сущностей.
+    /// Поддерживает только 0 или 1 родителя (вложенность родителей запрещена).
+    /// Позиция и вращения интерпретирует относительно родителя, если он есть, иначе относительно начала координат.
+    /// Здесь же включается или выключается объект на сцене при наличии нужного тэга.
+    /// </summary>
     public class TransformSystem : SystemBase
     {
         [GetAspect] private TransformWithReferenceAspect _transformAspect;

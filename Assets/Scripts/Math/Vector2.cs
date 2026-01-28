@@ -3,6 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace Asteroids.Utils
 {
+    /// <summary>
+    /// 2D-вектор.
+    /// </summary>
     public struct Vector2 : IEquatable<Vector2>
     {
         public static readonly Vector2 Forward = new(1f, 0f);

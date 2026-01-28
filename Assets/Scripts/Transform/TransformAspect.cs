@@ -2,7 +2,9 @@
 
 namespace Asteroids.Transform
 {
-
+    /// <summary>
+    /// Аспект Transform'ов.
+    /// </summary>
     public class TransformAspect : AspectBase
     {
         [CreatePool] public ProtoPool<Position> Positions;

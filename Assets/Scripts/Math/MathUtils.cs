@@ -3,6 +3,9 @@ using System.Runtime.CompilerServices;
 
 namespace Asteroids.Utils
 {
+    /// <summary>
+    /// Утилиты для расчётов, которых нет в <see cref="MathF"/>.
+    /// </summary>
     public static class MathUtils
     {
         public const float PI = 3.1415927f;

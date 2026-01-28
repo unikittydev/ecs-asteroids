@@ -8,6 +8,9 @@ using UnityEngine;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Конвертер игрока.
+    /// </summary>
     public class PlayerConverter : Converter
     {
         [Serializable]

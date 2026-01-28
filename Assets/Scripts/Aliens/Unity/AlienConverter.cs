@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace Asteroids.Aliens.Unity
 {
+    /// <summary>
+    /// Конвертер летающих тарелок.
+    /// </summary>
     public class AlienConverter : Converter
     {
         [SerializeField] private float _velocity;

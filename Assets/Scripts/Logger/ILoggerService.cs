@@ -3,6 +3,9 @@ using System.Diagnostics;
 
 namespace Asteroids
 {
+    /// <summary>
+    /// Сервис-логгер для систем, которые не знают о UnityEngine.
+    /// </summary>
     public interface ILoggerService
     {
         [DebuggerStepThrough]
@@ -10,9 +13,9 @@ namespace Asteroids
         [DebuggerStepThrough]
         void Log(object value, object context);
         [DebuggerStepThrough]
-        void Warn(object value);
+        void Warning(object value);
         [DebuggerStepThrough]
-        void Warn(object value, object context);
+        void Warning(object value, object context);
         [DebuggerStepThrough]
         void Error(object value);
         [DebuggerStepThrough]

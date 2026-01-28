@@ -5,6 +5,9 @@ namespace Asteroids.Utils
 {
     public static class VectorUtils
     {
+        /// <summary>
+        /// Расстояние между векторами.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Distance(Vector2 left, Vector2 right)
         {
@@ -13,6 +16,9 @@ namespace Asteroids.Utils
             return Magnitude(dx, dy);
         }
 
+        /// <summary>
+        /// Квадрат расстояния между векторами.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float SqrDistance(Vector2 left, Vector2 right)
         {
@@ -21,30 +27,45 @@ namespace Asteroids.Utils
             return SqrMagnitude(dx, dy);
         }
 
+        /// <summary>
+        /// Длина вектора из компонентов x и y.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Magnitude(float x, float y)
         {
             return MathF.Sqrt(SqrMagnitude(x, y));
         }
 
+        /// <summary>
+        /// Длина вектора.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Magnitude(Vector2 vector)
         {
             return MathF.Sqrt(SqrMagnitude(vector));
         }
 
+        /// <summary>
+        /// Квадрат длины вектора из компонентов x и y.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float SqrMagnitude(float x, float y)
         {
             return x * x + y * y;
         }
 
+        /// <summary>
+        /// Квадрат длины вектора.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float SqrMagnitude(Vector2 vector)
         {
             return SqrMagnitude(vector.X, vector.Y);
         }
 
+        /// <summary>
+        /// Ограничивает длину вектора макс. длиной maxLength.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 Clamp(Vector2 vector, float maxLength)
         {
@@ -58,6 +79,9 @@ namespace Asteroids.Utils
             return new Vector2(xClamped * maxLength, yClamped * maxLength);
         }
 
+        /// <summary>
+        /// Возвращает повёрнутый на угол вектор относительно оси OX против часовой стрелки.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 VectorFromAngle(float angle)
         {
@@ -67,18 +91,27 @@ namespace Asteroids.Utils
             return new Vector2(cos, sin);
         }
 
+        /// <summary>
+        /// Возвращает направление "вперёд" при вращении равном angle.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 ForwardVector(float angle)
         {
             return VectorFromAngle(angle);
         }
 
+        /// <summary>
+        /// Нормализует вектор.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 Normalize(in Vector2 vector)
         {
             return vector / Magnitude(vector);
         }
 
+        /// <summary>
+        /// Нормализует вектор. Передача нулевого вектора вернёт его же.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 NormalizeSafe(in Vector2 vector)
         {
@@ -86,18 +119,27 @@ namespace Asteroids.Utils
             return sqrMagnitude == 0f ? Vector2.Zero : vector / MathF.Sqrt(sqrMagnitude);
         }
 
+        /// <summary>
+        /// Скалярное произведение векторов.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Dot(Vector2 left, Vector2 right)
         {
             return left.X * right.X + left.Y * right.Y;
         }
 
+        /// <summary>
+        /// Аналог векторного произведения векторов для 2D-пространства.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Cross(Vector2 left, Vector2 right)
         {
             return left.X * right.Y - left.Y * right.X;
         }
 
+        /// <summary>
+        /// Поворачивает вектор на угол angle.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 Rotate(Vector2 vector, float angle)
         {
@@ -110,6 +152,9 @@ namespace Asteroids.Utils
             );
         }
 
+        /// <summary>
+        /// Преобразует локальные координаты и вращение относительно позиции и вращения родителя в мировые.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void LocalToWorld(
             in Vector2 parentPosition, in float parentRotation,
@@ -120,6 +165,9 @@ namespace Asteroids.Utils
             rotation = parentRotation + localRotation;
         }
 
+        /// <summary>
+        /// Преобразует мировые координаты и вращение в локальные относительно позиции и вращения родителя.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static void WorldToLocal(
             in Vector2 parentPosition, in float parentRotation,
@@ -131,6 +179,9 @@ namespace Asteroids.Utils
             localRotation = rotation - parentRotation;
         }
 
+        /// <summary>
+        /// Преобразует локальные координаты относительно позиции и вращения родителя в мировые.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 LocalToWorldPosition(
             in Vector2 parentPosition, in float parentRotation,
@@ -139,6 +190,9 @@ namespace Asteroids.Utils
             return parentPosition + Rotate(localPosition, parentRotation);
         }
 
+        /// <summary>
+        /// Преобразует мировые координаты в локальные относительно позиции и вращения родителя.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 WorldToLocalPosition(
             in Vector2 parentPosition, in float parentRotation,
@@ -148,6 +202,9 @@ namespace Asteroids.Utils
             return Rotate(delta, -parentRotation);
         }
 
+        /// <summary>
+        /// Преобразует локальное вращение относительно вращения родителя в мировое.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float LocalToWorldRotation(
             in float parentRotation, in float localRotation)
@@ -155,6 +212,9 @@ namespace Asteroids.Utils
             return parentRotation + localRotation;
         }
 
+        /// <summary>
+        /// Преобразует мировое вращение в локальное относительно вращения родителя.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float WorldToLocalRotation(
             in float parentRotation, in float worldRotation)
@@ -162,6 +222,9 @@ namespace Asteroids.Utils
             return worldRotation - parentRotation;
         }
 
+        /// <summary>
+        /// Считает угол между двумя векторами.
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static float Angle(in Vector2 from, in Vector2 to)
         {
@@ -170,6 +233,9 @@ namespace Asteroids.Utils
             return MathF.Acos(dot);
         }
 
+        /// <summary>
+        /// Разворачивает вектор from к вектору to по параметру t [0, 1]
+        /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Vector2 RotateTowards(in Vector2 from, in Vector2 to, float t)
         {
@@ -189,8 +255,8 @@ namespace Asteroids.Utils
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static float DeltaAngleRad(float current, float target)
         {
-            float delta = ((target - current + MathF.PI) % (2 * MathF.PI)) - MathF.PI;
-            return delta < -MathF.PI ? delta + 2 * MathF.PI : delta;
+            float delta = (target - current + MathUtils.PI) % MathUtils.TAU - MathUtils.PI;
+            return delta < -MathUtils.PI ? delta + MathUtils.TAU : delta;
         }
     }
 }

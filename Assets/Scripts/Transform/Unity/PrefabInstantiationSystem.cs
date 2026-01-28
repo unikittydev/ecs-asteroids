@@ -9,6 +9,9 @@ using Vector2 = Asteroids.Utils.Vector2;
 
 namespace Asteroids.Prefabs.Unity
 {
+    /// <summary>
+    /// Система инстанцирования префабов.
+    /// </summary>
     public class PrefabInstantiationSystem : SystemBase
     {
         [GetAspect] private PrefabAspect _prefabAspect;

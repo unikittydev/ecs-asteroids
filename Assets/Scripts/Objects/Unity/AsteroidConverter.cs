@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace Asteroids.Objects.Unity
 {
+    /// <summary>
+    /// Конвертер астероидов.
+    /// </summary>
     public class AsteroidConverter : Converter
     {
         [SerializeField] private GameObject _childAsteroid;

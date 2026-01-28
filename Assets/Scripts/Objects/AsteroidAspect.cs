@@ -2,6 +2,9 @@
 
 namespace Asteroids.Objects
 {
+    /// <summary>
+    /// Аспект астероидов.
+    /// </summary>
     public class AsteroidAspect : AspectBase
     {
         [CreatePool] public ProtoPool<AsteroidTag> AsteroidTags;

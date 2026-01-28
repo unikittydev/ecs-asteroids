@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Objects.Unity
 {
+    /// <summary>
+    /// Конвертер спавнера случайных объектов.
+    /// </summary>
     public class RandomSpawnerConverter : Converter
     {
         [SerializeField] private GameObject _asteroidPrefab;

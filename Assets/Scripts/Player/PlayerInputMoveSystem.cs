@@ -6,6 +6,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player
 {
+    /// <summary>
+    /// Система ввода игрока. Перехватывает события ввода и меняет компонент ввода.
+    /// </summary>
     public class PlayerInputMoveSystem : SystemBase
     {
         private const float EPSILON = 0.001f;

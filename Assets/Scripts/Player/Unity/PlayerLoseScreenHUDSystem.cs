@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Система отображения экрана поражения игрока.
+    /// </summary>
     public class PlayerLoseScreenHUDSystem : SystemBase
     {
         [GetAspect] private EntityAspect _entityAspect;

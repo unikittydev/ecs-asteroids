@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Конвертер вью скорости игрока.
+    /// </summary>
     public class PlayerSpeedHUDConverter : Converter
     {
         [SerializeField] private FormattableTextView _text;

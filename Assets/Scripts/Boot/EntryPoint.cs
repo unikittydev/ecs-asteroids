@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using Asteroids.Aliens;
 using Asteroids.Conversion.Unity;
@@ -30,6 +29,9 @@ namespace Asteroids.Boot
     public struct EntityLateUpdate { }
     public struct EntityPostLateUpdate { }
 
+    /// <summary>
+    /// Точка входа в игру.
+    /// </summary>
     public class EntryPoint : MonoBehaviour
     {
         private ProtoWorld _world;

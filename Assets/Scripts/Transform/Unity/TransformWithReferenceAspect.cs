@@ -2,6 +2,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Аспект Transform'а со ссылками на монобехи.
+    /// </summary>
     public class TransformWithReferenceAspect : AspectBase
     {
         [CreateAspect] private TransformAspect _aspect;

@@ -2,6 +2,9 @@
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Утилиты для конвертации позиций и вращения между Unity и ECS.
+    /// </summary>
     public static class TransformUtils
     {
         private const float DEFAULT_DEPTH = 0f;

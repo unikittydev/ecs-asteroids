@@ -7,6 +7,9 @@ using UnityEngine.SceneManagement;
 
 namespace Asteroids.Conversion.Unity
 {
+    /// <summary>
+    /// Система конвертации объектов в сущности.
+    /// </summary>
     public class ConversionSystem : SystemBase
     {
         protected override void Init(IProtoSystems systems)

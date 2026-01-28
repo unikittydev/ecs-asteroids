@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Asteroids.Profiler.Unity
 {
+    /// <summary>
+    /// <inheritdoc cref="IProfilerService"/>
+    /// </summary>
     public class UnityProfiler : IProfilerService
     {
         [DebuggerStepThrough, HideInCallstack]

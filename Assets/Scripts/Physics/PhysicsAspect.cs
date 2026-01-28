@@ -3,6 +3,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Physics
 {
+    /// <summary>
+    /// Аспект физических компонентов.
+    /// </summary>
     public class PhysicsAspect : AspectBase
     {
         [CreatePool] public ProtoPool<PhysicsBody> Bodies;
@@ -12,6 +15,9 @@ namespace Asteroids.Physics
         [CreatePool] public ProtoPool<Torque> Torques;
         [CreatePool] private ProtoPool<SetVelocitiesRequest> SetVelocitiesRequests;
 
+        /// <summary>
+        /// Добавить запрос на установку скоростей при создании префаба.
+        /// </summary>
         public void AddSetVelocitiesRequest(ProtoEntity eRequest, Vector2 velocity, float torque)
         {
             World.AddComponents(eRequest, (ref SetVelocitiesRequest request) =>
@@ -21,11 +27,17 @@ namespace Asteroids.Physics
             });
         }
 
+        /// <summary>
+        /// Есть ли запрос на установку скоростей?
+        /// </summary>
         public bool HasSetVelocitiesRequest(ProtoEntity eRequest)
         {
             return SetVelocitiesRequests.Has(eRequest);
         }
 
+        /// <summary>
+        /// Получить данные о запросе на установку скоростей.
+        /// </summary>
         public (Vector2 initialVelocity, float initialTorque) GetVelocitiesRequestData(ProtoEntity eRequest)
         {
             SetVelocitiesRequest request = SetVelocitiesRequests.Get(eRequest);

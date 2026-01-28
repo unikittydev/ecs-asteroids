@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Компонент для отображения информации о сущности.
+    /// </summary>
     public class ProtoEntityDebugInfo : MonoBehaviour
     {
         [field: SerializeField]

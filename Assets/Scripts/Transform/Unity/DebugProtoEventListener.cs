@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Слушатель событий мира, нужен для отладки.
+    /// </summary>
     public class DebugProtoEventListener : IProtoEventListener
     {
         private readonly ProtoWorld _world;

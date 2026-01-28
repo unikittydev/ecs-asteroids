@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Система отображения позиции игрока.
+    /// </summary>
     public class PlayerPositionHUDSystem : SystemBase
     {
         [GetAspect]

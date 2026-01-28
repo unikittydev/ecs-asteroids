@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Конвертер экрана поражения.
+    /// </summary>
     public class PlayerLoseScreenHUDConverter : Converter
     {
         [SerializeField] private FormattableTextView _scoreText;

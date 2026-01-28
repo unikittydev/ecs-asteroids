@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Physics.Unity
 {
+    /// <summary>
+    /// Конвертер коллайдера-окружности.
+    /// </summary>
     public class CircleColliderConverter : Converter
     {
         [SerializeField, Min(0f)] private float _initialRadius;

@@ -6,6 +6,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Aliens
 {
+    /// <summary>
+    /// Система избегания препятствий для летающих тарелок.
+    /// </summary>
     public class AlienAvoidanceSystem : SystemBase
     {
         [GetAspect] private AlienAspect _alienAspect;
@@ -28,8 +31,8 @@ namespace Asteroids.Aliens
             foreach (ProtoEntity e in _it)
             {
                 Position position = _transformAspect.Positions.Get(e);
-                AlienBrain brain = _alienAspect.AlienBrains.Get(e);
-                ref AlienMovement movement = ref _alienAspect.AlienMovements.Get(e);
+                AlienBrain brain = _alienAspect.AlienBrain.Get(e);
+                ref AlienMovement movement = ref _alienAspect.AlienMovement.Get(e);
 
                 Vector2 alienPosition = position.Value;
 

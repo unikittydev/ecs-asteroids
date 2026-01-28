@@ -3,6 +3,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids
 {
+    /// <summary>
+    /// Аспект сущностей.
+    /// </summary>
     public class EntityAspect : AspectBase
     {
         [CreatePool] public ProtoPool<DestroyEntityRequest> DestroyRequests;

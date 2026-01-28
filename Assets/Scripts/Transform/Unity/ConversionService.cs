@@ -8,6 +8,11 @@ using Object = UnityEngine.Object;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Сервис конвертации GameObject в сущность.
+    /// Может конвертировать только объекты на сцене.
+    /// GameObject при конвертации остаётся, но его конвертеры уничтожаются.
+    /// </summary>
     public class ConversionService
     {
         private readonly Dictionary<GameObject, ProtoEntity> _convertedObjects = new();
@@ -53,6 +58,9 @@ namespace Asteroids.Transform.Unity
             return e;
         }
 
+        /// <summary>
+        /// Получает или создаёт новый префаб. Можно передать как объект со сцены, так и внешний.
+        /// </summary>
         private ProtoEntity GetOrCreatePrefab(ProtoWorld world, GameObject go)
         {
             if (_prefabs.TryGetValue(go, out ProtoEntity e))

@@ -5,6 +5,9 @@ using Asteroids.Utils;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Конвертер Transform'а.
+    /// </summary>
     public class TransformConverter : Converter
     {
         protected override void Convert(ProtoWorld world, ProtoEntity e)

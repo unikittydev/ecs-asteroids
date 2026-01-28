@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Конвертер вью лазера.
+    /// </summary>
     public class PlayerLaserHUDConverter : Converter
     {
         [SerializeField] private Slider _slider;

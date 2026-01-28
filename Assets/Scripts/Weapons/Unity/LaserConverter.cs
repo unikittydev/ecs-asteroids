@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Weapons.Unity
 {
+    /// <summary>
+    /// Конвертер лазера.
+    /// </summary>
     public class LaserConverter : Converter
     {
         [SerializeField] private int _damage;
@@ -12,7 +15,7 @@ namespace Asteroids.Weapons.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref Laser laser, ref InitializeLaserRequest _) =>
+            world.AddComponents(e, (ref Laser laser) =>
             {
                 laser.Damage = _damage;
                 laser.Lifetime = _lifetime;

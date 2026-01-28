@@ -6,6 +6,10 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Physics
 {
+    /// <summary>
+    /// Система столкновений между объектами и пересечения объектов с триггерами.
+    /// Она обрабатывает столкновения вида "CircleCollider - CircleCollider" и пересечения вида "CircleCollider - BoxTrigger".
+    /// </summary>
     public class PhysicsCollisionSystem : SystemBase
     {
         // Для объектов, находящихся друг в друге, чтобы избежать деления на 0.

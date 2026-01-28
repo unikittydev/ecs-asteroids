@@ -2,7 +2,10 @@
 
 namespace Asteroids.Objects
 {
-    public class ObjectsAspect : AspectBase
+    /// <summary>
+    /// Аспект для препятствий
+    /// </summary>
+    public class ObstacleAspect : AspectBase
     {
         [CreatePool] public ProtoPool<ObstacleTag> ObstacleTag;
     }

@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Aliens
 {
+    /// <summary>
+    /// Система передвижения летающих тарелок.
+    /// </summary>
     public class AlienMovementSystem : SystemBase
     {
         [GetAspect] private AlienAspect _alienAspect;
@@ -17,7 +20,7 @@ namespace Asteroids.Aliens
         {
             foreach (ProtoEntity e in _it)
             {
-                AlienMovement movement = _alienAspect.AlienMovements.Get(e);
+                AlienMovement movement = _alienAspect.AlienMovement.Get(e);
                 ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
 
                 float currVelocityMagnitude = VectorUtils.Magnitude(velocity.Value);
@@ -26,7 +29,7 @@ namespace Asteroids.Aliens
                 Vector2 currVelocityDir =  VectorUtils.NormalizeSafe(velocity.Value);
                 Vector2 desiredVelocityDir = VectorUtils.NormalizeSafe(movement.DesiredVelocity);
 
-                float t = Time.DeltaTime * movement.EaseSpeed;
+                float t = Time.FixedDeltaTime * movement.EaseSpeed;
                 velocity.Value = VectorUtils.RotateTowards(currVelocityDir, desiredVelocityDir, t) * MathUtils.Lerp(currVelocityMagnitude, desiredVelocityMagnitude, t);
             }
         }

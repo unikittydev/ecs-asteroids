@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids
 {
+    /// <summary>
+    /// Базовая система. Автоматически инициализирует свои итераторы и аспекты.
+    /// </summary>
     public abstract class SystemBase : IProtoInitSystem, IProtoRunSystem, IProtoDestroySystem
     {
         private ProtoWorld _world;

@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Система отображения состояния лазера.
+    /// </summary>
     public class PlayerLaserHUDSystem : SystemBase
     {
         [GetAspect] private UIAspect _uiAspect;

@@ -3,6 +3,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Prefabs
 {
+    /// <summary>
+    /// Аспект префабов.
+    /// </summary>
     public class PrefabAspect : AspectBase
     {
         [CreatePool] private ProtoPool<InstantiatePrefabRequest> InstantiateRequests;

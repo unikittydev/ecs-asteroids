@@ -2,6 +2,9 @@
 
 namespace Asteroids.Objects
 {
+    /// <summary>
+    /// Аспект спавнеров.
+    /// </summary>
     public class SpawnerAspect : AspectBase
     {
         [CreatePool] public ProtoPool<SpawnerWave> SpawnerWave;

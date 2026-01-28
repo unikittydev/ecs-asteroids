@@ -2,6 +2,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Базовый аспект UI-компонентов.
+    /// </summary>
     public class UIAspect : AspectBase
     {
         [CreatePool]

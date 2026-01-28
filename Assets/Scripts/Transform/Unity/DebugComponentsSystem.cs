@@ -7,6 +7,9 @@ using Object = UnityEngine.Object;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Система отладки, отображающая компоненты всех текущих сущностей на сцене .
+    /// </summary>
     public class DebugComponentsSystem : SystemBase
     {
         [GetAspect] private TransformWithReferenceAspect _transformAspect;

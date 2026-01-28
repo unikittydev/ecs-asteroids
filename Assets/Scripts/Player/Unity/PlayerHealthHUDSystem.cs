@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player.Unity
 {
+    /// <summary>
+    /// Система отображения здоровья игрока.
+    /// </summary>
     public class PlayerHealthHUDSystem : SystemBase
     {
         [GetAspect] private UIAspect _uiAspect;

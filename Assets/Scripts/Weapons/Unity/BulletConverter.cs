@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace Asteroids.Weapons.Unity
 {
+    /// <summary>
+    /// Конвертер пули.
+    /// </summary>
     public class BulletConverter : Converter
     {
         [SerializeField] private float _initialSpeed;

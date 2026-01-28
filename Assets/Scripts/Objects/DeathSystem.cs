@@ -3,6 +3,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Objects
 {
+    /// <summary>
+    /// Система уничтожения объектов при смерти.
+    /// </summary>
     public class DeathSystem : SystemBase
     {
         [GetAspect] private EntityAspect _entityAspect;

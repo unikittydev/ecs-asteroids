@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Asteroids.Conversion.Unity
 {
+    /// <summary>
+    /// Базовый конвертер.
+    /// </summary>
     [RequireComponent(typeof(GameObjectConverter))]
     public abstract class Converter : MonoBehaviour
     {
@@ -17,6 +20,9 @@ namespace Asteroids.Conversion.Unity
 
         protected abstract void Convert(ProtoWorld world, ProtoEntity e);
 
+        /// <summary>
+        /// Возвращает сущность с ссылкой на префаб GameObject.
+        /// </summary>
         protected ProtoEntity CreatePrefab(GameObject prefab)
         {
             return _prefabFactory.Invoke(prefab);

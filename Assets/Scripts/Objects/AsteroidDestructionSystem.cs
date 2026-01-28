@@ -7,6 +7,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Objects
 {
+    /// <summary>
+    /// Система уничтожения астероидов и разбиения на части.
+    /// </summary>
     public class AsteroidDestructionSystem : SystemBase
     {
         [GetAspect] private TransformAspect _transformAspect;

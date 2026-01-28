@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Asteroids.Transform.Unity
 {
+    /// <summary>
+    /// Утилиты для монобехов.
+    /// </summary>
     public static class ComponentUtils
     {
         [NotNull]

@@ -3,6 +3,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Physics
 {
+    /// <summary>
+    /// Система событий столкновений. Автоматически меняет begin/stay/end события.
+    /// </summary>
     public class CollisionEventsSystem : SystemBase
     {
         [GetAspect] private CollisionAspect _collisionAspect;

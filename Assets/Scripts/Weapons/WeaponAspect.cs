@@ -11,6 +11,5 @@ namespace Asteroids.Weapons
         [CreatePool] public ProtoPool<Bullet> Bullets;
         [CreatePool] public ProtoPool<Laser> Lasers;
         [CreatePool] public ProtoPool<InitializeBulletRequest> InitializeBulletRequests;
-        [CreatePool] public ProtoPool<InitializeLaserRequest> InitializeLaserRequests;
     }
 }

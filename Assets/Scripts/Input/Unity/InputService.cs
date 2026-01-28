@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 namespace Asteroids.Input.Unity
 {
+    /// <summary>
+    /// <inheritdoc cref="IInputService"/>
+    /// </summary>
     public class InputService : IInputService
     {
         private InputSystem_Actions _input = new();

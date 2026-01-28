@@ -2,6 +2,9 @@
 
 namespace Asteroids
 {
+    /// <summary>
+    /// Базовый аспект. Автоматически заполняет и инициализирует пулы, аспекты, итераторы и добавляет себя в мир.
+    /// </summary>
     public abstract class AspectBase : IProtoAspect
     {
         private ProtoWorld _world;

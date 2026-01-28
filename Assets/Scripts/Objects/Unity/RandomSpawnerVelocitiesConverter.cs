@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Asteroids.Objects.Unity
 {
+    /// <summary>
+    /// Конвертер спавнера, который назначает объектам случайные скорости при создании.
+    /// </summary>
     public class RandomSpawnerVelocitiesConverter : Converter
     {
         [Header("Random Settings")]

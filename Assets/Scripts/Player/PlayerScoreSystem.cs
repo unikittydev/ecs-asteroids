@@ -4,6 +4,9 @@ using Leopotam.EcsProto;
 
 namespace Asteroids.Player
 {
+    /// <summary>
+    /// Система набора очков.
+    /// </summary>
     public class PlayerScoreSystem : SystemBase
     {
         [GetAspect] private HealthAspect _healthAspect;
@@ -20,7 +23,7 @@ namespace Asteroids.Player
                 (ProtoEntity source, ProtoEntity target, int _, float? _) = _healthAspect.GetDealDamageRequestData(damageRequestE);
 
                 bool targetIsSource = source == target;
-                bool targetIsDead = _healthAspect.IsDeadTags.Has(target);
+                bool targetIsDead = _healthAspect.IsDeadTag.Has(target);
                 bool targetIsInvincible = _healthAspect.Invincible.Has(target);
 
                 if (_playerAspect.PlayerScore.Has(source) && !targetIsSource && !targetIsDead && !targetIsInvincible)
