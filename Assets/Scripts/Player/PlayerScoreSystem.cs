@@ -22,11 +22,12 @@ namespace Asteroids.Player
             {
                 (ProtoEntity source, ProtoEntity target, int _, float? _) = _healthAspect.GetDealDamageRequestData(damageRequestE);
 
+                bool playerIsDead = _healthAspect.IsDeadTag.Has(source);
                 bool targetIsSource = source == target;
                 bool targetIsDead = _healthAspect.IsDeadTag.Has(target);
                 bool targetIsInvincible = _healthAspect.Invincible.Has(target);
 
-                if (_playerAspect.PlayerScore.Has(source) && !targetIsSource && !targetIsDead && !targetIsInvincible)
+                if (_playerAspect.PlayerScore.Has(source) && !playerIsDead && !targetIsSource && !targetIsDead && !targetIsInvincible)
                 {
                     ref PlayerScore score = ref _playerAspect.PlayerScore.Get(source);
                     score.Value++;

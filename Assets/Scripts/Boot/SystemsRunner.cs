@@ -59,6 +59,9 @@ namespace Asteroids.Boot
             _initializationSystems
                 .AddPlayerInputGroup()
                 .AddConversionGroup()
+                .AddServiceAs<IProfilerService>(_profiler)
+                .AddServiceAs<ITimeService>(_time)
+                .AddServiceAs<ILoggerService>(_logger)
                 .AddServiceAs<IInputService>(_input)
                 .AddServiceAs<ConversionService>(_conversion)
                 .Init();
