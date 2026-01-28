@@ -8,12 +8,12 @@ namespace Asteroids.Physics
     /// </summary>
     public class PhysicsAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<PhysicsBody> Bodies;
-        [CreatePool] public ProtoPool<CircleCollider> Colliders;
-        [CreatePool] public ProtoPool<BoxTrigger> Triggers;
-        [CreatePool] public ProtoPool<Velocity> Velocities;
-        [CreatePool] public ProtoPool<Torque> Torques;
-        [CreatePool] private ProtoPool<SetVelocitiesRequest> SetVelocitiesRequests;
+        [CreatePool] public ProtoPool<PhysicsBody> PhysicsBody;
+        [CreatePool] public ProtoPool<CircleCollider> CircleCollider;
+        [CreatePool] public ProtoPool<BoxTrigger> BoxTrigger;
+        [CreatePool] public ProtoPool<Velocity> Velocity;
+        [CreatePool] public ProtoPool<Torque> Torque;
+        [CreatePool] private ProtoPool<SetVelocitiesRequest> SetVelocitiesRequest;
 
         /// <summary>
         /// Добавить запрос на установку скоростей при создании префаба.
@@ -32,7 +32,7 @@ namespace Asteroids.Physics
         /// </summary>
         public bool HasSetVelocitiesRequest(ProtoEntity eRequest)
         {
-            return SetVelocitiesRequests.Has(eRequest);
+            return SetVelocitiesRequest.Has(eRequest);
         }
 
         /// <summary>
@@ -40,7 +40,7 @@ namespace Asteroids.Physics
         /// </summary>
         public (Vector2 initialVelocity, float initialTorque) GetVelocitiesRequestData(ProtoEntity eRequest)
         {
-            SetVelocitiesRequest request = SetVelocitiesRequests.Get(eRequest);
+            SetVelocitiesRequest request = SetVelocitiesRequest.Get(eRequest);
             return (request.InitialVelocity, request.InitialTorque);
         }
     }

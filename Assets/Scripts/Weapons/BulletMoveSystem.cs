@@ -22,14 +22,14 @@ namespace Asteroids.Weapons
         {
             foreach (ProtoEntity e in _it)
             {
-                Bullet bullet = _weaponAspect.Bullets.Get(e);
-                Rotation rotation = _transformAspect.Rotations.Get(e);
-                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
+                Bullet bullet = _weaponAspect.Bullet.Get(e);
+                Rotation rotation = _transformAspect.Rotation.Get(e);
+                ref Velocity velocity = ref _physicsAspect.Velocity.Get(e);
 
                 Vector2 forward = VectorUtils.ForwardVector(rotation.Radians);
                 velocity.Value = forward * bullet.InitialSpeed;
 
-                _weaponAspect.InitializeBulletRequests.Del(e);
+                _weaponAspect.InitializeBulletRequest.Del(e);
             }
         }
     }

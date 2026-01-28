@@ -20,11 +20,11 @@ namespace Asteroids.Transform.Unity
         {
             foreach (ProtoEntity e in _it)
             {
-                DestroyEntityRequest request = _entityAspect.DestroyRequests.Get(e);
+                DestroyEntityRequest request = _entityAspect.DestroyEntityRequest.Get(e);
 
-                if (_transformAspect.Transforms.Has(request.EntityToDestroy))
+                if (_transformAspect.TransformReference.Has(request.EntityToDestroy))
                 {
-                    TransformReference transformRef = _transformAspect.Transforms.Get(request.EntityToDestroy);
+                    TransformReference transformRef = _transformAspect.TransformReference.Get(request.EntityToDestroy);
                     Object.Destroy(transformRef.Transform.gameObject);
                 }
 
@@ -32,7 +32,7 @@ namespace Asteroids.Transform.Unity
 
                 if (request.EntityToDestroy != e)
                 {
-                    _entityAspect.DestroyRequests.Del(e);
+                    _entityAspect.DestroyEntityRequest.Del(e);
                 }
             }
         }

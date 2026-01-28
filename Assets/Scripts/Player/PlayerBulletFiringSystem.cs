@@ -32,13 +32,13 @@ namespace Asteroids.Player
                 PlayerWeapons playerWeapons = _playerAspect.PlayerWeapons.Get(e);
                 ProtoEntity weaponE = playerWeapons.BulletWeapon;
 
-                WeaponSpawnData bulletWeapon = _weaponAspect.WeaponSpawnDatas.Get(weaponE);
-                ref ShotReload shotReload = ref _weaponAspect.ShotReloads.Get(weaponE);
-                ref MagazineReload magazineReload = ref _weaponAspect.MagazineReloads.Get(weaponE);
+                WeaponSpawnData bulletWeapon = _weaponAspect.WeaponSpawnData.Get(weaponE);
+                ref ShotReload shotReload = ref _weaponAspect.ShotReload.Get(weaponE);
+                ref MagazineReload magazineReload = ref _weaponAspect.MagazineReload.Get(weaponE);
 
                 WeaponUtils.UpdateReload(ref shotReload, ref magazineReload, dt);
 
-                if (_playerAspect.IsFiringMain.Has(e) && WeaponUtils.CanShoot(ref shotReload, ref magazineReload))
+                if (_playerAspect.IsFiringBulletsTag.Has(e) && WeaponUtils.CanShoot(ref shotReload, ref magazineReload))
                 {
                     FireBullet(e, bulletWeapon.Prefab, bulletWeapon.SpawnDistance);
 
@@ -49,8 +49,8 @@ namespace Asteroids.Player
 
         private void FireBullet(in ProtoEntity player, in ProtoEntity prefab, float spawnDistance)
         {
-            ref Position playerPosition = ref _transformAspect.Positions.Get(player);
-            ref Rotation playerRotation = ref _transformAspect.Rotations.Get(player);
+            ref Position playerPosition = ref _transformAspect.Position.Get(player);
+            ref Rotation playerRotation = ref _transformAspect.Rotation.Get(player);
 
             Vector2 forward = VectorUtils.ForwardVector(playerRotation.Radians);
 

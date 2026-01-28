@@ -47,20 +47,20 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                if (_playerAspect.PlayersInput.Has(e))
+                if (_playerAspect.PlayerInput.Has(e))
                 {
                     if (MathF.Abs(rotate) < EPSILON && MathF.Abs(move) < EPSILON)
                     {
-                        _playerAspect.PlayersInput.Del(e);
+                        _playerAspect.PlayerInput.Del(e);
                         continue;
                     }
                 }
                 else
                 {
-                    _playerAspect.PlayersInput.Add(e);
+                    _playerAspect.PlayerInput.Add(e);
                 }
 
-                ref PlayerInput input = ref _playerAspect.PlayersInput.Get(e);
+                ref PlayerInput input = ref _playerAspect.PlayerInput.Get(e);
                 input.Rotation = -rotate;
                 input.Forward = move;
             }
@@ -70,7 +70,7 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                _playerAspect.IsFiringMain.Add(e);
+                _playerAspect.IsFiringBulletsTag.Add(e);
             }
         }
 
@@ -78,7 +78,7 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                _playerAspect.IsFiringMain.Del(e);
+                _playerAspect.IsFiringBulletsTag.Del(e);
             }
         }
 
@@ -86,7 +86,7 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                _playerAspect.IsFiringAbility.Add(e);
+                _playerAspect.IsFiringLaserTag.Add(e);
             }
         }
 
@@ -94,7 +94,7 @@ namespace Asteroids.Player
         {
             foreach (ProtoEntity e in _it)
             {
-                _playerAspect.IsFiringAbility.Del(e);
+                _playerAspect.IsFiringLaserTag.Del(e);
             }
         }
     }

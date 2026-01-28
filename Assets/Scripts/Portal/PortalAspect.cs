@@ -7,8 +7,8 @@ namespace Asteroids.Portal
     /// </summary>
     public class PortalAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<PortalId> PortalIds;
-        [CreatePool] public ProtoPool<PortalAABB> PortalBounds;
-        [CreatePool] public ProtoPool<Teleportable> Teleportables;
+        [CreatePool] public ProtoPool<PortalId> PortalId;
+        [CreatePool] public ProtoPool<PortalAABB> PortalAABB;
+        [CreatePool] public ProtoPool<Teleportable> Teleportable;
     }
 }

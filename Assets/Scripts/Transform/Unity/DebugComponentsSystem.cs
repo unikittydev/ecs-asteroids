@@ -31,11 +31,11 @@ namespace Asteroids.Transform.Unity
         {
             foreach (ProtoEntity e in _it)
             {
-                ref DebugTransformReference debugTrReference = ref _transformAspect.DebugTransforms.Get(e);
+                ref DebugTransformReference debugTrReference = ref _transformAspect.DebugTransformReference.Get(e);
 
-                if (_transformAspect.Transforms.Has(e))
+                if (_transformAspect.TransformReference.Has(e))
                 {
-                    TransformReference trReference = _transformAspect.Transforms.Get(e);
+                    TransformReference trReference = _transformAspect.TransformReference.Get(e);
 
                     if (debugTrReference.Transform != trReference.Transform)
                     {

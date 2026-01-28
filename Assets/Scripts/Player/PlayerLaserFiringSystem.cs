@@ -32,13 +32,13 @@ namespace Asteroids.Player
                 PlayerWeapons playerWeapons = _playerAspect.PlayerWeapons.Get(e);
                 ProtoEntity weaponE = playerWeapons.LaserWeapon;
 
-                WeaponSpawnData laserWeapon = _weaponAspect.WeaponSpawnDatas.Get(weaponE);
-                ref ShotReload shotReload = ref _weaponAspect.ShotReloads.Get(weaponE);
-                ref MagazineReload magazineReload = ref _weaponAspect.MagazineReloads.Get(weaponE);
+                WeaponSpawnData laserWeapon = _weaponAspect.WeaponSpawnData.Get(weaponE);
+                ref ShotReload shotReload = ref _weaponAspect.ShotReload.Get(weaponE);
+                ref MagazineReload magazineReload = ref _weaponAspect.MagazineReload.Get(weaponE);
 
                 WeaponUtils.UpdateReload(ref shotReload, ref magazineReload, dt);
 
-                if (_playerAspect.IsFiringAbility.Has(e) && WeaponUtils.CanShoot(ref shotReload, ref magazineReload))
+                if (_playerAspect.IsFiringLaserTag.Has(e) && WeaponUtils.CanShoot(ref shotReload, ref magazineReload))
                 {
                     FireLaser(e, laserWeapon.Prefab, laserWeapon.SpawnDistance);
 

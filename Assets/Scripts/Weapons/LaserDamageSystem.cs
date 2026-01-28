@@ -23,7 +23,7 @@ namespace Asteroids.Weapons
         {
             foreach (ProtoEntity e in _it)
             {
-                ref Laser laser = ref _weaponAspect.Lasers.Get(e);
+                ref Laser laser = ref _weaponAspect.Laser.Get(e);
 
                 if (_collisionAspect.HasBeginCollisionEvent(e, out ProtoEntity other))
                 {

@@ -7,8 +7,8 @@ namespace Asteroids.Transform
     /// </summary>
     public class TransformAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<Position> Positions;
-        [CreatePool] public ProtoPool<Rotation> Rotations;
-        [CreatePool] public ProtoPool<Parent> Parents;
+        [CreatePool] public ProtoPool<Position> Position;
+        [CreatePool] public ProtoPool<Rotation> Rotation;
+        [CreatePool] public ProtoPool<Parent> Parent;
     }
 }

@@ -26,8 +26,8 @@ namespace Asteroids.Objects.Asteroids
         {
             foreach (ProtoEntity e in _it)
             {
-                Position position = _transformAspect.Positions.Get(e);
-                Velocity velocity = _physicsAspect.Velocities.Get(e);
+                Position position = _transformAspect.Position.Get(e);
+                Velocity velocity = _physicsAspect.Velocity.Get(e);
 
                 if (!_asteroidAspect.AsteroidSpawnData.Has(e))
                 {

@@ -9,13 +9,13 @@ namespace Asteroids.Transform.Unity
     {
         [CreateAspect] private TransformAspect _aspect;
 
-        [CreatePool] private ProtoPool<TransformReference> _transforms;
-        [CreatePool] private ProtoPool<DebugTransformReference> _debugTransforms;
+        [CreatePool] private ProtoPool<TransformReference> m_transformReference;
+        [CreatePool] private ProtoPool<DebugTransformReference> m_debugTransformReference;
 
-        public ProtoPool<TransformReference> Transforms => _transforms;
-        public ProtoPool<DebugTransformReference> DebugTransforms => _debugTransforms;
-        public ProtoPool<Position> Positions => _aspect.Positions;
-        public ProtoPool<Rotation> Rotations => _aspect.Rotations;
-        public ProtoPool<Parent> Parents => _aspect.Parents;
+        public ProtoPool<TransformReference> TransformReference => m_transformReference;
+        public ProtoPool<DebugTransformReference> DebugTransformReference => m_debugTransformReference;
+        public ProtoPool<Position> Position => _aspect.Position;
+        public ProtoPool<Rotation> Rotation => _aspect.Rotation;
+        public ProtoPool<Parent> Parent => _aspect.Parent;
     }
 }

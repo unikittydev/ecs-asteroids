@@ -21,7 +21,7 @@ namespace Asteroids.Weapons
         {
             foreach (ProtoEntity e in _it)
             {
-                Bullet bullet = _weaponAspect.Bullets.Get(e);
+                Bullet bullet = _weaponAspect.Bullet.Get(e);
 
                 if (_collisionAspect.HasBeginCollisionEvent(e, out ProtoEntity other))
                 {
@@ -29,7 +29,7 @@ namespace Asteroids.Weapons
                     {
                         EntityToDestroy = e
                     };
-                    _entityAspect.DestroyRequests.Add(e) = request;
+                    _entityAspect.DestroyEntityRequest.Add(e) = request;
 
                     ProtoEntity source = e;
                     if (_entityAspect.Owner.Has(e))

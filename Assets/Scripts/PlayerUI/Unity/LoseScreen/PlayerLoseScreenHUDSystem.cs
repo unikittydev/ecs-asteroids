@@ -32,7 +32,7 @@ namespace Asteroids.PlayerUI.Unity
                 foreach (ProtoEntity hudE in _hudId)
                 {
                     _entityAspect.DisabledTag.TryDel(hudE);
-                    FormattableTextReference text = _uiAspect.FormattableText.Get(hudE);
+                    FormattableTextReference text = _uiAspect.FormattableTextReference.Get(hudE);
                     text.FormattableText.SetTextFormat(score.Value);
                 }
             }

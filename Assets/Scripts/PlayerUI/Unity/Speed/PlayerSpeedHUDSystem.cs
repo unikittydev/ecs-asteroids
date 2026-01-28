@@ -28,11 +28,11 @@ namespace Asteroids.PlayerUI.Unity
         {
             foreach (ProtoEntity playerE in _playerIt)
             {
-                Velocity velocity = _physicsAspect.Velocities.Get(playerE);
+                Velocity velocity = _physicsAspect.Velocity.Get(playerE);
 
                 foreach (ProtoEntity hudE in _hudIt)
                 {
-                    FormattableTextReference text = _uiAspect.FormattableText.Get(hudE);
+                    FormattableTextReference text = _uiAspect.FormattableTextReference.Get(hudE);
 
                     text.FormattableText.SetTextFormat(VectorUtils.Magnitude(velocity.Value));
                 }

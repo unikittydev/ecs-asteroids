@@ -8,8 +8,8 @@ namespace Asteroids.Prefabs
     /// </summary>
     public class PrefabAspect : AspectBase
     {
-        [CreatePool] private ProtoPool<InstantiatePrefabRequest> InstantiateRequests;
-        [CreatePool] private ProtoPool<SetTransformRequest> SetTransformRequests;
+        [CreatePool] private ProtoPool<InstantiatePrefabRequest> InstantiatePrefabRequest;
+        [CreatePool] private ProtoPool<SetTransformRequest> SetTransformRequest;
 
         public void AddInstantiatePrefabRequest(ProtoEntity eRequest, ProtoEntity prefab)
         {
@@ -21,7 +21,7 @@ namespace Asteroids.Prefabs
 
         public ProtoEntity GetPrefabFromRequest(ProtoEntity eRequest)
         {
-            return InstantiateRequests.Get(eRequest).Prefab;
+            return InstantiatePrefabRequest.Get(eRequest).Prefab;
         }
 
         public void AddSetTransformRequest(ProtoEntity eRequest, Vector2 position, float radians, ProtoEntity? parent = null)
@@ -36,12 +36,12 @@ namespace Asteroids.Prefabs
 
         public bool HasSetTransformRequest(ProtoEntity eRequest)
         {
-            return SetTransformRequests.Has(eRequest);
+            return SetTransformRequest.Has(eRequest);
         }
 
         public (Vector2 position, float radians, ProtoEntity? parent) GetTransformRequestData(ProtoEntity eRequest)
         {
-            SetTransformRequest request = SetTransformRequests.Get(eRequest);
+            SetTransformRequest request = SetTransformRequest.Get(eRequest);
             return (request.Position, request.Radians, request.Parent);
         }
     }

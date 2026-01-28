@@ -8,7 +8,7 @@ namespace Asteroids.Physics
     /// </summary>
     public class CollisionAspect : AspectBase
     {
-        [CreatePool] internal ProtoPool<HandleCollisionEventsRequest> HandleCollisionsRequest;
+        [CreatePool] internal ProtoPool<HandleCollisionEventsRequest> HandleCollisionEventsRequest;
         [CreatePool] public ProtoPool<CollisionBeginEvent> CollisionBeginEvent;
         [CreatePool] public ProtoPool<CollisionStayEvent> CollisionStayEvent;
         [CreatePool] public ProtoPool<CollisionEndEvent> CollisionEndEvent;

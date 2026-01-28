@@ -49,8 +49,8 @@ namespace Asteroids.Prefabs.Unity
                 if (_physicsAspect.HasSetVelocitiesRequest(eRequest))
                 {
                     (Vector2 initialVelocity, float initialTorque) = _physicsAspect.GetVelocitiesRequestData(eRequest);
-                    ref Velocity velocity = ref _physicsAspect.Velocities.Get(instance);
-                    ref Torque torque = ref _physicsAspect.Torques.Get(instance);
+                    ref Velocity velocity = ref _physicsAspect.Velocity.Get(instance);
+                    ref Torque torque = ref _physicsAspect.Torque.Get(instance);
 
                     velocity.Value = initialVelocity;
                     torque.RadiansPerSecond = initialTorque;
@@ -79,10 +79,10 @@ namespace Asteroids.Prefabs.Unity
             if (requestParent.HasValue)
             {
                 ProtoEntity parentE = requestParent.Value;
-                if (_transformAspect.Positions.Has(parentE) && _transformAspect.Rotations.Has(parentE))
+                if (_transformAspect.Position.Has(parentE) && _transformAspect.Rotation.Has(parentE))
                 {
-                    Vector2 parentPosition = _transformAspect.Positions.Get(parentE).Value;
-                    float parentRotation = _transformAspect.Rotations.Get(parentE).Radians;
+                    Vector2 parentPosition = _transformAspect.Position.Get(parentE).Value;
+                    float parentRotation = _transformAspect.Rotation.Get(parentE).Radians;
 
                     VectorUtils.LocalToWorld(
                         parentPosition, parentRotation,
@@ -91,9 +91,9 @@ namespace Asteroids.Prefabs.Unity
                 }
             }
 
-            if (_prefabReferenceAspect.Prefabs.Has(prefab))
+            if (_prefabReferenceAspect.PrefabReference.Has(prefab))
             {
-                UnityEngine.Transform prefabTr = _prefabReferenceAspect.Prefabs.Get(prefab).Prefab.transform;
+                UnityEngine.Transform prefabTr = _prefabReferenceAspect.PrefabReference.Get(prefab).Prefab.transform;
                 UnityEngine.Transform instanceTr = Instantiate(prefabTr,
                     TransformUtils.PositionToVector3(position),
                     TransformUtils.RotationToQuaternion(rotation));
@@ -105,10 +105,10 @@ namespace Asteroids.Prefabs.Unity
                 instance = World.CloneEntity(prefab);
 
                 // Это не внешний префаб, есть Unity Transform
-                if (_transformAspect.Transforms.Has(prefab))
+                if (_transformAspect.TransformReference.Has(prefab))
                 {
-                    ref TransformReference prefabTrReference = ref _transformAspect.Transforms.Get(prefab);
-                    ref TransformReference instanceTrReference = ref _transformAspect.Transforms.Get(instance);
+                    ref TransformReference prefabTrReference = ref _transformAspect.TransformReference.Get(prefab);
+                    ref TransformReference instanceTrReference = ref _transformAspect.TransformReference.Get(instance);
 
                     UnityEngine.Transform prefabTr = prefabTrReference.Transform;
                     UnityEngine.Transform instanceTr = Instantiate(prefabTr,
@@ -119,15 +119,15 @@ namespace Asteroids.Prefabs.Unity
                 }
             }
 
-            ref Position positionComp = ref _transformAspect.Positions.Get(instance);
-            ref Rotation rotationComp = ref _transformAspect.Rotations.Get(instance);
+            ref Position positionComp = ref _transformAspect.Position.Get(instance);
+            ref Rotation rotationComp = ref _transformAspect.Rotation.Get(instance);
 
             positionComp.Value = requestPosition;
             rotationComp.Radians = requestRadians;
 
             if (requestParent.HasValue)
             {
-                ref Parent parent = ref _transformAspect.Parents.Add(instance);
+                ref Parent parent = ref _transformAspect.Parent.Add(instance);
                 parent.Value = requestParent.Value;
             }
 
@@ -140,9 +140,9 @@ namespace Asteroids.Prefabs.Unity
             ProtoEntity instance;
 
             // Это внешний префаб, создаём новую сущность
-            if (_prefabReferenceAspect.Prefabs.Has(prefab))
+            if (_prefabReferenceAspect.PrefabReference.Has(prefab))
             {
-                UnityEngine.Transform prefabTr = _prefabReferenceAspect.Prefabs.Get(prefab).Prefab.transform;
+                UnityEngine.Transform prefabTr = _prefabReferenceAspect.PrefabReference.Get(prefab).Prefab.transform;
                 UnityEngine.Transform instanceTr = Instantiate(prefabTr);
 
                 instance = _conversion.ConvertGameObjectToEntity(World, instanceTr.gameObject.GetComponent<GameObjectConverter>());
@@ -152,10 +152,10 @@ namespace Asteroids.Prefabs.Unity
                 instance = World.CloneEntity(prefab);
 
                 // Это не внешний префаб, есть Unity Transform
-                if (_transformAspect.Transforms.Has(prefab))
+                if (_transformAspect.TransformReference.Has(prefab))
                 {
-                    ref TransformReference prefabTrReference = ref _transformAspect.Transforms.Get(prefab);
-                    ref TransformReference instanceTrReference = ref _transformAspect.Transforms.Get(instance);
+                    ref TransformReference prefabTrReference = ref _transformAspect.TransformReference.Get(prefab);
+                    ref TransformReference instanceTrReference = ref _transformAspect.TransformReference.Get(instance);
 
                     UnityEngine.Transform prefabTr = prefabTrReference.Transform;
                     UnityEngine.Transform instanceTr = Instantiate(prefabTr);

@@ -29,12 +29,12 @@ namespace Asteroids.PlayerUI.Unity
         {
             foreach (ProtoEntity playerE in _playerIt)
             {
-                Position position = _transformAspect.Positions.Get(playerE);
-                Rotation rotation = _transformAspect.Rotations.Get(playerE);
+                Position position = _transformAspect.Position.Get(playerE);
+                Rotation rotation = _transformAspect.Rotation.Get(playerE);
 
                 foreach (ProtoEntity hudE in _hudIt)
                 {
-                    FormattableTextReference text = _uiAspect.FormattableText.Get(hudE);
+                    FormattableTextReference text = _uiAspect.FormattableTextReference.Get(hudE);
 
                     text.FormattableText.SetTextFormat(position.Value.X, position.Value.Y, rotation.Radians * Mathf.Rad2Deg);
                 }

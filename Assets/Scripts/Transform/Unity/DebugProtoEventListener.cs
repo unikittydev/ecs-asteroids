@@ -25,7 +25,7 @@ namespace Asteroids.Transform.Unity
         {
             UnityEngine.Transform tr = new GameObject($"e:{entity.ToString()}").transform;
 
-            ref DebugTransformReference trReference = ref _transformAspect.DebugTransforms.Add(entity);
+            ref DebugTransformReference trReference = ref _transformAspect.DebugTransformReference.Add(entity);
             trReference.Transform = tr;
 
             if (LogEntityEvents)

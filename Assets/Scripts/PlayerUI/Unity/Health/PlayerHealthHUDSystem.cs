@@ -31,7 +31,7 @@ namespace Asteroids.PlayerUI.Unity
 
                 foreach (ProtoEntity hudE in _hudIt)
                 {
-                    ProgressBarReference progressBar = _uiAspect.ProgressBar.Get(hudE);
+                    ProgressBarReference progressBar = _uiAspect.ProgressBarReference.Get(hudE);
 
                     progressBar.ProgressBar.maxValue = maxHealth.Value;
                     progressBar.ProgressBar.value = health.Value;

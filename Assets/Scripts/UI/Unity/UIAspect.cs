@@ -7,7 +7,7 @@ namespace Asteroids.Player.Unity
     /// </summary>
     public class UIAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<FormattableTextReference> FormattableText;
-        [CreatePool] public ProtoPool<ProgressBarReference> ProgressBar;
+        [CreatePool] public ProtoPool<FormattableTextReference> FormattableTextReference;
+        [CreatePool] public ProtoPool<ProgressBarReference> ProgressBarReference;
     }
 }

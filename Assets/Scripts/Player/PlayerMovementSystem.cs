@@ -27,11 +27,11 @@ namespace Asteroids.Player
 
             foreach (ProtoEntity e in _it)
             {
-                ref PlayerInput input = ref _playerAspect.PlayersInput.Get(e);
-                ref Rotation rotation = ref _transformAspect.Rotations.Get(e);
-                ref PlayerMovementSpeed speed = ref _playerAspect.PlayersSpeed.Get(e);
-                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
-                ref Torque torque = ref _physicsAspect.Torques.Get(e);
+                ref PlayerInput input = ref _playerAspect.PlayerInput.Get(e);
+                ref Rotation rotation = ref _transformAspect.Rotation.Get(e);
+                ref PlayerMovementSpeed speed = ref _playerAspect.PlayerMovementSpeed.Get(e);
+                ref Velocity velocity = ref _physicsAspect.Velocity.Get(e);
+                ref Torque torque = ref _physicsAspect.Torque.Get(e);
 
                 // Корабль движется только вперёд.
                 float forwardMove = MathF.Max(0f, input.Forward);

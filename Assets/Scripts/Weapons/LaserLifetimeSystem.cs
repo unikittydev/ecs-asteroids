@@ -23,13 +23,13 @@ namespace Asteroids.Weapons
         {
             foreach (ProtoEntity e in _it)
             {
-                ref Laser laser = ref _weaponAspect.Lasers.Get(e);
+                ref Laser laser = ref _weaponAspect.Laser.Get(e);
 
                 laser.Counter += Time.DeltaTime;
 
                 if (laser.Counter >= laser.Lifetime)
                 {
-                    ref DestroyEntityRequest req = ref _entityAspect.DestroyRequests.Add(e);
+                    ref DestroyEntityRequest req = ref _entityAspect.DestroyEntityRequest.Add(e);
                     req.EntityToDestroy = e;
                 }
             }

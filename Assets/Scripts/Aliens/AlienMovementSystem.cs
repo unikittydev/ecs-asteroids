@@ -21,7 +21,7 @@ namespace Asteroids.Aliens
             foreach (ProtoEntity e in _it)
             {
                 AlienMovement movement = _alienAspect.AlienMovement.Get(e);
-                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
+                ref Velocity velocity = ref _physicsAspect.Velocity.Get(e);
 
                 float currVelocityMagnitude = VectorUtils.Magnitude(velocity.Value);
                 float desiredVelocityMagnitude = VectorUtils.Magnitude(movement.DesiredVelocity);

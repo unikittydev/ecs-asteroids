@@ -30,18 +30,18 @@ namespace Asteroids.PlayerUI.Unity
                 PlayerWeapons weapons = _playerAspect.PlayerWeapons.Get(playerE);
                 ProtoEntity laser = weapons.LaserWeapon;
 
-                MagazineReload magazineReload = _weaponAspect.MagazineReloads.Get(laser);
+                MagazineReload magazineReload = _weaponAspect.MagazineReload.Get(laser);
 
                 bool hasAmmo = magazineReload.Ammo > 0;
 
                 foreach (ProtoEntity hudE in _hudIt)
                 {
-                    ProgressBarReference progressBar = _uiAspect.ProgressBar.Get(hudE);
+                    ProgressBarReference progressBar = _uiAspect.ProgressBarReference.Get(hudE);
 
                     progressBar.ProgressBar.value = hasAmmo ? magazineReload.Ammo : magazineReload.Counter;
                     progressBar.ProgressBar.maxValue = hasAmmo ? magazineReload.MaxAmmo : magazineReload.ReloadTime;
 
-                    FormattableTextReference text = _uiAspect.FormattableText.Get(hudE);
+                    FormattableTextReference text = _uiAspect.FormattableTextReference.Get(hudE);
 
                     text.FormattableText.SetTextFormat(magazineReload.Ammo);
                 }

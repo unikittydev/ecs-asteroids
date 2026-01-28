@@ -20,22 +20,22 @@ namespace Asteroids.Portal
         {
             foreach (ProtoEntity ePortal in _portalIt)
             {
-                PortalId portalId = _portalAspect.PortalIds.Get(ePortal);
-                PortalAABB bounds = _portalAspect.PortalBounds.Get(ePortal);
+                PortalId portalId = _portalAspect.PortalId.Get(ePortal);
+                PortalAABB bounds = _portalAspect.PortalAABB.Get(ePortal);
 
                 float sizeX = bounds.Extents.X * 2f;
                 float sizeY = bounds.Extents.Y * 2f;
 
                 foreach (ProtoEntity eTr in _transformsIt)
                 {
-                    Teleportable teleportable = _portalAspect.Teleportables.Get(eTr);
+                    Teleportable teleportable = _portalAspect.Teleportable.Get(eTr);
 
                     if (portalId.Id != teleportable.PortalId)
                     {
                         continue;
                     }
 
-                    ref Position position = ref _transformAspect.Positions.Get(eTr);
+                    ref Position position = ref _transformAspect.Position.Get(eTr);
 
                     if (position.Value.X < bounds.Center.X - bounds.Extents.X)
                     {

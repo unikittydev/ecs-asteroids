@@ -30,7 +30,7 @@ namespace Asteroids.Aliens
         {
             foreach (ProtoEntity e in _it)
             {
-                Position position = _transformAspect.Positions.Get(e);
+                Position position = _transformAspect.Position.Get(e);
                 AlienBrain brain = _alienAspect.AlienBrain.Get(e);
                 ref AlienMovement movement = ref _alienAspect.AlienMovement.Get(e);
 
@@ -45,7 +45,7 @@ namespace Asteroids.Aliens
                 Vector2? playerPosition = null;
                 foreach (ProtoEntity playerE in _chaseIt)
                 {
-                    playerPosition = _transformAspect.Positions.Get(playerE).Value;
+                    playerPosition = _transformAspect.Position.Get(playerE).Value;
                     break;
                 }
 
@@ -79,7 +79,7 @@ namespace Asteroids.Aliens
                     continue;
                 }
 
-                Vector2 obstaclePos = _transformAspect.Positions.Get(obstacleE).Value;
+                Vector2 obstaclePos = _transformAspect.Position.Get(obstacleE).Value;
                 float sqrDist = VectorUtils.SqrMagnitude(obstaclePos - position);
 
                 if (sqrDist < minSqrDist)

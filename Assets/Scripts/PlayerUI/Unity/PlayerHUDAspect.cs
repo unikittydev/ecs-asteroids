@@ -7,10 +7,10 @@ namespace Asteroids.PlayerUI.Unity
     /// </summary>
     public class PlayerHUDAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<PlayerHealthViewTag> HealthViewTag;
-        [CreatePool] public ProtoPool<PlayerLaserViewTag> LaserViewTag;
-        [CreatePool] public ProtoPool<PlayerPositionViewTag> PositionViewTag;
-        [CreatePool] public ProtoPool<PlayerSpeedViewTag> SpeedViewTag;
-        [CreatePool] public ProtoPool<PlayerLoseScreenViewTag> LoseScreenViewTag;
+        [CreatePool] public ProtoPool<PlayerHealthViewTag> PlayerHealthViewTag;
+        [CreatePool] public ProtoPool<PlayerLaserViewTag> PlayerLaserViewTag;
+        [CreatePool] public ProtoPool<PlayerPositionViewTag> PlayerPositionViewTag;
+        [CreatePool] public ProtoPool<PlayerSpeedViewTag> PlayerSpeedViewTag;
+        [CreatePool] public ProtoPool<PlayerLoseScreenViewTag> PlayerLoseScreenViewTag;
     }
 }

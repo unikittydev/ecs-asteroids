@@ -31,7 +31,7 @@ namespace Asteroids.Physics
             // 1 & 2: Entities WITH HandleCollisionEventsRequest
             foreach (ProtoEntity e in _requestIt)
             {
-                HandleCollisionEventsRequest req = _collisionAspect.HandleCollisionsRequest.Get(e);
+                HandleCollisionEventsRequest req = _collisionAspect.HandleCollisionEventsRequest.Get(e);
 
                 bool hasBegin = _collisionAspect.CollisionBeginEvent.Has(e);
                 bool hasStay = _collisionAspect.CollisionStayEvent.Has(e);

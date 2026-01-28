@@ -7,6 +7,6 @@ namespace Asteroids.Prefabs.Unity
     /// </summary>
     public class PrefabReferenceAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<PrefabReference> Prefabs;
+        [CreatePool] public ProtoPool<PrefabReference> PrefabReference;
     }
 }

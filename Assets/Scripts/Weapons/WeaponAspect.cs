@@ -4,12 +4,12 @@ namespace Asteroids.Weapons
 {
     public class WeaponAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<WeaponTag> WeaponTags;
-        [CreatePool] public ProtoPool<WeaponSpawnData> WeaponSpawnDatas;
-        [CreatePool] public ProtoPool<ShotReload> ShotReloads;
-        [CreatePool] public ProtoPool<MagazineReload> MagazineReloads;
-        [CreatePool] public ProtoPool<Bullet> Bullets;
-        [CreatePool] public ProtoPool<Laser> Lasers;
-        [CreatePool] public ProtoPool<InitializeBulletRequest> InitializeBulletRequests;
+        [CreatePool] public ProtoPool<WeaponTag> WeaponTag;
+        [CreatePool] public ProtoPool<WeaponSpawnData> WeaponSpawnData;
+        [CreatePool] public ProtoPool<ShotReload> ShotReload;
+        [CreatePool] public ProtoPool<MagazineReload> MagazineReload;
+        [CreatePool] public ProtoPool<Bullet> Bullet;
+        [CreatePool] public ProtoPool<Laser> Laser;
+        [CreatePool] public ProtoPool<InitializeBulletRequest> InitializeBulletRequest;
     }
 }

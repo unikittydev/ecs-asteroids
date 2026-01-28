@@ -8,9 +8,9 @@ namespace Asteroids
     /// </summary>
     public class EntityAspect : AspectBase
     {
-        [CreatePool] public ProtoPool<DestroyEntityRequest> DestroyRequests;
+        [CreatePool] public ProtoPool<DestroyEntityRequest> DestroyEntityRequest;
         [CreatePool] public ProtoPool<DisabledTag> DisabledTag;
-        [CreatePool] public ProtoPool<SetOwnerRequest> SetOwnerRequests;
+        [CreatePool] public ProtoPool<SetOwnerRequest> SetOwnerRequest;
         [CreatePool] public ProtoPool<Owner> Owner;
 
         public void AddSetOwnerRequest(ProtoEntity eRequest, ProtoEntity owner)
@@ -23,12 +23,12 @@ namespace Asteroids
 
         public bool HasSetOwnerRequest(ProtoEntity eRequest)
         {
-            return SetOwnerRequests.Has(eRequest);
+            return SetOwnerRequest.Has(eRequest);
         }
 
         public ProtoEntity GetOwnerFromRequest(ProtoEntity eRequest)
         {
-            return SetOwnerRequests.Get(eRequest).Owner;
+            return SetOwnerRequest.Get(eRequest).Owner;
         }
     }
 }

@@ -22,9 +22,9 @@ namespace Asteroids.Transform.Unity
         {
             foreach (ProtoEntity e in _it)
             {
-                ref Position positionComp = ref _transformAspect.Positions.Get(e);
-                ref Rotation rotationComp = ref _transformAspect.Rotations.Get(e);
-                ref TransformReference tr = ref _transformAspect.Transforms.Get(e);
+                ref Position positionComp = ref _transformAspect.Position.Get(e);
+                ref Rotation rotationComp = ref _transformAspect.Rotation.Get(e);
+                ref TransformReference tr = ref _transformAspect.TransformReference.Get(e);
 
                 // rotation.Radians: [0, 2*Pi)
                 rotationComp.Radians = (rotationComp.Radians + MathUtils.TAU) % MathUtils.TAU;
@@ -33,12 +33,12 @@ namespace Asteroids.Transform.Unity
                 float rotation = rotationComp.Radians;
 
                 // Учитывается только один родитель. В этом случае позиция и вращение интерпретируются как "в пространстве родителя".
-                if (_transformAspect.Parents.Has(e))
+                if (_transformAspect.Parent.Has(e))
                 {
-                    ProtoEntity parent = _transformAspect.Parents.Get(e).Value;
+                    ProtoEntity parent = _transformAspect.Parent.Get(e).Value;
 
-                    Vector2 parentPosition = _transformAspect.Positions.Get(parent).Value;
-                    float parentRotation = _transformAspect.Rotations.Get(parent).Radians;
+                    Vector2 parentPosition = _transformAspect.Position.Get(parent).Value;
+                    float parentRotation = _transformAspect.Rotation.Get(parent).Radians;
 
                     VectorUtils.LocalToWorld(
                         parentPosition, parentRotation,

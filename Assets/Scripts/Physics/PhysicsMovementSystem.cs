@@ -22,10 +22,10 @@ namespace Asteroids.Physics
 
             foreach (ProtoEntity e in _it)
             {
-                ref Position position = ref _transformAspect.Positions.Get(e);
-                ref Rotation rotation = ref _transformAspect.Rotations.Get(e);
-                ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
-                ref Torque torque = ref _physicsAspect.Torques.Get(e);
+                ref Position position = ref _transformAspect.Position.Get(e);
+                ref Rotation rotation = ref _transformAspect.Rotation.Get(e);
+                ref Velocity velocity = ref _physicsAspect.Velocity.Get(e);
+                ref Torque torque = ref _physicsAspect.Torque.Get(e);
 
                 position.Value += velocity.Value * dt;
                 rotation.Radians += torque.RadiansPerSecond * dt;

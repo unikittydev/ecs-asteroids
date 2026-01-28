@@ -18,7 +18,7 @@ namespace Asteroids.Objects.HealthSystem
         {
             foreach (ProtoEntity e in _it)
             {
-                _entityAspect.DestroyRequests.Add(e).EntityToDestroy = e;
+                _entityAspect.DestroyEntityRequest.Add(e).EntityToDestroy = e;
             }
         }
     }
