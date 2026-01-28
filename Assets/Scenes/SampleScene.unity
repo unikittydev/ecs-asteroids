@@ -302,6 +302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a92fed927bedda4c81e709a7d2a4b6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntryPoint
+  _logEntityEvents: 0
 --- !u!4 &999334200
 Transform:
   m_ObjectHideFlags: 0

@@ -8,5 +8,6 @@ namespace Asteroids.Player.Unity
         [CreatePool] public ProtoPool<LaserViewTag> LaserViewTag;
         [CreatePool] public ProtoPool<PositionViewTag> PositionViewTag;
         [CreatePool] public ProtoPool<SpeedViewTag> SpeedViewTag;
+        [CreatePool] public ProtoPool<LoseScreenViewTag> LoseScreenViewTag;
     }
 }

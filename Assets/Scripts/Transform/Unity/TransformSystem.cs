@@ -5,7 +5,8 @@ namespace Asteroids.Transform.Unity
 {
     public class TransformSystem : SystemBase
     {
-        [GetAspect] private TransformWithReferenceAspect _aspect;
+        [GetAspect] private TransformWithReferenceAspect _transformAspect;
+        [GetAspect] private EntityAspect _entityAspect;
 
         private IProtoIt _it = ProtoIterator
             .Include<Position, Rotation, TransformReference>()
@@ -15,9 +16,9 @@ namespace Asteroids.Transform.Unity
         {
             foreach (ProtoEntity e in _it)
             {
-                ref Position positionComp = ref _aspect.Positions.Get(e);
-                ref Rotation rotationComp = ref _aspect.Rotations.Get(e);
-                ref TransformReference tr = ref _aspect.Transforms.Get(e);
+                ref Position positionComp = ref _transformAspect.Positions.Get(e);
+                ref Rotation rotationComp = ref _transformAspect.Rotations.Get(e);
+                ref TransformReference tr = ref _transformAspect.Transforms.Get(e);
 
                 // rotation.Radians: [0, 2*Pi)
                 rotationComp.Radians = (rotationComp.Radians + MathUtils.TAU) % MathUtils.TAU;
@@ -26,12 +27,12 @@ namespace Asteroids.Transform.Unity
                 float rotation = rotationComp.Radians;
 
                 // Учитывается только один родитель. В этом случае позиция и вращение интерпретируются как "в пространстве родителя".
-                if (_aspect.Parents.Has(e))
+                if (_transformAspect.Parents.Has(e))
                 {
-                    ProtoEntity parent = _aspect.Parents.Get(e).Value;
+                    ProtoEntity parent = _transformAspect.Parents.Get(e).Value;
 
-                    Vector2 parentPosition = _aspect.Positions.Get(parent).Value;
-                    float parentRotation = _aspect.Rotations.Get(parent).Radians;
+                    Vector2 parentPosition = _transformAspect.Positions.Get(parent).Value;
+                    float parentRotation = _transformAspect.Rotations.Get(parent).Radians;
 
                     VectorUtils.LocalToWorld(
                         parentPosition, parentRotation,
@@ -42,6 +43,14 @@ namespace Asteroids.Transform.Unity
                 tr.Transform.SetPositionAndRotation(
                     TransformUtils.PositionToVector3(position),
                     TransformUtils.RotationToQuaternion(rotation));
+
+                bool isEntityEnabled = !_entityAspect.DisabledTag.Has(e);
+                bool isGameObjectEnabled = tr.Transform.gameObject.activeSelf;
+
+                if (isEntityEnabled != isGameObjectEnabled)
+                {
+                    tr.Transform.gameObject.SetActive(isEntityEnabled);
+                }
             }
         }
     }

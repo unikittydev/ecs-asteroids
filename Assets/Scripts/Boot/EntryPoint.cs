@@ -172,6 +172,7 @@ namespace Asteroids.Boot
                 .AddSystem(new PlayerSpeedHUDSystem())
                 .AddSystem(new PlayerHealthHUDSystem())
                 .AddSystem(new PlayerLaserHUDSystem())
+                .AddSystem(new PlayerLoseScreenHUDSystem())
                 .AddServiceAs<IProfilerService>(_profiler)
                 .AddServiceAs<ITimeService>(_time)
                 .AddServiceAs<ILoggerService>(_logger)

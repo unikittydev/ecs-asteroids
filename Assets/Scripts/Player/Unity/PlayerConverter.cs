@@ -34,9 +34,11 @@ namespace Asteroids.Player.Unity
 
         protected override void Convert(ProtoWorld world, ProtoEntity e)
         {
-            world.AddComponents(e, (ref PlayerTag _, ref Teleportable teleportable, ref PlayerMovementSpeed speed, ref PlayerWeapons weapons) =>
+            world.AddComponents(e, (ref PlayerTag _, ref Teleportable teleportable, ref PlayerScore score, ref PlayerMovementSpeed speed, ref PlayerWeapons weapons) =>
             {
                 teleportable.PortalId = 1;
+
+                score.Value = 0;
 
                 speed.ForwardSpeed = _forwardSpeed;
                 speed.RotationSpeed = _rotationSpeedInDegrees * Mathf.Deg2Rad;
