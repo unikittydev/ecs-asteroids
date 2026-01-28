@@ -1,0 +1,22 @@
+{
+    "name": "Asteroids.Objects.Asteroids.Unity",
+    "rootNamespace": "Asteroids.Objects.Asteroids.Unity",
+    "references": [
+        "GUID:b9e4029c2cdc84f7d82433cf8a1d0e69",
+        "GUID:d5934bc9934290f4aa2aaacc5dcc2026",
+        "GUID:45c8f8b0c3f37ae43b1309499715ed3f",
+        "GUID:cc582cf7812dfee43a9343efad0886b3",
+        "GUID:e44d075d97dd31d42a40304f7aa35b27",
+        "GUID:a7692f689e111fb479f135ac297bdb89",
+        "GUID:2359ad0c0cec0f14eb8d7eafef11fcb0"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,18 @@
+{
+    "name": "Asteroids.UI.Unity",
+    "rootNamespace": "",
+    "references": [
+        "GUID:b9e4029c2cdc84f7d82433cf8a1d0e69",
+        "GUID:a7692f689e111fb479f135ac297bdb89",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

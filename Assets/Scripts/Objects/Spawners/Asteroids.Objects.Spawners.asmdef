@@ -1,0 +1,20 @@
+{
+    "name": "Asteroids.Objects.Spawners",
+    "rootNamespace": "Asteroids.Objects.Spawners",
+    "references": [
+        "GUID:b9e4029c2cdc84f7d82433cf8a1d0e69",
+        "GUID:217f899126307be469b9fec1385bd335",
+        "GUID:f25c0ed6e2905d54ab7f422a42366137",
+        "GUID:a7692f689e111fb479f135ac297bdb89",
+        "GUID:12e3ebdd8f59ae94a895a2b9606bf88b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

@@ -1,4 +1,4 @@
-﻿using Asteroids.Objects;
+﻿using Asteroids.Objects.HealthSystem;
 using Asteroids.Prefabs;
 using Asteroids.Transform;
 using Asteroids.Utils;

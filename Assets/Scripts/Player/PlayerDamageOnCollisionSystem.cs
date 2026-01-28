@@ -1,4 +1,5 @@
 ﻿using Asteroids.Objects;
+using Asteroids.Objects.HealthSystem;
 using Asteroids.Physics;
 using Asteroids.Utils;
 using Leopotam.EcsProto;

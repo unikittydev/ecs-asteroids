@@ -1,0 +1,19 @@
+{
+    "name": "Asteroids.Objects.HealthSystem.Unity",
+    "rootNamespace": "Asteroids.Objects.HealthSystem.Unity",
+    "references": [
+        "GUID:b9e4029c2cdc84f7d82433cf8a1d0e69",
+        "GUID:2359ad0c0cec0f14eb8d7eafef11fcb0",
+        "GUID:a7692f689e111fb479f135ac297bdb89",
+        "GUID:45c8f8b0c3f37ae43b1309499715ed3f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

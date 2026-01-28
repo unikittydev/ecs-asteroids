@@ -73,7 +73,7 @@ namespace Asteroids.Boot
                 .AddPortalGroup()
                 .AddPlayerGroup()
                 .AddLaserLifetimeGroup()
-                .AddHealthGroup()
+                .AddHealthSystemGroup()
                 .AddObjectsGroup()
                 .AddTransformGroup()
                 .AddPlayerHUDGroup()

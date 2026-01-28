@@ -1,9 +1,13 @@
 ﻿using Asteroids.Aliens;
 using Asteroids.Conversion.Unity;
 using Asteroids.Objects;
+using Asteroids.Objects.Asteroids;
+using Asteroids.Objects.HealthSystem;
+using Asteroids.Objects.Spawners;
 using Asteroids.Physics;
 using Asteroids.Player;
 using Asteroids.Player.Unity;
+using Asteroids.PlayerUI.Unity;
 using Asteroids.Portal;
 using Asteroids.Prefabs.Unity;
 using Asteroids.Transform.Unity;
@@ -47,7 +51,7 @@ namespace Asteroids.Boot
                 .AddSystem(new LaserLifetimeSystem());
         }
 
-        public static IProtoSystems AddHealthGroup(this IProtoSystems systems)
+        public static IProtoSystems AddHealthSystemGroup(this IProtoSystems systems)
         {
             return systems
                 .AddSystem(new InvincibilitySystem())

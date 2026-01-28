@@ -1,6 +1,6 @@
 using System;
 using Asteroids.Input;
-using Asteroids.Objects;
+using Asteroids.Objects.HealthSystem;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
 
