@@ -1,4 +1,5 @@
-﻿using Asteroids.Physics;
+﻿using System;
+using Asteroids.Physics;
 using Asteroids.Transform;
 using Asteroids.Utils;
 using Leopotam.EcsProto;
@@ -27,7 +28,10 @@ namespace Asteroids.Player
                 ref Velocity velocity = ref _physicsAspect.Velocities.Get(e);
                 ref Torque torque = ref _physicsAspect.Torques.Get(e);
 
-                Vector2 velocityDelta = VectorUtils.ForwardVector(rotation.Radians) * speed.ForwardSpeed * dt * input.Forward;
+                // Корабль движется только вперёд.
+                float forwardMove = MathF.Max(0f, input.Forward);
+
+                Vector2 velocityDelta = VectorUtils.ForwardVector(rotation.Radians) * speed.ForwardSpeed * dt * forwardMove;
 
                 velocity.Value = VectorUtils.Clamp(velocity.Value + velocityDelta, speed.MaxForwardSpeed);
 
