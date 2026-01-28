@@ -3,7 +3,7 @@ using System.Linq;
 using System.Reflection;
 using Leopotam.EcsProto;
 
-namespace Asteroids
+namespace Asteroids.Utils
 {
     internal static class InitializerUtils
     {

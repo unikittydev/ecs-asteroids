@@ -1,4 +1,5 @@
-﻿using Leopotam.EcsProto;
+﻿using Asteroids.Utils;
+using Leopotam.EcsProto;
 
 namespace Asteroids
 {

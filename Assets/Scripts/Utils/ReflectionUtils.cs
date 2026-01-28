@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Reflection;
 
-namespace Asteroids
+namespace Asteroids.Utils
 {
     internal static class ReflectionUtils
     {
