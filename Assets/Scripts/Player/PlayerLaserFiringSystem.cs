@@ -1,4 +1,5 @@
-﻿using Asteroids.Prefabs;
+﻿using Asteroids.Objects;
+using Asteroids.Prefabs;
 using Asteroids.Transform;
 using Asteroids.Utils;
 using Asteroids.Weapons;
@@ -19,6 +20,7 @@ namespace Asteroids.Player
 
         private IProtoIt _it = ProtoIterator
             .Include<PlayerTag, PlayerWeapons, Position, Rotation>()
+            .Exclude<IsDeadTag>()
             .Create();
 
         protected override void Run()

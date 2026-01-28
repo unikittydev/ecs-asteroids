@@ -1,4 +1,5 @@
 ﻿using System;
+using Asteroids.Objects;
 using Asteroids.Physics;
 using Asteroids.Transform;
 using Asteroids.Utils;
@@ -17,6 +18,7 @@ namespace Asteroids.Player
 
         private IProtoIt _it = ProtoIterator
             .Include<PlayerTag, PlayerInput, Rotation, PlayerMovementSpeed, Velocity, Torque>()
+            .Exclude<IsDeadTag>()
             .Create();
 
         protected override void Run()
